@@ -169,8 +169,8 @@ button { font: inherit; color: inherit; }
     transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: var(--accent-strong); }
+.btn-primary { background: var(--accent-2); color: var(--ink); }
+.btn-primary:hover { background: #ffd93d; }
 .btn-ghost {
     background: transparent;
     color: inherit;
@@ -423,9 +423,7 @@ button { font: inherit; color: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
 .page-hero .hero-actions { justify-content: flex-start; }
 .hero .btn-ghost, .page-hero .btn-ghost { color: var(--hero-text); }
-/* On the purple hero the main button is yellow */
-.hero .btn-primary, .page-hero .btn-primary { background: var(--accent-2); color: var(--ink); }
-.hero .btn-primary:hover, .page-hero .btn-primary:hover { background: #ffd93d; }
+
 
 .hero-contacts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
 .hero-contacts a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--hero-text); font-size: 0.9rem; opacity: 0.9; }
@@ -783,8 +781,11 @@ button:focus-visible,
 /* ---------- 14. Theme switch animation ---------- */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { z-index: 2; }
-::view-transition-old(root) { z-index: 1; }
+/* expanding: new theme on top; shrinking: old theme on top */
+html.vt-expand::view-transition-old(root) { z-index: 1; }
+html.vt-expand::view-transition-new(root) { z-index: 2; }
+html.vt-shrink::view-transition-old(root) { z-index: 2; }
+html.vt-shrink::view-transition-new(root) { z-index: 1; }
 
 /* Fallback when View Transitions are not supported */
 html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
