@@ -2,6 +2,7 @@
 <html lang="en" id="html-tag" dir="ltr">
 <head>
     <meta charset="UTF-8">
+    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV | Ammar Al-Banna</title>
 
@@ -22,50 +23,38 @@
     <link rel="icon" href="assets/images/icon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="cv">
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
 
-    <nav class="header-top" id="header-top">
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle language">AR</button>
-        <h1 class="header-title" data-i18n="cvTitlePage">Curriculum Vitae</h1>
-        <div class="nav-links">
-            <a href="skills.html" class="nav-btn gold" data-i18n-title="skillsBtn" title="Skills"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></a>
-            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a>
-            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
-        </div>
-    </nav>
-    
-    <header class="cv-header">
-        <div class="header-content">
-            <div class="name-title-group">
-                <div class="cv-name" data-i18n="name">Ammar Mohammed Al-Banna</div>
-                <div class="cv-job-title" data-i18n="jobTitle">Computer Science and Engineering</div>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <h1 data-i18n="name">Ammar Mohammed Al-Banna</h1>
+                <p data-i18n="jobTitle">Computer Science and Engineering</p>
+                <div class="hero-contacts">
+                    <a href="mailto:ammar.m.banna@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span dir="ltr">ammar.m.banna@gmail.com</span></a>
+                    <a href="https://wa.me/966551794244" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span dir="ltr">+966 55 179 4244</span></a>
+                    <a href="https://linkedin.com/in/ammar-al-banna" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span dir="ltr">Ammar Al-Banna</span></a>
+                    <a href="https://github.com/Ammar-Banna" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span dir="ltr">github.com/Ammar-Banna</span></a>
+                </div>
             </div>
-            
-            <div class="contact-grid">
-                <a href="mailto:ammar.m.banna@gmail.com" class="contact-item"><i class="fa-solid fa-envelope"></i><span dir="ltr">ammar.m.banna@gmail.com</span></a>
-                <a href="whatsapp://send?phone=966551794244" class="contact-item"><i class="fa-solid fa-phone"></i><span dir="ltr">+966 55 179 4244</span></a>
-                <div class="contact-empty"></div>
-                <a href="https://linkedin.com/in/ammar-al-banna" target="_blank" class="contact-item"><i class="fa-brands fa-linkedin"></i><span dir="ltr">Ammar Al-Banna</span></a>
-                <a href="https://github.com/Ammar-Banna" target="_blank" class="contact-item"><i class="fa-brands fa-github"></i><span dir="ltr">github.com/Ammar-Banna</span></a>
-            </div>
-        </div>
-    </header>
+        </section>
 
-    <main class="cv-wrapper">
-        
-        <div class="cv-main">
-            
-            <div class="intro-text" data-i18n-html="summary">
+        <section class="section">
+            <div class="container cv-layout">
+                <div class="cv-main">
+            <div class="card intro-text" data-i18n-html="summary">
                 I craft efficient and intuitive software experiences by blending Computer Science with a strong sense of design. I specialize in <strong>automation, data organization,</strong> and <strong>UI design</strong>, turning complex ideas into simple, elegant solutions.
             </div>
 
-            <h2 class="section-header"><i class="fa-solid fa-briefcase"></i> <span data-i18n="expTitle">Work Experience</span></h2>
-            <div class="timeline">
+            <h2 class="section-title"><i aria-hidden="true" class="fa-solid fa-briefcase"></i> <span data-i18n="expTitle">Work Experience</span></h2>
+            <div class="card timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-date">01/2025 - 08/2025</div>
@@ -82,8 +71,8 @@
                 </div>
             </div>
 
-            <h2 class="section-header"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="eduTitle">Education</span></h2>
-            <div class="timeline">
+            <h2 class="section-title"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i> <span data-i18n="eduTitle">Education</span></h2>
+            <div class="card timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-date">08/2020 – 01/2026</div>
@@ -101,10 +90,10 @@
                 </div>
             </div>
 
-            <h2 class="section-header"><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="skillsTitleCV">Skills</span></h2>
+            <h2 class="section-title"><i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i> <span data-i18n="skillsTitleCV">Skills</span></h2>
             
             <div class="cv-skills-grid">
-                <a href="skills.html#technical-skills" class="skills-group">
+                <a href="skills.html#technical-skills" class="card skills-group">
                     <div class="skills-group-title" data-i18n="techSkills">Technical Skills</div>
                     <div class="tags-container" data-i18n-html="techTags">
                         <span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">HTML/CSS</span>
@@ -112,35 +101,35 @@
                     </div>
                 </a>
                 
-                <a href="skills.html#ai-interaction" class="skills-group">
+                <a href="skills.html#ai-interaction" class="card skills-group">
                     <div class="skills-group-title" data-i18n="aiSkills">AI Interaction</div>
                     <div class="tags-container" data-i18n-html="aiTags">
                         <span class="tag">Prompt Engineering</span><span class="tag">Task Formulation</span><span class="tag">Effective AI Communication</span>
                     </div>
                 </a>
                 
-                <a href="skills.html#data-analysis" class="skills-group">
+                <a href="skills.html#data-analysis" class="card skills-group">
                     <div class="skills-group-title" data-i18n="dataSkills">Data & Analysis</div>
                     <div class="tags-container" data-i18n-html="dataTags">
                         <span class="tag">Data Structuring</span><span class="tag">Complex Data Analysis</span><span class="tag">Advanced Excel</span>
                     </div>
                 </a>
 
-                <a href="skills.html#design-creativity" class="skills-group">
+                <a href="skills.html#design-creativity" class="card skills-group">
                     <div class="skills-group-title" data-i18n="designSkills">Design & Creativity</div>
                     <div class="tags-container" data-i18n-html="designTags">
                         <span class="tag">UI/UX Design</span><span class="tag">Adobe Photoshop</span><span class="tag">Sketching & Digital Art</span>
                     </div>
                 </a>
 
-                <a href="skills.html#systems-hardware" class="skills-group">
+                <a href="skills.html#systems-hardware" class="card skills-group">
                     <div class="skills-group-title" data-i18n="sysSkills">Systems & Hardware</div>
                     <div class="tags-container" data-i18n-html="sysTags">
                         <span class="tag">PC Assembly</span><span class="tag">Hardware Troubleshooting</span><span class="tag">System Optimization</span>
                     </div>
                 </a>
 
-                <a href="skills.html#additional-skills" class="skills-group">
+                <a href="skills.html#additional-skills" class="card skills-group">
                     <div class="skills-group-title" data-i18n="addSkills">Additional Skills</div>
                     <div class="tags-container" data-i18n-html="addTags">
                         <span class="tag">Technical Documentation</span><span class="tag">Presentation Design</span>
@@ -148,16 +137,16 @@
                 </a>
             </div>
 
-            <h2 class="section-header"><i class="fa-solid fa-language"></i> <span data-i18n="langSectionTitle">Languages</span></h2>
+            <h2 class="section-title"><i aria-hidden="true" class="fa-solid fa-language"></i> <span data-i18n="langSectionTitle">Languages</span></h2>
             <div class="lang-grid">
-                <div class="lang-card">
+                <div class="card lang-card">
                     <div class="lang-header">
                         <span class="lang-name" data-i18n="arabicTitle">Arabic</span>
                         <span class="lang-level" data-i18n="arabicLevel">Native</span>
                     </div>
                     <p class="lang-desc" data-i18n="arabicDesc">Mother tongue, fluent in reading, writing, and professional communication.</p>
                 </div>
-                <div class="lang-card">
+                <div class="card lang-card">
                     <div class="lang-header">
                         <span class="lang-name" data-i18n="englishTitle">English</span>
                         <span class="lang-level" data-i18n="englishLevel">Proficient</span>
@@ -165,31 +154,26 @@
                     <p class="lang-desc" data-i18n="englishDesc">Strong ability in technical reading, writing documentation, and seamless professional communication.</p>
                 </div>
             </div>
+                </div>
 
-        </div>
-
-        <aside class="cv-sidebar">
-            <div class="cv-preview-box">
-                <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" rel="noopener" title="Open PDF">
-                    <img src="assets/images/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt">
-                </a>
+                <aside class="cv-sidebar">
+                    <div class="card cv-preview-box">
+                        <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" rel="noopener" title="Open PDF">
+                            <img src="assets/images/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt" loading="lazy">
+                        </a>
+                    </div>
+                    <a href="assets/docs/Ammar_Al-Banna_CV.pdf" download class="btn btn-primary"><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="downloadCvBtn">Download CV</span></a>
+                </aside>
             </div>
-            
-            <a href="assets/docs/Ammar_Al-Banna_CV.pdf" download class="download-btn">
-                <i class="fa-solid fa-download"></i> <span data-i18n="downloadCvBtn">Download CV</span>
-            </a>
-        </aside>
-
+        </section>
     </main>
-
-    <footer class="footer">
-        <p data-i18n="footerText">© 2026 Ammar Al-Banna. All Rights Reserved.</p>
-    </footer>
 
     <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
         <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria="close">&times;</button>
-        <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged View">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
     </div>
+
+    <footer class="site-footer" id="site-footer"></footer>
 
     <script src="js/script.js" defer></script>
 </body>
