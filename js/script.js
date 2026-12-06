@@ -208,8 +208,8 @@ const translations = {
         feature1: "مرونة التصدير والطباعة: يمكن نسخ البطاقات ومشاركتها وطباعتها.",
         feature2: "التكامل مع Excel: استيراد البيانات مباشرة من ملفات إكسل.",
         feature3: "بيانات تفاعلية: إمكانية النقر على البريد أو الهاتف للتواصل المباشر.",
-        downloadText: "إذا كنت مهتماً، قم بتحميل التطبيق وجرب مميزاته.",
-        downloadBtn: "تحميل",
+        downloadText: "إذا كنت مهتماً، قم بتنزيل التطبيق وجرب مميزاته.",
+        downloadBtn: "تنزيل",
 
         // Skills
         pageTitle: "المهارات",
@@ -271,7 +271,7 @@ const translations = {
         englishTitle: "الإنجليزية",
         englishLevel: "متقن",
         englishDesc: "قدرة قوية على القراءة التقنية، كتابة التوثيقات، والتواصل المهني السلس.",
-        downloadCvBtn: "تحميل السيرة الذاتية",
+        downloadCvBtn: "تنزيل السيرة الذاتية",
 
         // Page titles, a11y & filter
         skipLink: "تخطَّ إلى المحتوى",
@@ -401,29 +401,42 @@ function toggleTheme() {
         localStorage.setItem('site_theme', next);
         syncThemeIcon();
     };
+
+    // Smooth colour cross-fade (used as a fallback, and for people who asked
+    // their system to reduce motion: no movement, only a fade)
+    const crossFade = () => {
+        root.classList.add('theme-anim');
+        apply();
+        setTimeout(() => root.classList.remove('theme-anim'), 600);
+    };
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { apply(); return; }
+    if (reduce || !document.startViewTransition) { crossFade(); return; }
 
-    // Circular reveal from the button (View Transitions API)
-    if (document.startViewTransition) {
-        const rect = document.getElementById('theme-toggle').getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        const transition = document.startViewTransition(apply);
-        transition.ready.then(() => {
-            root.animate(
-                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-                { duration: 600, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
-            );
-        }).catch(() => {});
-        return;
-    }
+    // Circular reveal from the button (View Transitions API):
+    //  - to dark  -> a circle EXPANDS over the page
+    //  - to light -> the dark page SHRINKS into the button
+    const rect = document.getElementById('theme-toggle').getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const full = `circle(${radius}px at ${x}px ${y}px)`;
+    const none = `circle(0px at ${x}px ${y}px)`;
+    const expand = next === 'dark';
 
-    // Fallback: smooth colour cross-fade
-    root.classList.add('theme-anim');
-    apply();
-    setTimeout(() => root.classList.remove('theme-anim'), 600);
+    root.classList.add(expand ? 'vt-expand' : 'vt-shrink');
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+        root.animate(
+            { clipPath: expand ? [none, full] : [full, none] },
+            {
+                duration: 650,
+                easing: 'ease-in-out',
+                pseudoElement: expand ? '::view-transition-new(root)' : '::view-transition-old(root)'
+            }
+        );
+    }).catch(() => {});
+    transition.finished.finally(() => root.classList.remove('vt-expand', 'vt-shrink'));
 }
 
 // =========================================
