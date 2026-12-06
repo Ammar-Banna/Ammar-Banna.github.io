@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Ammar Profile</title>
+    <title>CV | Ammar Al-Banna</title>
 
     <meta name="description" content="Ammar Al-Banna's Curriculum Vitae. Explore work experience, education, skills, and download the full professional resume.">
     <meta name="keywords" content="Ammar Al-Banna, CV, Resume, Computer Science Engineer, Saudi Arabia, Portfolio">
@@ -11,24 +11,31 @@
     
     <meta property="og:title" content="CV | Ammar Al-Banna">
     <meta property="og:description" content="Ammar Al-Banna's professional resume. View work history, education, and technical expertise.">
-    <meta property="og:image" content="assets/images/icon.png">
+    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
+    <meta property="og:url" content="https://ammar-banna.github.io/cv.html">
+    <meta property="og:site_name" content="Ammar Al-Banna">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://ammar-banna.github.io/cv.html">
+    <meta name="theme-color" content="#051E37">
     <meta property="og:type" content="website">
 
     <link rel="icon" href="assets/images/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="cv">
 
     <nav class="header-top" id="header-top">
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language">AR</button>
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle language">AR</button>
         <h1 class="header-title" data-i18n="cvTitlePage">Curriculum Vitae</h1>
         <div class="nav-links">
-            <a href="skills.html" class="nav-btn gold" data-i18n-title="skillsBtn" title="Skills"><i class="fa-solid fa-puzzle-piece"></i></a>
-            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open"></i></a>
-            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user"></i></a>
+            <a href="skills.html" class="nav-btn gold" data-i18n-title="skillsBtn" title="Skills"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></a>
+            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a>
+            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
         </div>
     </nav>
     
@@ -71,7 +78,7 @@
                             <li>Managed hardware inventory, component replacement, and server rack organization.</li>
                         </ul>
                     </div>
-                    <img src="assets/images/coopCer.jpg" class="cert-thumb" onclick="openLightbox(this.src)" alt="Experience Certificate">
+                    <img src="assets/images/coopCer.webp" class="cert-thumb" loading="lazy" alt="Experience Certificate" data-i18n-alt="coopAlt">
                 </div>
             </div>
 
@@ -88,8 +95,8 @@
                         </ul>
                     </div>
                     <div class="certs-container">
-                        <img src="assets/images/uniCer.jpg" class="cert-thumb" onclick="openLightbox(this.src)" alt="Degree Certificate">
-                        <img src="assets/images/behaviorCer.jpg" class="cert-thumb" onclick="openLightbox(this.src)" alt="Behavior Certificate">
+                        <img src="assets/images/uniCer.webp" class="cert-thumb" loading="lazy" alt="Degree Certificate" data-i18n-alt="uniAlt">
+                        <img src="assets/images/behaviorCer.webp" class="cert-thumb" loading="lazy" alt="Behavior Certificate" data-i18n-alt="behAlt">
                     </div>
                 </div>
             </div>
@@ -163,8 +170,8 @@
 
         <aside class="cv-sidebar">
             <div class="cv-preview-box">
-                <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" title="Open PDF">
-                    <img src="assets/images/Ammar_Al-Banna_CV.jpg" class="cv-preview-img" style="cursor: pointer;" alt="CV Preview">
+                <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" rel="noopener" title="Open PDF">
+                    <img src="assets/images/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt">
                 </a>
             </div>
             
@@ -179,8 +186,8 @@
         <p data-i18n="footerText">© 2026 Ammar Al-Banna. All Rights Reserved.</p>
     </footer>
 
-    <div class="lightbox-overlay" id="lightbox">
-        <span class="lightbox-close">&times;</span>
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria="close">&times;</button>
         <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged View">
     </div>
 
