@@ -9,10 +9,9 @@
 }
 
 html {
-    font-size: 22px;
+    font-size: 137.5%; /* = 22px by default, but respects the user's browser font setting */
     scroll-behavior: smooth;
     background-color: #051E37;
-    scroll-behavior: smooth;
 }
 
 body {
@@ -44,14 +43,14 @@ body {
 }
 
 .header-top.scrolled {
-    background: #051E37 url('../assets/images/background.jpg') center/cover;
+    background: #051E37 url('../assets/images/background.webp') center/cover;
     backdrop-filter: blur(10px);
     border-bottom: 0.4rem solid #ce9b1b;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .skill-header.scrolled {
-    background: #051E37 url('../assets/images/background2.jpg') center/cover;
+    background: #051E37 url('../assets/images/background2.webp') center/cover;
 }
 
 /* Mini Header (Projects) */
@@ -60,7 +59,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: #051E37 url('../assets/images/background.jpg') center/cover;
+    background: #051E37 url('../assets/images/background.webp') center/cover;
     border-bottom: 0.3rem solid #ce9b1b;
     padding: 1rem 1rem;
     display: grid;
@@ -149,7 +148,7 @@ body {
    3. Shared Components (Buttons, Footer, Lightbox)
    ========================================= */
 .footer {
-    background: #051E37 url('../assets/images/background.jpg') center/cover;
+    background: #051E37 url('../assets/images/background.webp') center/cover;
     color: #ddd;
     text-align: center;
     padding: 1.5rem;
@@ -218,6 +217,9 @@ body {
     cursor: pointer;
     z-index: 3001;
     line-height: 1;
+    background: none;
+    border: none;
+    padding: 0;
 }
 
 .lightbox-close:hover {
@@ -253,7 +255,7 @@ body {
    4. Page Specific: Index
    ========================================= */
 .index-header {
-    background: #051E37 url('../assets/images/background.jpg') top/cover;
+    background: #051E37 url('../assets/images/background.webp') top/cover;
     min-height: 40vh;
     border-bottom: 0.5rem solid #ce9b1b;
     display: flex;
@@ -540,7 +542,8 @@ body {
 
 .desktop-app-preview {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -561,6 +564,7 @@ body {
 }
 
 .carousel {
+    direction: ltr;
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -646,7 +650,7 @@ body {
    6. Page Specific: Skills
    ========================================= */
 .skills-header {
-    background: #051E37 url('../assets/images/background2.jpg') bottom/cover;
+    background: #051E37 url('../assets/images/background2.webp') bottom/cover;
     padding: 8rem 2rem 10rem 2rem;
     color: white;
     text-align: center;
@@ -849,7 +853,7 @@ body {
    7. Page Specific: CV
    ========================================= */
 .cv-header {
-    background: #051E37 url('../assets/images/background.jpg') center/cover;
+    background: #051E37 url('../assets/images/background.webp') center/cover;
     border-bottom: 0.4rem solid #ce9b1b;
     padding: 6rem 2rem 2rem 2rem;
     color: white;
@@ -1288,4 +1292,147 @@ body {
     .cv-name {
         font-size: 1.4rem;
     }
+}
+
+
+/* =========================================
+   9. Utilities extracted from inline styles
+   ========================================= */
+.mt-sm { margin-top: 0.5rem; }
+.mt-md { margin-top: 1rem; }
+.mb-sm { margin-bottom: 0.5rem; }
+.carousel-frame { position: relative; }
+.tech-label { direction: ltr; }
+.contact-card { flex-wrap: wrap; }
+.contact-col { flex: 1; min-width: 250px; }
+.contact-col-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 1rem;
+}
+.feature-list {
+    font-size: 0.8rem;
+    color: #555;
+    padding: 0 1.2rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+}
+.cv-preview-img { cursor: pointer; }
+.skill-sig { margin: -1rem 0 1rem 0; }
+
+/* Local tech icons (replace hotlinked images) */
+.ti-html { color: #e34c26; }
+.ti-css { color: #264de4; }
+.ti-js { color: #f0db4f; }
+.ti-sql { color: #dc811a; }
+.ti-sqlite { color: #777; }
+.ti-xml { color: #f89820; }
+.ti-python { color: #3776ab; }
+.ti-flask { color: #444; }
+.ti-pshell { color: #012456; }
+.ti-windows { color: #0078d4; }
+.ti-excel { color: #217346; }
+.tech-item .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0 0.4rem;
+    border-radius: 0.4rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+.ti-csharp { background: #68217a; }
+.ti-dotnet { background: #512bd4; }
+
+/* Projects filter */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+.filter-btn {
+    background: #fff;
+    color: #051E37;
+    border: 2px solid #ce9b1b;
+    border-radius: 2rem;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: #ce9b1b;
+    color: #051E37;
+}
+.project-section[hidden] { display: none; }
+
+/* =========================================
+   10. Accessibility
+   ========================================= */
+a:focus-visible,
+button:focus-visible,
+.carousel-img:focus-visible,
+.cert-thumb:focus-visible,
+.cv-preview-img:focus-visible,
+.dot:focus-visible {
+    outline: 3px solid #ce9b1b;
+    outline-offset: 3px;
+}
+
+.dot { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   11. Dark mode (follows the device setting)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    body { background: #0b1623; color: #d6dee8; }
+
+    .index-bio, .card-desc, .problem-solution p, .description, .signature,
+    .intro-text, .timeline-desc, .lang-desc, .feature-list, .tech-item,
+    .action-info { color: #b7c3d1; }
+
+    .index-card, .project-card, .skill-card, .cv-main, .skills-group,
+    .lang-card, .cv-sidebar, .cv-preview-box, .action-box {
+        background: #12233a;
+        border-color: #23405f;
+        color: #d6dee8;
+    }
+
+    .project-card h3, .project-card h4, .problem-solution h4, .skill-card h2,
+    .skill-card h3, .skills-group h3, .skills-group h4, .lang-card h3,
+    .cv-main h2, .cv-main h3, .cv-main h4, .cv-sidebar h3, .index-card,
+    .section-title, .card-header, .card-header i {
+        color: #eaf0f7;
+    }
+
+    .tech-stack { border-bottom-color: #23405f; }
+    .filter-btn { background: #12233a; color: #eaf0f7; }
+    .filter-btn:hover, .filter-btn.active { background: #ce9b1b; color: #051E37; }
+    .ti-flask, .ti-pshell { color: #8fb3d9; }
+}
+
+@media (prefers-color-scheme: dark) {
+    .title, .bold-word, .skill-item, .timeline-title,
+    .skills-group-title, .lang-name, .skill-card .title { color: #eaf0f7; }
+    .accent-word { color: #7fb2ff; }
+    .skill-item { background: rgba(255, 255, 255, 0.06); }
 }
