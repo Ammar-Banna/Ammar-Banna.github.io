@@ -122,7 +122,23 @@ const translations = {
         englishTitle: "English",
         englishLevel: "Proficient",
         englishDesc: "Strong ability in technical reading, writing documentation, and seamless professional communication.",
-        downloadCvBtn: "Download CV"
+        downloadCvBtn: "Download CV",
+
+        // Page titles, a11y & filter
+        title_index: "Ammar Al-Banna | Computer Science & Engineering Portfolio",
+        title_projects: "Projects | Ammar Al-Banna",
+        title_cv: "CV | Ammar Al-Banna",
+        title_skills: "Skills | Ammar Al-Banna",
+        filterAll: "All",
+        prevImg: "Previous image",
+        nextImg: "Next image",
+        close: "Close",
+        langAria: "Switch language",
+        avatarAlt: "Ammar Al-Banna",
+        coopAlt: "Experience certificate",
+        uniAlt: "Degree certificate",
+        behAlt: "Behavior certificate",
+        cvPrevAlt: "CV preview"
     },
     ar: {
         langBtn: "EN",
@@ -237,7 +253,23 @@ const translations = {
         englishTitle: "الإنجليزية",
         englishLevel: "متقن",
         englishDesc: "قدرة قوية على القراءة التقنية، كتابة التوثيقات، والتواصل المهني السلس.",
-        downloadCvBtn: "تنزيل"
+        downloadCvBtn: "تنزيل",
+
+        // Page titles, a11y & filter
+        title_index: "عمار البنا | بورتفوليو علوم وهندسة الحاسب",
+        title_projects: "المشاريع | عمار البنا",
+        title_cv: "السيرة الذاتية | عمار البنا",
+        title_skills: "المهارات | عمار البنا",
+        filterAll: "الكل",
+        prevImg: "الصورة السابقة",
+        nextImg: "الصورة التالية",
+        close: "إغلاق",
+        langAria: "تبديل اللغة",
+        avatarAlt: "عمار البنا",
+        coopAlt: "شهادة الخبرة",
+        uniAlt: "شهادة التخرج",
+        behAlt: "شهادة حسن السيرة والسلوك",
+        cvPrevAlt: "معاينة السيرة الذاتية"
     }
 };
 
@@ -269,10 +301,37 @@ function applyLanguage() {
         if (t[key]) el.innerHTML = t[key];
     });
     
-    // Update titles [data-i18n-title]
+    // Update titles [data-i18n-title] (also used as the accessible name)
     document.querySelectorAll('[data-i18n-title]').forEach(el => {
         const key = el.getAttribute('data-i18n-title');
-        if (t[key]) el.title = t[key];
+        if (t[key]) {
+            el.title = t[key];
+            el.setAttribute('aria-label', t[key]);
+        }
+    });
+
+    // Update aria-labels [data-i18n-aria] and image alts [data-i18n-alt]
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (t[key]) el.setAttribute('aria-label', t[key]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (t[key]) el.alt = t[key];
+    });
+    if (langBtn) langBtn.setAttribute('aria-label', t.langAria);
+
+    // Document language + title
+    document.documentElement.lang = currentLang;
+    const page = document.body.dataset.page;
+    if (page && t['title_' + page]) document.title = t['title_' + page];
+
+    // Carousel image alts follow the project title
+    document.querySelectorAll('.project-card').forEach(card => {
+        const heading = card.querySelector('h3');
+        card.querySelectorAll('.carousel-img').forEach((img, i) => {
+            if (heading) img.alt = heading.textContent.trim() + ' – ' + (i + 1);
+        });
     });
 
     // Adjust specific element directions (e.g. index cards)
@@ -339,14 +398,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         images.forEach((img, index) => {
             img.onclick = () => openLightbox(imageUrls, index);
+            makeKeyboardActivatable(img, () => openLightbox(imageUrls, index));
 
             let dot = document.createElement('span');
             dot.className = 'dot';
             if (index === 0) dot.classList.add('active');
             
-            dot.onclick = () => {
+            const goToSlide = () => {
                 carousel.scrollTo({ left: carousel.clientWidth * index, behavior: 'smooth' });
             };
+            dot.onclick = goToSlide;
+            makeKeyboardActivatable(dot, goToSlide);
+            dot.setAttribute('aria-label', (index + 1) + ' / ' + images.length);
             dotsContainer.appendChild(dot);
         });
 
@@ -363,8 +426,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 3.5 Certificates / CV preview lightbox (keyboard accessible)
+    document.querySelectorAll('.cert-thumb').forEach(img => {
+        const open = () => openLightbox(img.src);
+        img.addEventListener('click', open);
+        makeKeyboardActivatable(img, open);
+    });
 
+    // 3.6 Projects filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.classList.contains('active'));
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            filterButtons.forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on);
+            });
+            document.querySelectorAll('.project-section').forEach(section => {
+                section.hidden = !(filter === 'all' || section.dataset.cat === filter);
+                // Make freshly revealed cards visible right away
+                section.querySelectorAll('.project-card').forEach(c => c.classList.add('visible'));
+            });
+        });
+    });
 });
+
+// Make a non-button element usable with Enter / Space
+function makeKeyboardActivatable(el, action) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            action();
+        }
+    });
+}
 
 
 // =========================================
@@ -467,3 +566,11 @@ function navigateLightbox(direction) {
 if(lightbox) {
     lightbox.addEventListener('click', closeLightbox);
 }
+
+// Keyboard support for the lightbox: Esc closes, arrows navigate
+document.addEventListener('keydown', (e) => {
+    if (!lightbox || !lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    else if (e.key === 'ArrowRight') navigateLightbox(1);
+});
