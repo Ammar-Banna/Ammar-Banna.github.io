@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skills - Ammar Profile</title>
+    <title>Skills | Ammar Al-Banna</title>
 
     <meta name="description" content="Detailed professional skills breakdown for Ammar Al-Banna, combining aesthetic design with robust engineering expertise.">
     <meta name="keywords" content="Ammar Al-Banna, Skills, AI Prompting, Data Analysis, Python, PyQt, UI Design, Hardware Setup">
@@ -11,24 +11,31 @@
     
     <meta property="og:title" content="Skills | Ammar Al-Banna">
     <meta property="og:description" content="Detailed professional skills breakdown for Ammar Al-Banna.">
-    <meta property="og:image" content="assets/images/icon.png">
+    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
+    <meta property="og:url" content="https://ammar-banna.github.io/skills.html">
+    <meta property="og:site_name" content="Ammar Al-Banna">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://ammar-banna.github.io/skills.html">
+    <meta name="theme-color" content="#051E37">
     <meta property="og:type" content="website">
 
     <link rel="icon" href="assets/images/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="skills">
 
     <nav class="header-top skill-header" id="header-top">
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language">AR</button>
+        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle language">AR</button>
         <h1 class="header-title" data-i18n="pageTitle">Skills</h1>
         <div class="nav-links">
-            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open"></i></a>
+            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a>
             <a href="cv.html" class="nav-btn gold" data-i18n-title="cvBtn" title="CV">CV</a>
-            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user"></i></a>
+            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
         </div>
     </nav>
     
@@ -45,7 +52,7 @@
                 <i class="fa-solid fa-laptop-code bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="techTitle">Core <span class="highlight-gold">Engineering</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="techSub">Technical Skills</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="techSub">Technical Skills</em></h3>
                     <p class="description" data-i18n-html="techDesc">
                         I build <span class="bold-word">robust systems</span> and scalable apps. From <span class="accent-word">backend logic</span> to <span class="bold-word">desktop GUIs</span>, I focus on clean architecture and high-performance code.
                     </p>
@@ -76,7 +83,7 @@
                 <i class="fa-solid fa-robot bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="aiTitle">AI <span class="highlight-gold">Synergy</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="aiSub">Artificial Intelligence Interaction</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="aiSub">Artificial Intelligence Interaction</em></h3>
                     <p class="description" data-i18n-html="aiDesc">
                         Mastering the art of <span class="accent-word">communication with machines</span>. I use <span class="bold-word">Prompt Engineering</span> to accelerate development and solve complex algorithmic hurdles.
                     </p>
@@ -107,7 +114,7 @@
                 <i class="fa-solid fa-chart-pie bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="dataTitle">Data <span class="highlight-gold">Mastery</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="dataSub">Data & Analysis</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="dataSub">Data & Analysis</em></h3>
                     <p class="description" data-i18n-html="dataDesc">
                         Numbers tell a story if you know how to read them. I excel at <span class="bold-word">structuring chaos</span> into <span class="accent-word">organized datasets</span> for deep analysis.
                     </p>
@@ -138,7 +145,7 @@
                 <i class="fa-solid fa-palette bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="designTitle">Artistic <span class="highlight-gold">Instinct</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="designSub">Design & Creativity</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="designSub">Design & Creativity</em></h3>
                     <p class="description" data-i18n-html="designDesc">
                         I live and breathe <span class="accent-word">design</span> and <span class="accent-word">art</span>. From sketching to <span class="bold-word">UI/UX design</span>, my creative eye turns concepts into <span class="highlight-gold">stunning realities</span>.
                     </p>
@@ -169,7 +176,7 @@
                 <i class="fa-solid fa-server bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="sysTitle">Hardware <span class="highlight-gold">Expertise</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="sysSub">Systems & Hardware</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="sysSub">Systems & Hardware</em></h3>
                     <p class="description" data-i18n-html="sysDesc">
                         Deep understanding of <span class="bold-word">IT infrastructure</span>. I diagnose, assemble, and optimize hardware to ensure <span class="accent-word">maximum performance</span>.
                     </p>
@@ -200,7 +207,7 @@
                 <i class="fa-solid fa-layer-group bg-icon"></i>
                 <div class="card-inner">
                     <h2 class="title" data-i18n-html="addTitle">Professional <span class="highlight-gold">Toolkit</span></h2>
-                    <h3 style="margin: -1rem 0 1rem 0;"><em data-i18n="addSub">Additional Skills</em></h3>
+                    <h3 class="skill-sig"><em data-i18n="addSub">Additional Skills</em></h3>
                     <p class="description" data-i18n-html="addDesc">
                         Beyond coding, I excel at <span class="bold-word">communicating ideas</span>. Crafting clear documentation and engaging presentations is <span class="accent-word">second nature</span>.
                     </p>
