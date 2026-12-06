@@ -10,7 +10,7 @@
 // =========================================
 const translations = {
     en: {
-        langBtn: "العربية",
+        langBtn: "AR",
         dir: "ltr",
         
         // Common
@@ -130,7 +130,10 @@ const translations = {
         title_projects: "Projects | Ammar Al-Banna",
         title_cv: "CV | Ammar Al-Banna",
         title_skills: "Skills | Ammar Al-Banna",
-        brandName: "Ammar Al-Banna",
+        brandFirst: "Ammar",
+        brandLast: "Al-Banna",
+        cvFileTitle: "Ammar Al-Banna — CV",
+        cvFileMeta: "PDF document · tap the preview to open",
         themeAria: "Toggle dark mode",
         menuAria: "Open menu",
         mainNav: "Main navigation",
@@ -156,7 +159,7 @@ const translations = {
         cvPrevAlt: "CV preview"
     },
     ar: {
-        langBtn: "English",
+        langBtn: "EN",
         dir: "rtl",
         
         // Common
@@ -268,7 +271,7 @@ const translations = {
         englishTitle: "الإنجليزية",
         englishLevel: "متقن",
         englishDesc: "قدرة قوية على القراءة التقنية، كتابة التوثيقات، والتواصل المهني السلس.",
-        downloadCvBtn: "تنزيل",
+        downloadCvBtn: "تحميل السيرة الذاتية",
 
         // Page titles, a11y & filter
         skipLink: "تخطَّ إلى المحتوى",
@@ -276,7 +279,10 @@ const translations = {
         title_projects: "المشاريع | عمار البنا",
         title_cv: "السيرة الذاتية | عمار البنا",
         title_skills: "المهارات | عمار البنا",
-        brandName: "عمار البنا",
+        brandFirst: "عمار",
+        brandLast: "البنا",
+        cvFileTitle: "عمار البنا — السيرة الذاتية",
+        cvFileMeta: "ملف PDF · اضغط على المعاينة لفتحه",
         themeAria: "تبديل الوضع الداكن",
         menuAria: "فتح القائمة",
         mainNav: "التنقل الرئيسي",
@@ -309,7 +315,7 @@ const translations = {
 // =========================================
 const SITE = {
     pages: [
-        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'fa-house' },
+        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'fa-house', header: false }, // the brand already links home
         { id: 'projects', href: 'projects.html', key: 'projectsBtn', icon: 'fa-folder-open' },
         { id: 'skills',   href: 'skills.html',   key: 'skillsBtn',   icon: 'fa-layer-group' },
         { id: 'cv',       href: 'cv.html',       key: 'cvBtn',       icon: 'fa-file-lines' }
@@ -325,7 +331,7 @@ const SITE = {
 function buildLayout() {
     const page = document.body.dataset.page;
 
-    const navLinks = SITE.pages.map(p =>
+    const navLinks = SITE.pages.filter(p => p.header !== false).map(p =>
         `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ''}><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span data-i18n="${p.key}"></span></a>`
     ).join('');
 
@@ -335,12 +341,12 @@ function buildLayout() {
         <div class="container header-inner">
             <a class="brand" href="index.html">
                 <img src="assets/images/avatar.jpg" width="36" height="36" alt="">
-                <span data-i18n="brandName">Ammar Al-Banna</span>
+                <span class="brand-name"><span class="brand-first" data-i18n="brandFirst">Ammar</span><span class="brand-last" data-i18n="brandLast">Al-Banna</span></span>
             </a>
             <nav class="site-nav" id="site-nav" data-i18n-aria="mainNav" aria-label="Main navigation">${navLinks}</nav>
             <div class="header-actions">
-                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
-                <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">العربية</button>
+                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+                <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">AR</button>
                 <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
             </div>
         </div>`;
@@ -361,6 +367,8 @@ function buildLayout() {
         <div class="container footer-bottom"><p data-i18n="footerText"></p></div>`;
     }
 
+    syncThemeIcon();
+
     // Header behaviour
     document.getElementById('lang-toggle')?.addEventListener('click', toggleLanguage);
     document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
@@ -375,14 +383,47 @@ function buildLayout() {
     });
 }
 
+function isDarkTheme() {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function syncThemeIcon() {
+    const icon = document.querySelector('#theme-toggle i');
+    if (icon) icon.className = 'fa-solid ' + (isDarkTheme() ? 'fa-sun' : 'fa-moon');
+}
+
 function toggleTheme() {
     const root = document.documentElement;
-    const isDark = root.dataset.theme
-        ? root.dataset.theme === 'dark'
-        : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const next = isDark ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('site_theme', next);
+    const next = isDarkTheme() ? 'light' : 'dark';
+    const apply = () => {
+        root.dataset.theme = next;
+        localStorage.setItem('site_theme', next);
+        syncThemeIcon();
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { apply(); return; }
+
+    // Circular reveal from the button (View Transitions API)
+    if (document.startViewTransition) {
+        const rect = document.getElementById('theme-toggle').getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const transition = document.startViewTransition(apply);
+        transition.ready.then(() => {
+            root.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 600, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+            );
+        }).catch(() => {});
+        return;
+    }
+
+    // Fallback: smooth colour cross-fade
+    root.classList.add('theme-anim');
+    apply();
+    setTimeout(() => root.classList.remove('theme-anim'), 600);
 }
 
 // =========================================
