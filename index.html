@@ -2,6 +2,7 @@
 <html lang="en" id="html-tag" dir="ltr">
 <head>
     <meta charset="UTF-8">
+    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ammar Al-Banna | Computer Science & Engineering Portfolio</title>
     
@@ -22,42 +23,62 @@
     <link rel="icon" href="assets/images/icon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
 
-    <header class="index-header">
-        <button class="index-lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle language">AR</button>
-        <div class="profile">
-            <img class="avatar" src="assets/images/avatar.jpg" width="200" height="200" alt="Ammar Al-Banna" data-i18n-alt="avatarAlt">
-            <h1 class="index-name" data-i18n="name">Ammar Mohammed Al-Banna</h1>
-            <p class="index-title" data-i18n="jobTitle">Computer Science and Engineering</p>
-        </div>
-    </header>
+    <main id="main">
+        <section class="hero">
+            <div class="container">
+                <img class="avatar" src="assets/images/avatar.jpg" width="132" height="132" alt="Ammar Al-Banna" data-i18n-alt="avatarAlt">
+                <h1 data-i18n="name">Ammar Mohammed Al-Banna</h1>
+                <p class="hero-title" data-i18n="jobTitle">Computer Science and Engineering</p>
+                <p class="hero-bio" data-i18n="bio">Passionate CS Engineer focusing on innovative solutions and scalable systems.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="projects.html"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="projectsBtn">Projects</span></a>
+                    <a class="btn btn-ghost" href="cv.html"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="cvBtn">CV</span></a>
+                </div>
+            </div>
+        </section>
 
-    <main class="index-main">
-        <div class="index-buttons" dir="ltr">
-            <a href="projects.html" class="index-btn" data-i18n="projectsBtn">Projects</a>
-            <a href="cv.html" class="index-btn gold" data-i18n="cvBtn">CV</a>
-            <a href="skills.html" class="index-btn" data-i18n="skillsBtn">Skills</a> 
-        </div>
-        
-        <p class="index-bio" data-i18n="bio">Passionate CS Engineer focusing on innovative solutions and scalable systems.</p>
-        
-        <div class="index-grid">
-            <a href="mailto:ammar.m.banna@gmail.com" class="index-card"><i class="fa-solid fa-envelope"></i> <span>ammar.m.banna@gmail.com</span></a>
-            <a href="https://wa.me/966551794244" target="_blank" rel="noopener" class="index-card"><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 55 179 4244</span></a>
-            <a href="https://linkedin.com/in/ammar-al-banna" target="_blank" rel="noopener" class="index-card"><i class="fa-brands fa-linkedin"></i> <span data-i18n="linkName" dir="ltr">Ammar Al-Banna</span></a>
-            <a href="https://github.com/Ammar-Banna" target="_blank" rel="noopener" class="index-card"><i class="fa-brands fa-github"></i> <span data-i18n="githubName" dir="ltr">github.com/Ammar-Banna</span></a>
-        </div>
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i><span data-i18n="exploreTitle">Explore</span></h2>
+                <div class="link-grid">
+                    <a class="card link-card" href="projects.html">
+                        <span class="icon-tile"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span>
+                        <div><h3 data-i18n="projectsBtn">Projects</h3><p data-i18n="exploreProjects">Web apps, automation tools and desktop applications I have built.</p></div>
+                        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                    </a>
+                    <a class="card link-card" href="skills.html">
+                        <span class="icon-tile"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                        <div><h3 data-i18n="skillsBtn">Skills</h3><p data-i18n="exploreSkills">Engineering, AI, data, design and hardware — in detail.</p></div>
+                        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                    </a>
+                    <a class="card link-card" href="cv.html">
+                        <span class="icon-tile"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                        <div><h3 data-i18n="cvBtn">CV</h3><p data-i18n="exploreCv">Experience, education, certificates and a downloadable PDF.</p></div>
+                        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <h2 class="section-title"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span data-i18n="contactTitle">Get in touch</span></h2>
+                <div class="contact-grid">
+                    <a class="card contact-card" href="mailto:ammar.m.banna@gmail.com"><span class="icon-tile"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span dir="ltr">ammar.m.banna@gmail.com</span></a>
+                    <a class="card contact-card" href="https://wa.me/966551794244" target="_blank" rel="noopener"><span class="icon-tile"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span dir="ltr">+966 55 179 4244</span></a>
+                    <a class="card contact-card" href="https://linkedin.com/in/ammar-al-banna" target="_blank" rel="noopener"><span class="icon-tile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span><span dir="ltr">linkedin.com/in/ammar-al-banna</span></a>
+                    <a class="card contact-card" href="https://github.com/Ammar-Banna" target="_blank" rel="noopener"><span class="icon-tile"><i class="fa-brands fa-github" aria-hidden="true"></i></span><span dir="ltr">github.com/Ammar-Banna</span></a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer">
-        <p data-i18n="footerText">© 2026 Ammar Al-Banna. All Rights Reserved.</p>
-    </footer>
+    <footer class="site-footer" id="site-footer"></footer>
 
     <script src="js/script.js" defer></script>
 </body>

@@ -2,6 +2,7 @@
 <html lang="en" id="html-tag" dir="ltr">
 <head>
     <meta charset="UTF-8">
+    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skills | Ammar Al-Banna</title>
 
@@ -22,55 +23,49 @@
     <link rel="icon" href="assets/images/icon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="skills">
+    <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
 
-    <nav class="header-top skill-header" id="header-top">
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle language">AR</button>
-        <h1 class="header-title" data-i18n="pageTitle">Skills</h1>
-        <div class="nav-links">
-            <a href="projects.html" class="nav-btn gold" data-i18n-title="projectsBtn" title="Projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></a>
-            <a href="cv.html" class="nav-btn gold" data-i18n-title="cvBtn" title="CV">CV</a>
-            <a href="index.html" class="nav-btn gold" data-i18n-title="profileBtn" title="Profile"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
-        </div>
-    </nav>
-    
-    <header class="skills-header">
-        <h1 data-i18n="pageHeader">Professional Skills</h1>
-        <p data-i18n="pageSub">A detailed breakdown of my capabilities, combining aesthetic design with robust engineering.</p>
-    </header>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <h1 data-i18n="pageHeader">Professional Skills</h1>
+                <p data-i18n="pageSub">A detailed breakdown of my capabilities, combining aesthetic design with robust engineering.</p>
+            </div>
+        </section>
 
-    <main class="skills-wrapper">
-        <div class="skills-grid">
-            
-            <div class="skill-card" id="technical-skills">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-laptop-code bg-icon"></i>
+        <section class="section">
+            <div class="container">
+                <div class="skills-grid">
+            <div class="card skill-card" id="technical-skills">
+                <div class="icon-tile"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="techTitle">Core <span class="highlight-gold">Engineering</span></h2>
+                    <h2 class="title" data-i18n-html="techTitle">Core <span class="highlight">Engineering</span></h2>
                     <h3 class="skill-sig"><em data-i18n="techSub">Technical Skills</em></h3>
                     <p class="description" data-i18n-html="techDesc">
                         I build <span class="bold-word">robust systems</span> and scalable apps. From <span class="accent-word">backend logic</span> to <span class="bold-word">desktop GUIs</span>, I focus on clean architecture and high-performance code.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-brands fa-python"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
                             <span data-i18n="ts1">Python & PyQt</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-globe"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
                             <span data-i18n="ts2">Web (HTML/CSS/JS)</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-database"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
                             <span data-i18n="ts3">SQL Server</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-terminal"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
                             <span data-i18n="ts4">PowerShell Auto</span>
                         </div>
                     </div>
@@ -78,30 +73,29 @@
                 </div>
             </div>
 
-            <div class="skill-card" id="ai-interaction">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-robot bg-icon"></i>
+            <div class="card skill-card" id="ai-interaction">
+                <div class="icon-tile"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="aiTitle">AI <span class="highlight-gold">Synergy</span></h2>
+                    <h2 class="title" data-i18n-html="aiTitle">AI <span class="highlight">Synergy</span></h2>
                     <h3 class="skill-sig"><em data-i18n="aiSub">Artificial Intelligence Interaction</em></h3>
                     <p class="description" data-i18n-html="aiDesc">
                         Mastering the art of <span class="accent-word">communication with machines</span>. I use <span class="bold-word">Prompt Engineering</span> to accelerate development and solve complex algorithmic hurdles.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-pen-to-square"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></div>
                             <span data-i18n="ai1">Prompt Structuring</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
                             <span data-i18n="ai2">Task Formulation</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-bug-slash"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-bug-slash" aria-hidden="true"></i></div>
                             <span data-i18n="ai3">AI Debugging</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-code-branch"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
                             <span data-i18n="ai4">Logic Breakdown</span>
                         </div>
                     </div>
@@ -109,30 +103,29 @@
                 </div>
             </div>
 
-            <div class="skill-card" id="data-analysis">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-chart-pie bg-icon"></i>
+            <div class="card skill-card" id="data-analysis">
+                <div class="icon-tile"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="dataTitle">Data <span class="highlight-gold">Mastery</span></h2>
+                    <h2 class="title" data-i18n-html="dataTitle">Data <span class="highlight">Mastery</span></h2>
                     <h3 class="skill-sig"><em data-i18n="dataSub">Data & Analysis</em></h3>
                     <p class="description" data-i18n-html="dataDesc">
                         Numbers tell a story if you know how to read them. I excel at <span class="bold-word">structuring chaos</span> into <span class="accent-word">organized datasets</span> for deep analysis.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-table"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-table" aria-hidden="true"></i></div>
                             <span data-i18n="da1">Data Structuring</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
                             <span data-i18n="da2">Complex Analysis</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-file-excel"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-file-excel" aria-hidden="true"></i></div>
                             <span data-i18n="da3">Advanced Excel</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-filter"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
                             <span data-i18n="da4">Data Cleaning</span>
                         </div>
                     </div>
@@ -140,30 +133,29 @@
                 </div>
             </div>
 
-            <div class="skill-card" id="design-creativity">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-palette bg-icon"></i>
+            <div class="card skill-card" id="design-creativity">
+                <div class="icon-tile"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="designTitle">Artistic <span class="highlight-gold">Instinct</span></h2>
+                    <h2 class="title" data-i18n-html="designTitle">Artistic <span class="highlight">Instinct</span></h2>
                     <h3 class="skill-sig"><em data-i18n="designSub">Design & Creativity</em></h3>
                     <p class="description" data-i18n-html="designDesc">
-                        I live and breathe <span class="accent-word">design</span> and <span class="accent-word">art</span>. From sketching to <span class="bold-word">UI/UX design</span>, my creative eye turns concepts into <span class="highlight-gold">stunning realities</span>.
+                        I live and breathe <span class="accent-word">design</span> and <span class="accent-word">art</span>. From sketching to <span class="bold-word">UI/UX design</span>, my creative eye turns concepts into <span class="highlight">stunning realities</span>.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-object-group"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-object-group" aria-hidden="true"></i></div>
                             <span data-i18n="ds1">UI/UX Design</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-palette"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
                             <span data-i18n="ds2">Photoshop</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
                             <span data-i18n="ds3">Digital Art</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-eye"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-eye" aria-hidden="true"></i></div>
                             <span data-i18n="ds4">Attention to Detail</span>
                         </div>
                     </div>
@@ -171,30 +163,29 @@
                 </div>
             </div>
 
-            <div class="skill-card" id="systems-hardware">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-server bg-icon"></i>
+            <div class="card skill-card" id="systems-hardware">
+                <div class="icon-tile"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="sysTitle">Hardware <span class="highlight-gold">Expertise</span></h2>
+                    <h2 class="title" data-i18n-html="sysTitle">Hardware <span class="highlight">Expertise</span></h2>
                     <h3 class="skill-sig"><em data-i18n="sysSub">Systems & Hardware</em></h3>
                     <p class="description" data-i18n-html="sysDesc">
                         Deep understanding of <span class="bold-word">IT infrastructure</span>. I diagnose, assemble, and optimize hardware to ensure <span class="accent-word">maximum performance</span>.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
                             <span data-i18n="sh1">PC Assembly</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-stethoscope"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
                             <span data-i18n="sh2">Troubleshooting</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-gauge-high"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
                             <span data-i18n="sh3">Optimization</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
                             <span data-i18n="sh4">Network Basics</span>
                         </div>
                     </div>
@@ -202,43 +193,41 @@
                 </div>
             </div>
 
-            <div class="skill-card" id="additional-skills">
-                <div class="bg-layer"></div>
-                <i class="fa-solid fa-layer-group bg-icon"></i>
+            <div class="card skill-card" id="additional-skills">
+                <div class="icon-tile"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
                 <div class="card-inner">
-                    <h2 class="title" data-i18n-html="addTitle">Professional <span class="highlight-gold">Toolkit</span></h2>
+                    <h2 class="title" data-i18n-html="addTitle">Professional <span class="highlight">Toolkit</span></h2>
                     <h3 class="skill-sig"><em data-i18n="addSub">Additional Skills</em></h3>
                     <p class="description" data-i18n-html="addDesc">
                         Beyond coding, I excel at <span class="bold-word">communicating ideas</span>. Crafting clear documentation and engaging presentations is <span class="accent-word">second nature</span>.
                     </p>
                     <div class="clean-skill-list">
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-file-signature"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
                             <span data-i18n="ad1">Tech Docs</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-person-chalkboard"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i></div>
                             <span data-i18n="ad2">Presentations</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-lightbulb"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
                             <span data-i18n="ad3">Problem Solving</span>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-icon-wrapper"><i class="fa-solid fa-users"></i></div>
+                            <div class="skill-icon-wrapper"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
                             <span data-i18n="ad4">Team Collaboration</span>
                         </div>
                     </div>
                     <div class="signature" data-i18n="addSig">Delivering clarity, structure, and impact in every project.</div>
                 </div>
             </div>
-
-        </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer">
-        <p data-i18n="footerText">© 2026 Ammar Al-Banna. All Rights Reserved.</p>
-    </footer>
+    <footer class="site-footer" id="site-footer"></footer>
 
     <script src="js/script.js" defer></script>
 </body>

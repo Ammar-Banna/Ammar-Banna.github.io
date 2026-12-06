@@ -10,14 +10,14 @@
 // =========================================
 const translations = {
     en: {
-        langBtn: "AR",
+        langBtn: "العربية",
         dir: "ltr",
         
         // Common
         projectsBtn: "Projects",
         cvBtn: "CV",
         skillsBtn: "Skills",
-        profileBtn: "Profile",
+        profileBtn: "Home",
         location: "Saudi Arabia, Al-Sharqiya",
         footerText: "© 2026 Ammar Al-Banna. All Rights Reserved.",
         name: "Ammar Mohammed Al-Banna",
@@ -66,32 +66,32 @@ const translations = {
         pageTitle: "Skills",
         pageHeader: "Professional Skills",
         pageSub: "A detailed breakdown of my capabilities, combining aesthetic design with robust engineering.",
-        techTitle: 'Core <span class="highlight-gold">Engineering</span>',
+        techTitle: 'Core <span class="highlight">Engineering</span>',
         techSub: 'Technical Skills',
         techDesc: 'I build <span class="bold-word">robust systems</span> and scalable apps. From <span class="accent-word">backend logic</span> to <span class="bold-word">desktop GUIs</span>, I focus on clean architecture and high-performance code.',
         ts1: "Python & PyQt", ts2: "Web (HTML/CSS/JS)", ts3: "SQL Server", ts4: "PowerShell Auto",
         techSig: "Turning complex logic into seamless software solutions.",
-        aiTitle: 'AI <span class="highlight-gold">Synergy</span>',
+        aiTitle: 'AI <span class="highlight">Synergy</span>',
         aiSub: 'Artificial Intelligence Interaction',
         aiDesc: 'Mastering the art of <span class="accent-word">communication with machines</span>. I use <span class="bold-word">Prompt Engineering</span> to accelerate development and solve complex algorithmic hurdles.',
         ai1: "Prompt Structuring", ai2: "Task Formulation", ai3: "AI Debugging", ai4: "Logic Breakdown",
         aiSig: "Bridging human intent and machine execution perfectly.",
-        dataTitle: 'Data <span class="highlight-gold">Mastery</span>',
+        dataTitle: 'Data <span class="highlight">Mastery</span>',
         dataSub: 'Data & Analysis',
         dataDesc: 'Numbers tell a story if you know how to read them. I excel at <span class="bold-word">structuring chaos</span> into <span class="accent-word">organized datasets</span> for deep analysis.',
         da1: "Data Structuring", da2: "Complex Analysis", da3: "Advanced Excel", da4: "Data Cleaning",
         dataSig: "Transforming raw inputs into structured, actionable insights.",
-        designTitle: 'Artistic <span class="highlight-gold">Instinct</span>',
+        designTitle: 'Artistic <span class="highlight">Instinct</span>',
         designSub: 'Design & Creativity',
-        designDesc: 'I live and breathe <span class="accent-word">design</span> and <span class="accent-word">art</span>. From sketching to <span class="bold-word">UI/UX design</span>, my creative eye turns concepts into <span class="highlight-gold">stunning realities</span>.',
+        designDesc: 'I live and breathe <span class="accent-word">design</span> and <span class="accent-word">art</span>. From sketching to <span class="bold-word">UI/UX design</span>, my creative eye turns concepts into <span class="highlight">stunning realities</span>.',
         ds1: "UI/UX Design", ds2: "Photoshop", ds3: "Digital Art", ds4: "Attention to Detail",
         designSig: "Not just an engineer — a creative force driven by precision.",
-        sysTitle: 'Hardware <span class="highlight-gold">Expertise</span>',
+        sysTitle: 'Hardware <span class="highlight">Expertise</span>',
         sysSub: 'Systems & Hardware',
         sysDesc: 'Deep understanding of <span class="bold-word">IT infrastructure</span>. I diagnose, assemble, and optimize hardware to ensure <span class="accent-word">maximum performance</span>.',
         sh1: "PC Assembly", sh2: "Troubleshooting", sh3: "Optimization", sh4: "Network Basics",
         sysSig: "Building and maintaining the physical backbone of technology.",
-        addTitle: 'Professional <span class="highlight-gold">Toolkit</span>',
+        addTitle: 'Professional <span class="highlight">Toolkit</span>',
         addSub: 'Additional Skills',
         addDesc: 'Beyond coding, I excel at <span class="bold-word">communicating ideas</span>. Crafting clear documentation and engaging presentations is <span class="accent-word">second nature</span>.',
         ad1: "Tech Docs", ad2: "Presentations", ad3: "Problem Solving", ad4: "Team Collaboration",
@@ -125,11 +125,26 @@ const translations = {
         downloadCvBtn: "Download CV",
 
         // Page titles, a11y & filter
+        skipLink: "Skip to content",
         title_index: "Ammar Al-Banna | Computer Science & Engineering Portfolio",
         title_projects: "Projects | Ammar Al-Banna",
         title_cv: "CV | Ammar Al-Banna",
         title_skills: "Skills | Ammar Al-Banna",
-        filterAll: "All",
+        brandName: "Ammar Al-Banna",
+        themeAria: "Toggle dark mode",
+        menuAria: "Open menu",
+        mainNav: "Main navigation",
+        exploreTitle: "Explore",
+        exploreProjects: "Web apps, automation tools and desktop applications I have built.",
+        exploreSkills: "Engineering, AI, data, design and hardware — in detail.",
+        exploreCv: "Experience, education, certificates and a downloadable PDF.",
+        contactTitle: "Get in touch",
+        projectsSub: "Selected work across web, automation and desktop development.",
+        cvSub: "Experience, education, skills and certificates.",
+        badgeWeb: "Web App",
+        badgeAuto: "Automation",
+        badgeDesktop: "Desktop App",
+        credTitle: "Demo login",
         prevImg: "Previous image",
         nextImg: "Next image",
         close: "Close",
@@ -141,7 +156,7 @@ const translations = {
         cvPrevAlt: "CV preview"
     },
     ar: {
-        langBtn: "EN",
+        langBtn: "English",
         dir: "rtl",
         
         // Common
@@ -197,32 +212,32 @@ const translations = {
         pageTitle: "المهارات",
         pageHeader: "المهارات المهنية",
         pageSub: "تفصيل دقيق لقدراتي، يجمع بين التصميم الجمالي والهندسة البرمجية المتينة.",
-        techTitle: 'الهندسة <span class="highlight-gold">البرمجية</span>',
+        techTitle: 'الهندسة <span class="highlight">البرمجية</span>',
         techSub: 'المهارات التقنية',
         techDesc: 'أبني <span class="bold-word">أنظمة قوية</span> وتطبيقات قابلة للتوسع. من <span class="accent-word">المنطق البرمجي</span> إلى <span class="bold-word">واجهات المستخدم</span>، أركز على الكود النظيف والأداء العالي.',
         ts1: "بايثون و PyQt", ts2: "تطوير الويب", ts3: "قواعد SQL", ts4: "أتمتة PowerShell",
         techSig: "تحويل المنطق المعقد إلى حلول برمجية سلسة.",
-        aiTitle: 'التناغم مع <span class="highlight-gold">الـ AI</span>',
+        aiTitle: 'التناغم مع <span class="highlight">الـ AI</span>',
         aiSub: 'التفاعل مع الذكاء الاصطناعي',
         aiDesc: 'إتقان فن <span class="accent-word">التواصل مع الآلة</span>. أستخدم <span class="bold-word">هندسة الأوامر</span> لتسريع التطوير وتجاوز العقبات الخوارزمية المعقدة.',
         ai1: "هيكلة الأوامر", ai2: "صياغة المهام", ai3: "تنقيح الأكواد", ai4: "تفكيك المنطق",
         aiSig: "ربط القصد البشري بالتنفيذ الآلي بدقة تامة.",
-        dataTitle: 'إتقان <span class="highlight-gold">البيانات</span>',
+        dataTitle: 'إتقان <span class="highlight">البيانات</span>',
         dataSub: 'البيانات والتحليل',
         dataDesc: 'الأرقام تروي قصة إذا عرفت كيف تقرأها. أتميز في <span class="bold-word">تنظيم الفوضى</span> وتحويلها إلى <span class="accent-word">بيانات مهيكلة</span> للتحليل العميق.',
         da1: "هيكلة البيانات", da2: "التحليل المعقد", da3: "إكسل المتقدم", da4: "تنظيف البيانات",
         dataSig: "تحويل المدخلات الخام إلى رؤى منظمة وقابلة للتطبيق.",
-        designTitle: 'الحس <span class="highlight-gold">الفني</span>',
+        designTitle: 'الحس <span class="highlight">الفني</span>',
         designSub: 'التصميم والإبداع',
-        designDesc: 'أعيش وأتنفس <span class="accent-word">التصميم</span> و<span class="accent-word">الفن</span>. من التخطيط إلى <span class="bold-word">تصميم UI/UX</span>، عيني الإبداعية تحول الأفكار لـ <span class="highlight-gold">واقع مذهل</span>.',
+        designDesc: 'أعيش وأتنفس <span class="accent-word">التصميم</span> و<span class="accent-word">الفن</span>. من التخطيط إلى <span class="bold-word">تصميم UI/UX</span>، عيني الإبداعية تحول الأفكار لـ <span class="highlight">واقع مذهل</span>.',
         ds1: "تصميم UI/UX", ds2: "فوتوشوب", ds3: "الفن الرقمي", ds4: "الاهتمام بالتفاصيل",
         designSig: "لست مجرد مهندس — بل قوة إبداعية يقودها الشغف.",
-        sysTitle: 'خبرة <span class="highlight-gold">العتاد</span>',
+        sysTitle: 'خبرة <span class="highlight">العتاد</span>',
         sysSub: 'الأنظمة والعتاد',
         sysDesc: 'فهم عميق لـ <span class="bold-word">البنية التحتية التقنية</span>. أقوم بتشخيص، تجميع، وتحسين الأجهزة لضمان <span class="accent-word">أقصى أداء</span>.',
         sh1: "تجميع الحواسيب", sh2: "اكتشاف الأعطال", sh3: "تحسين الأداء", sh4: "أساسيات الشبكات",
         sysSig: "بناء وصيانة العمود الفقري المادي للتكنولوجيا.",
-        addTitle: 'الأدوات <span class="highlight-gold">المهنية</span>',
+        addTitle: 'الأدوات <span class="highlight">المهنية</span>',
         addSub: 'مهارات إضافية',
         addDesc: 'أبعد من البرمجة، أبرز في <span class="bold-word">توصيل الأفكار</span>. كتابة التوثيقات وتصميم العروض التقديمية هي <span class="accent-word">طبيعتي الثانية</span>.',
         ad1: "التوثيق التقني", ad2: "العروض التقديمية", ad3: "حل المشكلات", ad4: "العمل الجماعي",
@@ -256,11 +271,26 @@ const translations = {
         downloadCvBtn: "تنزيل",
 
         // Page titles, a11y & filter
+        skipLink: "تخطَّ إلى المحتوى",
         title_index: "عمار البنا | بورتفوليو علوم وهندسة الحاسب",
         title_projects: "المشاريع | عمار البنا",
         title_cv: "السيرة الذاتية | عمار البنا",
         title_skills: "المهارات | عمار البنا",
-        filterAll: "الكل",
+        brandName: "عمار البنا",
+        themeAria: "تبديل الوضع الداكن",
+        menuAria: "فتح القائمة",
+        mainNav: "التنقل الرئيسي",
+        exploreTitle: "استكشف",
+        exploreProjects: "تطبيقات ويب وأدوات أتمتة وتطبيقات سطح مكتب قمت ببنائها.",
+        exploreSkills: "الهندسة والذكاء الاصطناعي والبيانات والتصميم والعتاد بالتفصيل.",
+        exploreCv: "الخبرات والتعليم والشهادات مع ملف PDF للتنزيل.",
+        contactTitle: "تواصل معي",
+        projectsSub: "أعمال مختارة في تطوير الويب والأتمتة وتطبيقات سطح المكتب.",
+        cvSub: "الخبرات والتعليم والمهارات والشهادات.",
+        badgeWeb: "تطبيق ويب",
+        badgeAuto: "أتمتة",
+        badgeDesktop: "تطبيق سطح مكتب",
+        credTitle: "حساب تجريبي",
         prevImg: "الصورة السابقة",
         nextImg: "الصورة التالية",
         close: "إغلاق",
@@ -272,6 +302,88 @@ const translations = {
         cvPrevAlt: "معاينة السيرة الذاتية"
     }
 };
+
+// =========================================
+// 2a. Shared layout (header + footer on every page)
+// To add a page: add an entry to SITE.pages (and a translation key).
+// =========================================
+const SITE = {
+    pages: [
+        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'fa-house' },
+        { id: 'projects', href: 'projects.html', key: 'projectsBtn', icon: 'fa-folder-open' },
+        { id: 'skills',   href: 'skills.html',   key: 'skillsBtn',   icon: 'fa-layer-group' },
+        { id: 'cv',       href: 'cv.html',       key: 'cvBtn',       icon: 'fa-file-lines' }
+    ],
+    socials: [
+        { label: 'Email',    href: 'mailto:ammar.m.banna@gmail.com',     icon: 'fa-solid fa-envelope' },
+        { label: 'WhatsApp', href: 'https://wa.me/966551794244',         icon: 'fa-brands fa-whatsapp' },
+        { label: 'LinkedIn', href: 'https://linkedin.com/in/ammar-al-banna', icon: 'fa-brands fa-linkedin-in' },
+        { label: 'GitHub',   href: 'https://github.com/Ammar-Banna',     icon: 'fa-brands fa-github' }
+    ]
+};
+
+function buildLayout() {
+    const page = document.body.dataset.page;
+
+    const navLinks = SITE.pages.map(p =>
+        `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ''}><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span data-i18n="${p.key}"></span></a>`
+    ).join('');
+
+    const header = document.getElementById('site-header');
+    if (header) {
+        header.innerHTML = `
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="assets/images/avatar.jpg" width="36" height="36" alt="">
+                <span data-i18n="brandName">Ammar Al-Banna</span>
+            </a>
+            <nav class="site-nav" id="site-nav" data-i18n-aria="mainNav" aria-label="Main navigation">${navLinks}</nav>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+                <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">العربية</button>
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            </div>
+        </div>`;
+    }
+
+    const footer = document.getElementById('site-footer');
+    if (footer) {
+        const footerLinks = SITE.pages.map(p => `<a href="${p.href}" data-i18n="${p.key}"></a>`).join('');
+        const social = SITE.socials.map(s =>
+            `<a href="${s.href}" aria-label="${s.label}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><i class="${s.icon}" aria-hidden="true"></i></a>`
+        ).join('');
+        footer.innerHTML = `
+        <div class="container footer-inner">
+            <div class="footer-brand"><strong data-i18n="name">Ammar Mohammed Al-Banna</strong><span data-i18n="jobTitle">Computer Science and Engineering</span></div>
+            <nav class="footer-nav" data-i18n-aria="mainNav" aria-label="Footer navigation">${footerLinks}</nav>
+            <div class="footer-social">${social}</div>
+        </div>
+        <div class="container footer-bottom"><p data-i18n="footerText"></p></div>`;
+    }
+
+    // Header behaviour
+    document.getElementById('lang-toggle')?.addEventListener('click', toggleLanguage);
+    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+    const menuBtn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('site-nav');
+    menuBtn?.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open);
+    });
+    nav?.addEventListener('click', (e) => {
+        if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+}
+
+function toggleTheme() {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = isDark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('site_theme', next);
+}
 
 // =========================================
 // 2. Language Management (Persistent via localStorage)
@@ -350,39 +462,22 @@ function toggleLanguage() {
 // 3. UI Interactions & Animations
 // =========================================
 document.addEventListener('DOMContentLoaded', () => {
-    // 3.1 Apply persistent language
+    // 3.1 Shared header/footer, then persistent language
+    buildLayout();
     applyLanguage();
 
-    // 3.2 Scroll Header Logic (CV & Skills)
-    const headerTop = document.getElementById('header-top');
-    const cvHeader = document.querySelector('.cv-header');
-    
-    if (headerTop) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 30) {
-                headerTop.classList.add('scrolled');
-                if(cvHeader) cvHeader.classList.add('scrolled');
-            } else {
-                headerTop.classList.remove('scrolled');
-                if(cvHeader) cvHeader.classList.remove('scrolled');
-            }
-        });
-    }
-
-    // 3.3 Scroll Animations (Intersection Observer)
-    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    // 3.3 Scroll reveal
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
+        entries.forEach(entry => {
             if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.classList.add('visible');
-                }, index * 100);
+                entry.target.classList.add('visible');
                 observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
 
-    document.querySelectorAll('.project-card, .skill-card').forEach(card => {
+    document.querySelectorAll('.card').forEach(card => {
+        card.classList.add('reveal');
         observer.observe(card);
     });
 
@@ -431,25 +526,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const open = () => openLightbox(img.src);
         img.addEventListener('click', open);
         makeKeyboardActivatable(img, open);
-    });
-
-    // 3.6 Projects filter
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(btn => {
-        btn.setAttribute('aria-pressed', btn.classList.contains('active'));
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-            filterButtons.forEach(b => {
-                const on = b === btn;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-pressed', on);
-            });
-            document.querySelectorAll('.project-section').forEach(section => {
-                section.hidden = !(filter === 'all' || section.dataset.cat === filter);
-                // Make freshly revealed cards visible right away
-                section.querySelectorAll('.project-card').forEach(c => c.classList.add('visible'));
-            });
-        });
     });
 });
 
