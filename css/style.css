@@ -39,6 +39,7 @@
     --radius-sm: 10px;
     --maxw: 1120px;
     --header-h: 68px;
+    color-scheme: light dark;
     --font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -377,7 +378,7 @@ button { font: inherit; color: inherit; }
     color: var(--text);
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.footer-social a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); text-decoration: none; }
+.footer-social a:hover { background: var(--surface-2); border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
 .footer-bottom {
     padding-block: 1rem 1.75rem;
     border-top: 1px solid var(--border);
@@ -796,3 +797,38 @@ html.vt-shrink::view-transition-new(root) { z-index: 1; }
 html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
     transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
 }
+
+
+/* =========================================================
+   15. Brand colours for logos (social + technology icons)
+   light-dark() picks the right shade for each theme.
+   ========================================================= */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Social */
+.fa-whatsapp { color: #25d366; }
+.fa-linkedin-in { color: light-dark(#0a66c2, #70b5f9); }
+.fa-github { color: light-dark(#181717, #ffffff); }
+/* …on the always-dark hero */
+.hero-contacts .fa-whatsapp { color: #25d366; }
+.hero-contacts .fa-linkedin-in { color: #70b5f9; }
+.hero-contacts .fa-github { color: #ffffff; }
+
+/* Technologies */
+.chip[data-tech] i { color: var(--tc, var(--accent-bright)); }
+.chip[data-tech="html"]       { --tc: #e34f26; }
+.chip[data-tech="css"]        { --tc: light-dark(#1572b6, #3b9de8); }
+.chip[data-tech="js"]         { --tc: #f7df1e; }
+.chip[data-tech="js"] i       { filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.55)); }
+.chip[data-tech="python"]     { --tc: light-dark(#3776ab, #4b8bbe); }
+.chip[data-tech="flask"]      { --tc: var(--text); }
+.chip[data-tech="sqlite"]     { --tc: #0f80cc; }
+.chip[data-tech="csharp"]     { --tc: light-dark(#9b4f96, #c27bbd); }
+.chip[data-tech="aspnet"]     { --tc: light-dark(#512bd4, #8c6ff0); }
+.chip[data-tech="sqlserver"]  { --tc: light-dark(#cc2927, #e5504e); }
+.chip[data-tech="powershell"] { --tc: #5391fe; }
+.chip[data-tech="winforms"]   { --tc: light-dark(#0078d4, #3aa0f0); }
+.chip[data-tech="xml"]        { --tc: light-dark(#e8850c, #f89820); }
+.chip[data-tech="pyqt"]       { --tc: light-dark(#2db34a, #41cd52); }
+.chip[data-tech="excel"]      { --tc: light-dark(#217346, #33c481); }
