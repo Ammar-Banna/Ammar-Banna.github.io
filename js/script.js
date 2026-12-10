@@ -151,7 +151,8 @@ const translations = {
         prevImg: "Previous image",
         nextImg: "Next image",
         close: "Close",
-        langAria: "Switch language",
+        langAria: "AR – Switch to Arabic",
+        footerNav: "Footer navigation",
         avatarAlt: "Ammar Al-Banna",
         coopAlt: "Experience certificate",
         uniAlt: "Degree certificate",
@@ -300,7 +301,8 @@ const translations = {
         prevImg: "الصورة السابقة",
         nextImg: "الصورة التالية",
         close: "إغلاق",
-        langAria: "تبديل اللغة",
+        langAria: "EN – التبديل إلى الإنجليزية",
+        footerNav: "روابط التذييل",
         avatarAlt: "عمار البنا",
         coopAlt: "شهادة الخبرة",
         uniAlt: "شهادة التخرج",
@@ -346,7 +348,7 @@ function buildLayout() {
             <nav class="site-nav" id="site-nav" data-i18n-aria="mainNav" aria-label="Main navigation">${navLinks}</nav>
             <div class="header-actions">
                 <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-                <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">AR</button>
+                <button type="button" class="lang-btn" id="lang-toggle" aria-label="AR – Switch to Arabic">AR</button>
                 <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
             </div>
         </div>`;
@@ -361,7 +363,7 @@ function buildLayout() {
         footer.innerHTML = `
         <div class="container footer-inner">
             <div class="footer-brand"><strong data-i18n="name">Ammar Mohammed Al-Banna</strong><span data-i18n="jobTitle">Computer Science and Engineering</span></div>
-            <nav class="footer-nav" data-i18n-aria="mainNav" aria-label="Footer navigation">${footerLinks}</nav>
+            <nav class="footer-nav" data-i18n-aria="footerNav" aria-label="Footer navigation">${footerLinks}</nav>
             <div class="footer-social">${social}</div>
         </div>
         <div class="container footer-bottom"><p data-i18n="footerText"></p></div>`;
@@ -391,6 +393,9 @@ function isDarkTheme() {
 function syncThemeIcon() {
     const icon = document.querySelector('#theme-toggle i');
     if (icon) icon.className = 'fa-solid ' + (isDarkTheme() ? 'fa-sun' : 'fa-moon');
+    // Browser UI colour follows the page background
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#090040');
 }
 
 function toggleTheme() {
@@ -549,7 +554,8 @@ document.addEventListener('DOMContentLoaded', () => {
             img.onclick = () => openLightbox(imageUrls, index);
             makeKeyboardActivatable(img, () => openLightbox(imageUrls, index));
 
-            let dot = document.createElement('span');
+            const dot = document.createElement('button');
+            dot.type = 'button';
             dot.className = 'dot';
             if (index === 0) dot.classList.add('active');
             
@@ -557,8 +563,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 carousel.scrollTo({ left: carousel.clientWidth * index, behavior: 'smooth' });
             };
             dot.onclick = goToSlide;
-            makeKeyboardActivatable(dot, goToSlide);
             dot.setAttribute('aria-label', (index + 1) + ' / ' + images.length);
+            if (index === 0) dot.setAttribute('aria-current', 'true');
             dotsContainer.appendChild(dot);
         });
 
@@ -566,7 +572,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         carousel.addEventListener('scroll', () => {
             let index = Math.round(Math.abs(carousel.scrollLeft) / carousel.clientWidth);
-            dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+                if (i === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+            });
         });
 
         if(prevBtn && nextBtn) {
@@ -655,6 +664,7 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 let currentLightboxImages = []; 
 let currentLightboxIndex = 0;
+let lightboxOpener = null;
 
 // Used in Projects page (Array of images)
 function openLightbox(imagesArrayOrSrc, startIndex = 0) {
@@ -671,7 +681,10 @@ function openLightbox(imagesArrayOrSrc, startIndex = 0) {
         lightboxImg.src = imagesArrayOrSrc;
     }
     
+    lightboxOpener = document.activeElement;
     lightbox.classList.add('active');
+    // Move keyboard focus into the dialog
+    lightbox.querySelector('.lightbox-close')?.focus();
 }
 
 function closeLightbox(event) {
@@ -679,6 +692,9 @@ function closeLightbox(event) {
     // Close if clicking outside the image or on the close button
     if (!event || event.target === lightbox || event.target.classList.contains('lightbox-close')) {
         lightbox.classList.remove('active');
+        // Return focus to the image that opened the viewer
+        if (lightboxOpener && typeof lightboxOpener.focus === 'function') lightboxOpener.focus();
+        lightboxOpener = null;
     }
 }
 
@@ -700,7 +716,17 @@ if(lightbox) {
 // Keyboard support for the lightbox: Esc closes, arrows navigate
 document.addEventListener('keydown', (e) => {
     if (!lightbox || !lightbox.classList.contains('active')) return;
+    const rtl = document.documentElement.dir === 'rtl';
     if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft') navigateLightbox(-1);
-    else if (e.key === 'ArrowRight') navigateLightbox(1);
+    else if (e.key === 'ArrowLeft') navigateLightbox(rtl ? 1 : -1);
+    else if (e.key === 'ArrowRight') navigateLightbox(rtl ? -1 : 1);
+    else if (e.key === 'Tab') {
+        // Keep focus inside the dialog
+        const items = Array.from(lightbox.querySelectorAll('button')).filter(b => b.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!lightbox.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
 });

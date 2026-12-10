@@ -125,7 +125,7 @@ main { flex: 1; }
 
 h1, h2, h3, h4, p, ul { margin: 0; }
 ul { padding-inline-start: 1.2rem; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-strong); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; }
@@ -364,7 +364,7 @@ button { font: inherit; color: inherit; }
 .footer-brand strong { display: block; font-size: 1.05rem; }
 .footer-brand span { color: var(--muted); font-size: 0.9rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-.footer-nav a { color: var(--muted); font-size: 0.9rem; }
+.footer-nav a { color: var(--muted); font-size: 0.9rem; display: inline-flex; align-items: center; min-height: 44px; }
 .footer-nav a:hover { color: var(--accent-strong); }
 .footer-social { display: flex; gap: 0.5rem; }
 .footer-social a {
@@ -474,7 +474,7 @@ button { font: inherit; color: inherit; }
 .project-card.wide { grid-column: 1 / -1; }
 
 .card-header { display: flex; align-items: center; gap: 0.9rem; }
-.card-header h3 { font-size: 1.2rem; line-height: 1.35; }
+.card-header h2, .card-header h3 { font-size: 1.2rem; line-height: 1.35; }
 .card-header .badge { margin-top: 0.2rem; }
 .card-desc { color: var(--muted); }
 
@@ -542,6 +542,7 @@ button { font: inherit; color: inherit; }
 .carousel-img {
     flex: 0 0 100%;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     scroll-snap-align: center;
     object-fit: cover;
@@ -567,14 +568,28 @@ button { font: inherit; color: inherit; }
 .carousel-btn.prev { left: 0.6rem; }
 .carousel-btn.next { right: 0.6rem; }
 .dots { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.6rem; direction: ltr; }
+.dots { gap: 0; }
+/* 24x24 hit area, small visible dot drawn with ::before */
 .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--border);
+    position: relative;
+    width: 24px; height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.dot::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 4px;
+    background: var(--border);
     transition: background 0.2s, width 0.2s;
 }
-.dot.active { background: var(--accent); width: 22px; border-radius: 99px; }
+.dot.active::before { background: var(--accent); width: 22px; }
+.dot:focus-visible { outline-offset: 0; }
 
 @media (max-width: 900px) {
     .projects-grid { grid-template-columns: 1fr; }
@@ -733,8 +748,8 @@ button { font: inherit; color: inherit; }
     visibility: hidden;
     transition: opacity 0.25s, visibility 0.25s;
 }
-.lightbox-overlay.active { opacity: 1; visibility: visible; }
-.lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: var(--radius-sm); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.lightbox-overlay.active { opacity: 1; visibility: visible; transition: opacity 0.25s, visibility 0s; }
+.lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: var(--radius-sm); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
 .lightbox-close, .lightbox-btn {
     position: absolute;
     background: rgba(255, 255, 255, 0.12);
@@ -751,10 +766,11 @@ button { font: inherit; color: inherit; }
     transition: background 0.2s;
 }
 .lightbox-close:hover, .lightbox-btn:hover { background: var(--accent); }
-.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-close { top: 1rem; inset-inline-end: 1rem; }
 .lightbox-btn { top: 50%; transform: translateY(-50%); }
-.lightbox-btn.prev { left: 1rem; }
-.lightbox-btn.next { right: 1rem; }
+.lightbox-btn.prev { inset-inline-start: 1rem; }
+.lightbox-btn.next { inset-inline-end: 1rem; }
+[dir="rtl"] .lightbox-btn i { transform: scaleX(-1); }
 
 /* ---------- 12. Motion & accessibility ---------- */
 html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
