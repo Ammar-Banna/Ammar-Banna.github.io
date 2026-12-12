@@ -146,6 +146,9 @@ const translations = {
         prevImg: "Previous image",
         nextImg: "Next image",
         close: "Close",
+        demoVideo: "Project demo video",
+        imageViewer: "Image viewer",
+        openPdf: "Open PDF",
         langAria: "AR – Switch to Arabic",
         footerNav: "Footer navigation",
         avatarAlt: "Ammar Al-Banna",
@@ -291,6 +294,9 @@ const translations = {
         prevImg: "الصورة السابقة",
         nextImg: "الصورة التالية",
         close: "إغلاق",
+        demoVideo: "فيديو توضيحي للمشروع",
+        imageViewer: "عارض الصور",
+        openPdf: "فتح ملف PDF",
         langAria: "EN – التبديل إلى الإنجليزية",
         footerNav: "روابط التذييل",
         avatarAlt: "عمار البنا",
@@ -489,7 +495,7 @@ function applyLanguage() {
 
     // Carousel image alts follow the project title
     document.querySelectorAll('.project-card').forEach(card => {
-        const heading = card.querySelector('h3');
+        const heading = card.querySelector('.card-header h2, .card-header h3');
         card.querySelectorAll('.carousel-img').forEach((img, i) => {
             if (heading) img.alt = heading.textContent.trim() + ' – ' + (i + 1);
         });
