@@ -88,7 +88,7 @@ const translations = {
         sysC1: "PC Assembly", sysC2: "Troubleshooting", sysC3: "Performance Tuning", sysC4: "Networking Basics",
         sysUsed: "Co-op training, Deanship of E-Learning and Digital Transformation",
         addTitle: "Documentation & Communication",
-        addDesc: "I explain technical work clearly to people who don't know its details.",
+        addDesc: "I make technical work easy to understand through reports and presentations.",
         addC1: "Technical Docs", addC2: "Presentations", addC3: "Technical Diagrams", addC4: "Translation",
         addUsed: "RTL vs LTR explainer diagram for <a href=\"https://github.com/Novalist-Project/novalist-official/releases/tag/v3.8.0\" target=\"_blank\" rel=\"noopener\" translate=\"no\">Novalist</a>",
 
@@ -233,7 +233,7 @@ const translations = {
         sysC1: "تجميع الأجهزة", sysC2: "تشخيص الأعطال", sysC3: "تحسين الأداء", sysC4: "أساسيات الشبكات",
         sysUsed: "التدريب التعاوني، عمادة التعلم الإلكتروني والتحول الرقمي",
         addTitle: "التوثيق والتواصل",
-        addDesc: "أشرح العمل التقني بوضوح لمن لا يعرف تفاصيله.",
+        addDesc: "أجعل العمل التقني سهل الفهم من خلال التقارير والعروض التقديمية.",
         addC1: "التوثيق التقني", addC2: "العروض التقديمية", addC3: "المخططات التقنية", addC4: "الترجمة",
         addUsed: "مخطط RTL مقابل LTR لبرنامج <a href=\"https://github.com/Novalist-Project/novalist-official/releases/tag/v3.8.0\" target=\"_blank\" rel=\"noopener\" translate=\"no\">Novalist</a>",
 
