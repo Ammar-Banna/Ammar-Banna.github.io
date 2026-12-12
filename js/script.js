@@ -94,7 +94,7 @@ const translations = {
 
         // CV
         cvTitlePage: "Curriculum Vitae",
-        summary: "I craft efficient and intuitive software experiences by blending Computer Science with a strong sense of design. I specialize in <strong>automation, data organization,</strong> and <strong>UI design</strong>, turning complex ideas into simple, elegant solutions.",
+        summary: "Computer engineer working where software meets design. I focus on <strong>automation</strong>, <strong>data organization</strong> and <strong>interface design</strong>, building web and desktop apps that are clear and easy to use.",
         expTitle: "Work Experience",
         jobTitleExp: "Systems Support Engineer (CO-OP)",
         jobLocation: "Deanship of E-Learning and digital transformation, University of Hafr Al-Batin",
@@ -239,7 +239,7 @@ const translations = {
 
         // CV
         cvTitlePage: "السيرة الذاتية",
-        summary: "أصنع تجارب برمجية فعالة وسهلة الاستخدام بدمج علوم الحاسب مع حس التصميم. أختص في <strong>الأتمتة، تنظيم البيانات،</strong> و <strong>تصميم الواجهات</strong>، وأحول الأفكار المعقدة إلى حلول بسيطة وأنيقة.",
+        summary: "مهندس حاسوب يجمع بين البرمجة والتصميم. أعمل على <strong>الأتمتة</strong> و<strong>تنظيم البيانات</strong> و<strong>تصميم الواجهات</strong>، وأبني تطبيقات ويب ومكتبية واضحة وسهلة الاستخدام.",
         expTitle: "الخبرة العملية",
         jobTitleExp: "مهندس دعم أنظمة (تدريب تعاوني)",
         jobLocation: "عمادة التعلم الإلكتروني والتحول الرقمي، جامعة حفر الباطن",
