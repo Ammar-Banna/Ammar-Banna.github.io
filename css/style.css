@@ -326,6 +326,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 520px) {
     .brand-last { display: none; }
 }
+@keyframes menu-grow {
+    from { opacity: 0; transform: scale(0.94, 0.6); }
+    to   { opacity: 1; transform: none; }
+}
 
 @media (max-width: 800px) {
     .menu-toggle { display: inline-flex; }
@@ -343,7 +347,12 @@ button { font: inherit; color: inherit; }
         box-shadow: var(--shadow);
         display: none;
     }
-    .site-nav.open { display: flex; }
+    .site-nav.open {
+        display: flex;
+        /* Grows out of the menu button (x origin is set from JS) */
+        transform-origin: var(--menu-ox, 100%) 0;
+        animation: menu-grow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .site-nav a { padding: 0.75rem 1rem; border-radius: var(--radius-sm); }
     .header-actions { margin-inline-start: auto; }
 }
@@ -523,7 +532,7 @@ button { font: inherit; color: inherit; }
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: #000;
+    background: var(--surface-2);
 }
 
 /* Carousel */
@@ -536,7 +545,7 @@ button { font: inherit; color: inherit; }
     scrollbar-width: none;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: #000;
+    background: var(--surface-2);
 }
 .carousel::-webkit-scrollbar { display: none; }
 .carousel-img {
@@ -693,6 +702,13 @@ button { font: inherit; color: inherit; }
 }
 .cert-thumb:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 
+/* Image placeholders: the reserved box (width/height attributes) shows a quiet
+   tint until the image arrives, then the image fades in. No layout jump. */
+.carousel-img, .cert-thumb, .cv-preview-img { background: var(--surface-2); }
+html.js .img-fade { opacity: 0; transition: opacity 0.35s ease; }
+html.js .cert-thumb.img-fade { transition: opacity 0.35s ease, transform 0.2s, box-shadow 0.2s; }
+html.js .img-fade.is-loaded { opacity: 1; }
+
 .lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 
 /* CV skills: one tidy list, a row per category */
@@ -771,6 +787,9 @@ button { font: inherit; color: inherit; }
 [dir="rtl"] .lightbox-btn i { transform: scaleX(-1); }
 
 /* ---------- 12. Motion & accessibility ---------- */
+/* Arabic visitors: hide the English fallback text until Arabic is applied,
+   so the page never flashes English and then jumps */
+html.i18n-pending body { visibility: hidden; }
 html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
 html.js .reveal.visible { opacity: 1; transform: none; }
 
