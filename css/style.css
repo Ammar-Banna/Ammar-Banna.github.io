@@ -614,7 +614,8 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Icons (assets/icons.svg) ----------
-   One system: 24px grid, 2px stroke, round joins, currentColor.
+   Original icons: solid shapes on one 24-unit grid, filled with currentColor.
+   Brand and technology logos: the official marks (sources listed in the sprite).
    1em square with the same baseline offset as the icon font it replaced,
    so text and buttons keep their size and alignment. */
 .ic {
@@ -624,11 +625,7 @@ button { font: inherit; color: inherit; }
     height: 1em;
     vertical-align: -0.125em;
     overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
 }
 /* Keep the horizontal space of the icon-font glyph each icon replaced
    (those glyphs were 0.625em-1.25em wide), so nothing around it moves.
