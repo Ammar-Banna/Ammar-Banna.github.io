@@ -59,8 +59,8 @@ const translations = {
         feature1: "Flexible Export & Print: Cards can be copied, shared, and printed.",
         feature2: "Excel Integration: Direct data import from Excel files.",
         feature3: "Interactive Data: Clickable emails and phone numbers.",
-        downloadText: "If you're interested, download the application and try out its features.",
-        downloadBtn: "Download",
+        repoText: "The source code and documentation are on GitHub.",
+        repoBtn: "Visit repository",
 
         // Skills
         pageTitle: "Skills",
@@ -207,8 +207,8 @@ const translations = {
         feature1: "مرونة التصدير والطباعة: يمكن نسخ البطاقات ومشاركتها وطباعتها.",
         feature2: "التكامل مع Excel: استيراد البيانات مباشرة من ملفات إكسل.",
         feature3: "بيانات تفاعلية: إمكانية النقر على البريد أو الهاتف للتواصل المباشر.",
-        downloadText: "إذا كنت مهتماً، قم بتنزيل التطبيق وجرب مميزاته.",
-        downloadBtn: "تنزيل",
+        repoText: "الشيفرة المصدرية والتوثيق متاحان على GitHub.",
+        repoBtn: "زيارة المستودع",
 
         // Skills
         pageTitle: "المهارات",
