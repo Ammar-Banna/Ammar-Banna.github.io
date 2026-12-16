@@ -375,6 +375,13 @@ function buildLayout() {
     menuBtn?.addEventListener('click', () => {
         const open = nav.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', open);
+        if (open) {
+            // Let the menu grow from the button that opened it (works in RTL too)
+            // offsetLeft ignores the running scale animation, so the origin is exact
+            const b = menuBtn.getBoundingClientRect();
+            const navLeft = (nav.offsetParent ? nav.offsetParent.getBoundingClientRect().left : 0) + nav.offsetLeft;
+            nav.style.setProperty('--menu-ox', (b.left + b.width / 2 - navLeft) + 'px');
+        }
     });
     nav?.addEventListener('click', (e) => {
         if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
@@ -490,6 +497,8 @@ function applyLanguage() {
 
     // Document language + title
     document.documentElement.lang = currentLang;
+    // Page was held hidden until the stored language was applied (see inline head script)
+    document.documentElement.classList.remove('i18n-pending');
     const page = document.body.dataset.page;
     if (page && t['title_' + page]) document.title = t['title_' + page];
 
@@ -578,6 +587,14 @@ document.addEventListener('DOMContentLoaded', () => {
             prevBtn.onclick = () => carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
             nextBtn.onclick = () => carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
         }
+    });
+
+    // Fade images in once loaded, over their reserved placeholder box
+    document.querySelectorAll('.carousel-img, .cert-thumb, .cv-preview-img').forEach(img => {
+        const done = () => img.classList.add('is-loaded');
+        img.classList.add('img-fade');
+        if (img.complete) done();
+        else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
     });
 
     // 3.5 Certificates / CV preview lightbox (keyboard accessible)
