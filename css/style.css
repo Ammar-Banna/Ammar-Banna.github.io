@@ -223,7 +223,7 @@ button { font: inherit; color: inherit; }
     font-weight: 500;
     line-height: 1.4;
 }
-.chip i { color: var(--accent-bright); font-size: 0.95rem; }
+.chip .ic { color: var(--accent-bright); font-size: 0.95rem; }
 
 .badge {
     display: inline-block;
@@ -245,7 +245,7 @@ button { font: inherit; color: inherit; }
     margin-block: 2.5rem 1.25rem;
 }
 .section-title:first-child { margin-top: 0; }
-.section-title i { color: var(--accent-bright); font-size: 1.1rem; }
+.section-title .ic { color: var(--accent-bright); font-size: 1.1rem; }
 
 /* ---------- 4. Header ---------- */
 .site-header {
@@ -444,7 +444,7 @@ button { font: inherit; color: inherit; }
 .hero-contacts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
 .hero-contacts a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--hero-text); font-size: 0.9rem; opacity: 0.9; }
 .hero-contacts a:hover { opacity: 1; text-decoration: none; }
-.hero-contacts i { color: var(--hero-muted); }
+.hero-contacts .ic { color: var(--hero-muted); }
 
 /* ---------- 7. Home page ---------- */
 .contact-grid {
@@ -470,6 +470,8 @@ button { font: inherit; color: inherit; }
 .link-card h3 { font-size: 1.1rem; }
 .link-card p { margin-top: 0.25rem; color: var(--muted); font-size: 0.92rem; }
 .link-card .arrow { margin-inline-start: auto; color: var(--accent); align-self: center; }
+/* auto start margin above: put the whole width compensation on the end side */
+.link-card .arrow.ic-w448 { margin-inline-end: -0.125em; }
 [dir="rtl"] .link-card .arrow { transform: scaleX(-1); }
 
 /* ---------- 8. Projects ---------- */
@@ -610,6 +612,33 @@ button { font: inherit; color: inherit; }
     .card-actions { flex-direction: column; align-items: stretch; }
     .card-actions .btn { width: 100%; }
 }
+
+/* ---------- Icons (assets/icons.svg) ----------
+   One system: 24px grid, 2px stroke, round joins, currentColor.
+   1em square with the same baseline offset as the icon font it replaced,
+   so text and buttons keep their size and alignment. */
+.ic {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* Keep the horizontal space of the icon-font glyph each icon replaced
+   (those glyphs were 0.625em-1.25em wide), so nothing around it moves.
+   The drawing stays a uniform 1em; only the box it takes up changes. */
+.ic-w320 { margin-inline: -0.1875em; }
+.ic-w384 { margin-inline: -0.125em; }
+.ic-w448 { margin-inline: -0.0625em; }
+.ic-w496 { margin-inline: -0.015625em; }
+.ic-w576 { margin-inline: 0.0625em; }
+.ic-w640 { margin-inline: 0.125em; }
 
 /* ---------- 9. Skills ---------- */
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -784,7 +813,7 @@ html.js .img-fade.is-loaded { opacity: 1; }
 .lightbox-btn { top: 50%; transform: translateY(-50%); }
 .lightbox-btn.prev { inset-inline-start: 1rem; }
 .lightbox-btn.next { inset-inline-end: 1rem; }
-[dir="rtl"] .lightbox-btn i { transform: scaleX(-1); }
+[dir="rtl"] .lightbox-btn .ic { transform: scaleX(-1); }
 
 /* ---------- 12. Motion & accessibility ---------- */
 /* Arabic visitors: hide the English fallback text until Arabic is applied,
@@ -840,20 +869,20 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 :root[data-theme="dark"] { color-scheme: dark; }
 
 /* Social */
-.fa-whatsapp { color: #25d366; }
-.fa-linkedin-in { color: light-dark(#0a66c2, #70b5f9); }
-.fa-github { color: light-dark(#181717, #ffffff); }
+.ic-whatsapp { color: #25d366; }
+.ic-linkedin { color: light-dark(#0a66c2, #70b5f9); }
+.ic-github { color: light-dark(#181717, #ffffff); }
 /* …on the always-dark hero */
-.hero-contacts .fa-whatsapp { color: #25d366; }
-.hero-contacts .fa-linkedin-in { color: #70b5f9; }
-.hero-contacts .fa-github { color: #ffffff; }
+.hero-contacts .ic-whatsapp { color: #25d366; }
+.hero-contacts .ic-linkedin { color: #70b5f9; }
+.hero-contacts .ic-github { color: #ffffff; }
 
 /* Technologies */
-.chip[data-tech] i { color: var(--tc, var(--accent-bright)); }
+.chip[data-tech] .ic { color: var(--tc, var(--accent-bright)); }
 .chip[data-tech="html"]       { --tc: #e34f26; }
 .chip[data-tech="css"]        { --tc: light-dark(#1572b6, #3b9de8); }
 .chip[data-tech="js"]         { --tc: #f7df1e; }
-.chip[data-tech="js"] i       { filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.55)); }
+.chip[data-tech="js"] .ic       { filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.55)); }
 .chip[data-tech="python"]     { --tc: light-dark(#3776ab, #4b8bbe); }
 .chip[data-tech="flask"]      { --tc: var(--text); }
 .chip[data-tech="sqlite"]     { --tc: #0f80cc; }

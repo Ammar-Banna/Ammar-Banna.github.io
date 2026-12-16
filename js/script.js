@@ -313,24 +313,30 @@ const translations = {
 // =========================================
 const SITE = {
     pages: [
-        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'fa-house', header: false }, // the brand already links home
-        { id: 'projects', href: 'projects.html', key: 'projectsBtn', icon: 'fa-folder-open' },
-        { id: 'skills',   href: 'skills.html',   key: 'skillsBtn',   icon: 'fa-layer-group' },
-        { id: 'cv',       href: 'cv.html',       key: 'cvBtn',       icon: 'fa-file-lines' }
+        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'projects', header: false }, // the brand already links home
+        { id: 'projects', href: 'projects.html', key: 'projectsBtn', icon: 'projects', w: 576 },
+        { id: 'skills',   href: 'skills.html',   key: 'skillsBtn',   icon: 'skills', w: 576 },
+        { id: 'cv',       href: 'cv.html',       key: 'cvBtn',       icon: 'cv', w: 384 }
     ],
     socials: [
-        { label: 'Email',    href: 'mailto:ammar.m.banna@gmail.com',     icon: 'fa-solid fa-envelope' },
-        { label: 'WhatsApp', href: 'https://wa.me/966551794244',         icon: 'fa-brands fa-whatsapp' },
-        { label: 'LinkedIn', href: 'https://linkedin.com/in/ammar-al-banna', icon: 'fa-brands fa-linkedin-in' },
-        { label: 'GitHub',   href: 'https://github.com/Ammar-Banna',     icon: 'fa-brands fa-github' }
+        { label: 'Email',    href: 'mailto:ammar.m.banna@gmail.com',     icon: 'mail' },
+        { label: 'WhatsApp', href: 'https://wa.me/966551794244',         icon: 'whatsapp', brand: true, w: 448 },
+        { label: 'LinkedIn', href: 'https://linkedin.com/in/ammar-al-banna', icon: 'linkedin', brand: true, w: 448 },
+        { label: 'GitHub',   href: 'https://github.com/Ammar-Banna',     icon: 'github', brand: true, w: 496 }
     ]
 };
+
+// Inline SVG icon from the site sprite (assets/icons.svg). Decorative: the
+// surrounding link or button carries the accessible name.
+function icon(name, extraClass = '') {
+    return `<svg class="ic${extraClass ? ' ' + extraClass : ''}" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-${name}"></use></svg>`;
+}
 
 function buildLayout() {
     const page = document.body.dataset.page;
 
     const navLinks = SITE.pages.filter(p => p.header !== false).map(p =>
-        `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ''}><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span data-i18n="${p.key}"></span></a>`
+        `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ''}>${icon(p.icon, p.w ? 'ic-w' + p.w : '')}<span data-i18n="${p.key}"></span></a>`
     ).join('');
 
     const header = document.getElementById('site-header');
@@ -343,9 +349,9 @@ function buildLayout() {
             </a>
             <nav class="site-nav" id="site-nav" data-i18n-aria="mainNav" aria-label="Main navigation">${navLinks}</nav>
             <div class="header-actions">
-                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode">${icon('moon')}</button>
                 <button type="button" class="lang-btn" id="lang-toggle" aria-label="AR – Switch to Arabic">AR</button>
-                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${icon('menu')}</button>
             </div>
         </div>`;
     }
@@ -354,7 +360,7 @@ function buildLayout() {
     if (footer) {
         const footerLinks = SITE.pages.map(p => `<a href="${p.href}" data-i18n="${p.key}"></a>`).join('');
         const social = SITE.socials.map(s =>
-            `<a href="${s.href}" aria-label="${s.label}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><i class="${s.icon}" aria-hidden="true"></i></a>`
+            `<a href="${s.href}" aria-label="${s.label}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${icon(s.icon, [s.brand ? 'ic-' + s.icon : '', s.w ? 'ic-w' + s.w : ''].join(' ').trim())}</a>`
         ).join('');
         footer.innerHTML = `
         <div class="container footer-inner">
@@ -394,8 +400,8 @@ function isDarkTheme() {
 }
 
 function syncThemeIcon() {
-    const icon = document.querySelector('#theme-toggle i');
-    if (icon) icon.className = 'fa-solid ' + (isDarkTheme() ? 'fa-sun' : 'fa-moon');
+    const use = document.querySelector('#theme-toggle use');
+    if (use) use.setAttribute('href', 'assets/icons.svg#i-' + (isDarkTheme() ? 'sun' : 'moon'));
     // Browser UI colour follows the page background
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#090040');
