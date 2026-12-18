@@ -147,6 +147,10 @@ const translations = {
         nextImg: "Next image",
         close: "Close",
         demoVideo: "Project demo video",
+        dateWorkFrom: "Jan 2025",
+        dateWorkTo: "Aug 2025",
+        dateEduFrom: "Aug 2020",
+        dateEduTo: "Jan 2026",
         playVideo: "Play demo video",
         videoNote: "Loads from YouTube when you press play",
         watchOnYt: "Watch on YouTube",
@@ -298,6 +302,10 @@ const translations = {
         nextImg: "الصورة التالية",
         close: "إغلاق",
         demoVideo: "فيديو توضيحي للمشروع",
+        dateWorkFrom: "يناير 2025",
+        dateWorkTo: "أغسطس 2025",
+        dateEduFrom: "أغسطس 2020",
+        dateEduTo: "يناير 2026",
         playVideo: "تشغيل الفيديو التوضيحي",
         videoNote: "يُحمَّل من YouTube عند الضغط على التشغيل",
         watchOnYt: "المشاهدة على YouTube",
@@ -611,7 +619,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3.5 Certificates / CV preview lightbox (keyboard accessible)
     document.querySelectorAll('.cert-thumb').forEach(img => {
-        const open = () => openLightbox(img.src);
+        // thumbnails show a small file; the viewer opens the full-size image
+        const open = () => openLightbox(img.dataset.full || img.src);
         img.addEventListener('click', open);
         makeKeyboardActivatable(img, open);
     });

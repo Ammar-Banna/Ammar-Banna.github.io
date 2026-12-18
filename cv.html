@@ -2,7 +2,7 @@
 <html lang="en" id="html-tag" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}})();</script>
+    <script>(function(){var r=document.documentElement,ar=false;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){ar=true;r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}(ar?['arabic-400']:['latin-400']).forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='assets/fonts/ibm-plex-sans-arabic-'+f+'-normal.woff2';document.head.appendChild(l);});})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV | Ammar Al-Banna</title>
 
@@ -53,7 +53,7 @@
             <div class="card timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">01/2025 - 08/2025</div>
+                    <div class="timeline-date"><time datetime="2025-01" data-i18n="dateWorkFrom">Jan 2025</time> – <time datetime="2025-08" data-i18n="dateWorkTo">Aug 2025</time></div>
                     <div class="timeline-title" data-i18n="jobTitleExp">Systems Support Engineer (CO-OP)</div>
                     <div class="timeline-subtitle" data-i18n="jobLocation">Deanship of E-Learning and digital transformation, University of Hafr Al-Batin</div>
                     <div class="timeline-desc">
@@ -63,7 +63,7 @@
                             <li>Managed hardware inventory, component replacement, and server rack organization.</li>
                         </ul>
                     </div>
-                    <img width="1213" height="856" src="assets/images/coopCer.webp" class="cert-thumb" loading="lazy" alt="Experience Certificate" data-i18n-alt="coopAlt">
+                    <img width="425" height="300" src="assets/images/thumbs/coopCer.webp" data-full="assets/images/coopCer.webp" class="cert-thumb" loading="lazy" alt="Experience Certificate" data-i18n-alt="coopAlt">
                 </div>
             </div>
 
@@ -71,7 +71,7 @@
             <div class="card timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">08/2020 – 01/2026</div>
+                    <div class="timeline-date"><time datetime="2020-08" data-i18n="dateEduFrom">Aug 2020</time> – <time datetime="2026-01" data-i18n="dateEduTo">Jan 2026</time></div>
                     <div class="timeline-title" data-i18n="degreeTitle">Bachelor of Computer Science and Engineering</div>
                     <div class="timeline-subtitle" data-i18n="uniName">University of Hafr Al-Batin</div>
                     <div class="timeline-desc">
@@ -80,8 +80,8 @@
                         </ul>
                     </div>
                     <div class="certs-container">
-                        <img width="1280" height="911" src="assets/images/uniCer.webp" class="cert-thumb" loading="lazy" alt="Degree Certificate" data-i18n-alt="uniAlt">
-                        <img width="1600" height="1131" src="assets/images/behaviorCer.webp" class="cert-thumb" loading="lazy" alt="Behavior Certificate" data-i18n-alt="behAlt">
+                        <img width="422" height="300" src="assets/images/thumbs/uniCer.webp" data-full="assets/images/uniCer.webp" class="cert-thumb" loading="lazy" alt="Degree Certificate" data-i18n-alt="uniAlt">
+                        <img width="424" height="300" src="assets/images/thumbs/behaviorCer.webp" data-full="assets/images/behaviorCer.webp" class="cert-thumb" loading="lazy" alt="Behavior Certificate" data-i18n-alt="behAlt">
                     </div>
                 </div>
             </div>
@@ -137,7 +137,7 @@
                 <aside class="cv-sidebar">
                     <div class="card cv-download">
                         <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" rel="noopener" title="Open PDF" data-i18n-title="openPdf">
-                            <img width="985" height="1400" src="assets/images/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt" loading="lazy">
+                            <img width="720" height="1023" src="assets/images/thumbs/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt" loading="lazy">
                         </a>
                         <div class="cv-download-info">
                             <strong data-i18n="cvFileTitle">Ammar Al-Banna — CV</strong>
