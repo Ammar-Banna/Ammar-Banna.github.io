@@ -224,6 +224,8 @@ body {
 main { flex: 1; }
 
 h1, h2, h3, h4, p, ul { margin: 0; }
+/* Even line lengths in multi-line headings (no single word left alone on the last line) */
+h1, h2, h3, h4 { text-wrap: balance; }
 ul { padding-inline-start: 1.2rem; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-strong); text-decoration: none; }
@@ -273,9 +275,10 @@ button { font: inherit; color: inherit; }
     line-height: 1.2;
     cursor: pointer;
     text-decoration: none !important;
-    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    transition: background 0.2s, border-color 0.2s, transform 0.12s ease-out;
 }
-.btn:active { transform: translateY(1px); }
+/* Pressed: a slight shrink confirms the tap */
+.btn:active { transform: scale(0.97); }
 .btn-primary { background: var(--accent-2); color: var(--ink); }
 .btn-primary:hover { background: #ffd93d; }
 .btn-ghost {
@@ -417,8 +420,9 @@ button { font: inherit; color: inherit; }
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, transform 0.12s ease-out;
 }
+.icon-btn:active, .lang-btn:active { transform: scale(0.94); }
 .icon-btn { padding-inline: 0; width: 38px; }
 .icon-btn:hover, .lang-btn:hover { background: var(--surface-2); border-color: var(--accent); }
 .menu-toggle { display: none; }
