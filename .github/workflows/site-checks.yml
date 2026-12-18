@@ -1,0 +1,21 @@
+# Fast checks on every push: the Content-Security-Policy hashes must match the
+# inline <script>/<style> blocks (otherwise browsers would block them).
+# If this fails, run:  python3 tools/update-csp.py
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  csp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: CSP hashes match inline code
+        run: python3 tools/update-csp.py --check
