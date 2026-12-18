@@ -1,0 +1,68 @@
+# Hourly check of the live site, the demo apps and every link (tools/monitor.py).
+# Problems open an issue labelled "site-monitor" (GitHub notifies you about new
+# issues and comments in your own repository). A changed set of problems adds a
+# comment; when everything passes again the issue is closed automatically.
+# Run it by hand from the Actions tab; tick "simulate_failure" to test the alert.
+name: Site monitor
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: 'Add a fake failure to test that the alert arrives'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check site, demos and links
+        id: check
+        continue-on-error: true
+        env:
+          SIMULATE_FAILURE: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_failure }}
+        run: python3 tools/monitor.py
+
+      - name: Show report
+        if: always()
+        run: cat monitor-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the alert issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          label=site-monitor
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh label create "$label" --color D93F0B --description "Opened by the site monitor workflow" 2>/dev/null || true
+          open=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "failure" ]; then
+            sig=$(cat monitor-sig.txt)
+            { cat monitor-report.md; echo; echo "Run: $run_url"; } > body.md
+            if [ -z "$open" ]; then
+              gh issue create --title "Site monitor: problem detected" --label "$label" --body-file body.md
+            elif ! gh issue view "$open" --json body,comments --jq '[.body] + [.comments[].body] | join("\n")' | grep -q "sig:$sig"; then
+              gh issue comment "$open" --body-file body.md
+            else
+              echo "Same problems as already reported in #$open; not notifying again."
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue comment "$open" --body "Recovered: all checks pass again ($run_url)."
+            gh issue close "$open"
+          fi
