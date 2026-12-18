@@ -739,6 +739,10 @@ function navigateLightbox(direction) {
 // Attach lightbox close event generically
 if(lightbox) {
     lightbox.addEventListener('click', closeLightbox);
+    // Previous / next buttons (projects page). Wired here, not with inline
+    // onclick attributes, so the Content Security Policy can forbid inline code.
+    lightbox.querySelector('.lightbox-btn.prev')?.addEventListener('click', () => navigateLightbox(-1));
+    lightbox.querySelector('.lightbox-btn.next')?.addEventListener('click', () => navigateLightbox(1));
 }
 
 // Keyboard support for the lightbox: Esc closes, arrows navigate
