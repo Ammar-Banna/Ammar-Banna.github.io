@@ -629,13 +629,70 @@ button { font: inherit; color: inherit; }
 .credentials strong { color: var(--text); font-weight: 600; }
 .credentials dd, .credentials dt { margin: 0; }
 
-.video-player {
+.video-player,
+.video-facade {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
 }
+
+/* Local placeholder shown until the visitor chooses to play (no YouTube request before that) */
+.video-facade {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, var(--accent-soft), transparent 70%), var(--surface-2);
+}
+.video-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 1rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+.video-play:focus-visible { outline-offset: -4px; }
+.video-play-badge {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease-out;
+}
+@media (hover: hover) {
+    .video-play:hover .video-play-badge { transform: scale(1.06); }
+}
+.video-play:active .video-play-badge { transform: scale(0.97); }
+.video-play-text { font-weight: 600; }
+.video-play-note { font-size: 0.8rem; color: var(--muted); }
+.video-yt-link {
+    position: absolute;
+    inset-block-end: 0.35rem;
+    inset-inline-end: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 0.4rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+.video-yt-link:hover { color: var(--accent-strong); }
 
 /* Carousel */
 .carousel-frame { position: relative; direction: ltr; }
