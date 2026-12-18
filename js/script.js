@@ -147,6 +147,9 @@ const translations = {
         nextImg: "Next image",
         close: "Close",
         demoVideo: "Project demo video",
+        playVideo: "Play demo video",
+        videoNote: "Loads from YouTube when you press play",
+        watchOnYt: "Watch on YouTube",
         imageViewer: "Image viewer",
         openPdf: "Open PDF",
         langAria: "AR – Switch to Arabic",
@@ -295,6 +298,9 @@ const translations = {
         nextImg: "الصورة التالية",
         close: "إغلاق",
         demoVideo: "فيديو توضيحي للمشروع",
+        playVideo: "تشغيل الفيديو التوضيحي",
+        videoNote: "يُحمَّل من YouTube عند الضغط على التشغيل",
+        watchOnYt: "المشاهدة على YouTube",
         imageViewer: "عارض الصور",
         openPdf: "فتح ملف PDF",
         langAria: "EN – التبديل إلى الإنجليزية",
@@ -627,54 +633,48 @@ function makeKeyboardActivatable(el, action) {
 // =========================================
 // 4. Video Playback Control
 // =========================================
-const tag = document.createElement('script');
-tag.src = "https://www.youtube.com/iframe_api";
-const firstScriptTag = document.getElementsByTagName('script')[0];
-firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+// Videos start as a local placeholder ("facade"). Nothing is requested from
+// YouTube until the visitor presses play; the player then loads from
+// youtube-nocookie.com. Players are controlled with postMessage commands, so
+// the YouTube API script is never loaded.
+const YT_ORIGIN = 'https://www.youtube-nocookie.com';
 
-// Array to store YouTube player instances
-const ytPlayers = [];
-
-// Initialize players when the YouTube API is ready
-function onYouTubeIframeAPIReady() {
-    const iframes = document.querySelectorAll('.video-player');
-    
-    iframes.forEach((iframe) => {
-        const player = new YT.Player(iframe.id, {
-            events: {
-                'onStateChange': onPlayerStateChange
-            }
-        });
-        
-        ytPlayers.push({ player: player, element: iframe });
-        videoObserver.observe(iframe);
-    });
-}
-
-// Pause other videos when one starts playing
-function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.PLAYING) {
-        ytPlayers.forEach((p) => {
-            if (p.player !== event.target && typeof p.player.pauseVideo === 'function') {
-                p.player.pauseVideo();
-            }
-        });
+function ytCommand(iframe, func) {
+    if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), YT_ORIGIN);
     }
 }
 
-// Pause video if it scrolls out of the viewport
+// Pause a playing video once it scrolls out of view
 const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-            const p = ytPlayers.find(p => p.element === entry.target);
-            if (p && p.player && typeof p.player.getPlayerState === 'function') {
-                if (p.player.getPlayerState() === YT.PlayerState.PLAYING) {
-                    p.player.pauseVideo();
-                }
-            }
-        }
+        if (!entry.isIntersecting) ytCommand(entry.target, 'pauseVideo');
     });
 }, { threshold: 0.1 });
+
+function startVideo(facade) {
+    const id = facade.dataset.yt;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    // Only one video plays at a time
+    document.querySelectorAll('iframe.video-player').forEach(f => ytCommand(f, 'pauseVideo'));
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'video-player';
+    iframe.id = facade.id;
+    iframe.src = YT_ORIGIN + '/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1';
+    iframe.title = translations[currentLang].demoVideo;
+    iframe.setAttribute('data-i18n-title', 'demoVideo');
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    facade.replaceWith(iframe);
+    iframe.focus();
+    videoObserver.observe(iframe);
+}
+
+document.querySelectorAll('.video-facade .video-play').forEach(btn => {
+    btn.addEventListener('click', () => startVideo(btn.closest('.video-facade')));
+});
 
 // =========================================
 // 5. Lightbox Global Functions
