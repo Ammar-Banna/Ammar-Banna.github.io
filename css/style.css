@@ -631,7 +631,6 @@ button { font: inherit; color: inherit; }
 
 .video-player,
 .video-facade {
-    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--border);
@@ -640,7 +639,10 @@ button { font: inherit; color: inherit; }
 }
 
 /* Local placeholder shown until the visitor chooses to play (no YouTube request before that) */
+/* inline-block like the iframe it stands in for, so it sits on the same line box */
 .video-facade {
+    display: inline-block;
+    vertical-align: baseline;
     position: relative;
     overflow: hidden;
     background: radial-gradient(ellipse at 50% 42%, var(--accent-soft), transparent 70%), var(--surface-2);
