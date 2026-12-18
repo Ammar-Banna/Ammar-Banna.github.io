@@ -2,6 +2,7 @@
 <html lang="en" id="html-tag" dir="ltr">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-txTYXfZSYdimZn6erxQDLPqumjbhVM03jLtBZL4GanA='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Ammar Al-Banna</title>
@@ -201,9 +202,9 @@
 
     <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="imageViewer">
         <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria="close">&times;</button>
-        <button class="lightbox-btn prev" type="button" onclick="navigateLightbox(-1)" aria-label="Previous image" data-i18n-aria="prevImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-prev"></use></svg></button>
+        <button class="lightbox-btn prev" type="button" aria-label="Previous image" data-i18n-aria="prevImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-prev"></use></svg></button>
         <img class="lightbox-img" id="lightbox-img" src="" alt="">
-        <button class="lightbox-btn next" type="button" onclick="navigateLightbox(1)" aria-label="Next image" data-i18n-aria="nextImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"></use></svg></button>
+        <button class="lightbox-btn next" type="button" aria-label="Next image" data-i18n-aria="nextImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"></use></svg></button>
     </div>
 
     <footer class="site-footer" id="site-footer"></footer>
