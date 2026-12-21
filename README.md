@@ -17,7 +17,7 @@ I craft efficient and intuitive software experiences by blending Computer Scienc
 
 ### 💻 Web Applications
 * **[University Classroom Booking System](https://AmmarMBanna.pythonanywhere.com)**: A web application enabling faculty to book classrooms and laboratories electronically to prevent scheduling conflicts. *(Python, Flask, SQLite, HTML, CSS, JS)*
-* **[ASP.NET Survey System](https://ammar-banna.somee.com)**: A platform for creating dynamic surveys, collecting responses, and managing data locally. *(C#, ASP.NET, SQL Server, JS)*
+* **[ASP.NET Survey System](https://surveyasp8.runasp.net/)**: A bilingual (Arabic/English) survey platform: sign up, build surveys with branching and 15+ question types, share by link or QR, and watch results live. *(C#, ASP.NET Core 10, Razor Pages, SQL Server, Dapper, Docker)*
 
 ### ⚙️ Automation Tools
 * **Automated Device Setup Tool**: A PowerShell-based GUI utility to automate software installation and PC configuration, reducing manual setup time by 50%.

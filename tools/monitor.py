@@ -18,7 +18,7 @@ SITE = os.environ.get('SITE_URL', 'https://ammar-banna.github.io').rstrip('/')
 PAGES = ['/', '/projects.html', '/skills.html', '/cv.html']
 ASSETS = ['/css/style.css', '/js/script.js', '/assets/icons.svg',
           '/assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2']
-DEMOS = ['https://AmmarMBanna.pythonanywhere.com', 'https://ammar-banna.somee.com']
+DEMOS = ['https://AmmarMBanna.pythonanywhere.com', 'https://surveyasp8.runasp.net/']
 SLOW_SECONDS = 5.0          # a page slower than this (best of the attempts) counts as a problem
 TIMEOUT = 25                # per request
 DEMO_TIMEOUT = 45           # free hosting can take a while to wake up
