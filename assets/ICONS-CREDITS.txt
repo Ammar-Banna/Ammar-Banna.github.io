@@ -10,7 +10,7 @@ From Simple Icons (https://simpleicons.org), CC0 1.0 Universal:
   GitHub, WhatsApp, HTML5, JavaScript, Python, Flask, .NET, SQLite, XML, Qt, Docker
 
 From Devicon (https://devicon.dev), MIT License:
-  LinkedIn, CSS3, C#, Microsoft SQL Server, PowerShell, Windows, Playwright
+  LinkedIn, CSS3, C#, Microsoft SQL Server, PowerShell, Windows
 
 The MIT License (MIT)
 

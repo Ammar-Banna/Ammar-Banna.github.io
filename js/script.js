@@ -142,6 +142,13 @@ const translations = {
         cvSub: "Experience, education, skills and certificates.",
         badgeWeb: "Web App",
         badgePlatform: "Web Platform",
+        altSv1: "Home page of the survey platform",
+        altSv2: "Survey builder with bilingual fields and branching to sections",
+        altSv3: "Results overview: responses, average time and responses per day",
+        altSv4: "Per-question results with charts and a word cloud",
+        altSv5: "Answering a survey: emoji mood scale and a one-choice question",
+        altSv6: "The survey in Arabic on a phone",
+        altSv7: "My surveys dashboard: 3 of 4 surveys used",
         badgeAuto: "Automation",
         badgeDesktop: "Desktop App",
         credTitle: "Demo login",
@@ -299,6 +306,13 @@ const translations = {
         cvSub: "الخبرات والتعليم والمهارات والشهادات.",
         badgeWeb: "تطبيق ويب",
         badgePlatform: "منصة ويب",
+        altSv1: "الصفحة الرئيسية لمنصة الاستبيانات",
+        altSv2: "منشئ الاستبيانات بحقول باللغتين وتفرّع إلى الأقسام",
+        altSv3: "ملخص النتائج: عدد الردود ومتوسط الوقت والردود اليومية",
+        altSv4: "نتائج كل سؤال برسوم بيانية وسحابة كلمات",
+        altSv5: "الإجابة عن استبيان: مقياس مزاج بالوجوه التعبيرية وسؤال باختيار واحد",
+        altSv6: "الاستبيان بالعربية على الجوال",
+        altSv7: "لوحة «استبياناتي»: 3 من 4 استبيانات مستخدمة",
         badgeAuto: "أتمتة",
         badgeDesktop: "تطبيق سطح مكتب",
         credTitle: "حساب تجريبي",
@@ -526,10 +540,17 @@ function applyLanguage() {
     const page = document.body.dataset.page;
     if (page && t['title_' + page]) document.title = t['title_' + page];
 
+    // Screenshots that exist in both languages follow the page language
+    document.querySelectorAll('img[data-src-ar]').forEach(img => {
+        if (!img.dataset.srcEn) img.dataset.srcEn = img.getAttribute('src');
+        const src = currentLang === 'ar' ? img.dataset.srcAr : img.dataset.srcEn;
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+
     // Carousel image alts follow the project title
     document.querySelectorAll('.project-card').forEach(card => {
         const heading = card.querySelector('.card-header h2, .card-header h3');
-        card.querySelectorAll('.carousel-img').forEach((img, i) => {
+        card.querySelectorAll('.carousel-img:not([data-i18n-alt])').forEach((img, i) => {
             if (heading) img.alt = heading.textContent.trim() + ' – ' + (i + 1);
         });
     });
@@ -577,11 +598,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const prevBtn = wrapper.querySelector('.carousel-btn.prev');
         const nextBtn = wrapper.querySelector('.carousel-btn.next');
         
-        const imageUrls = Array.from(images).map(img => img.src);
+        // Viewer shows the full-size file when there is one, in the current language
+        const fullUrl = img => (currentLang === 'ar' && img.dataset.fullAr) || img.dataset.full || img.src;
+        const open = index => openLightbox(Array.from(images).map(fullUrl), index);
 
         images.forEach((img, index) => {
-            img.onclick = () => openLightbox(imageUrls, index);
-            makeKeyboardActivatable(img, () => openLightbox(imageUrls, index));
+            img.onclick = () => open(index);
+            makeKeyboardActivatable(img, () => open(index));
 
             const dot = document.createElement('button');
             dot.type = 'button';

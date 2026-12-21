@@ -1056,5 +1056,4 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .chip[data-tech="pyqt"]       { --tc: light-dark(#2db34a, #41cd52); }
 .chip[data-tech="excel"]      { --tc: light-dark(#217346, #33c481); }
 .chip[data-tech="docker"]     { --tc: light-dark(#1d63ed, #2496ed); }
-.chip[data-tech="playwright"] { --tc: light-dark(#2ead33, #45ba4b); }
 .chip[data-tech="dapper"]     { --tc: var(--text); }
