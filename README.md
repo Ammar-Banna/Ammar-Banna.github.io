@@ -37,5 +37,5 @@ I craft efficient and intuitive software experiences by blending Computer Scienc
 ## 📫 Let's Connect
 
 * **Email:** [ammar.m.banna@gmail.com](mailto:ammar.m.banna@gmail.com)
-* **LinkedIn:** [Ammar Al-Banna](https://www.linkedin.com/in/ammar-al-banna)
+* **LinkedIn:** [www.linkedin.com/in/ammar-al-banna](https://www.linkedin.com/in/ammar-al-banna)
 * **Portfolio:** [Ammar-Banna.github.io](https://Ammar-Banna.github.io)
