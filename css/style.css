@@ -624,7 +624,6 @@ button { font: inherit; color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 0.75rem 1rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
@@ -633,6 +632,9 @@ button { font: inherit; color: inherit; }
 .credentials strong { color: var(--text); font-weight: 600; }
 .credentials dd, .credentials dt { margin: 0; }
 p.credentials { margin: 0; max-width: 42ch; }
+/* Text and Try button stay on one row: text at the start, button at the end */
+.card-actions .credentials { min-width: 0; }
+.card-actions .btn { flex-shrink: 0; }
 
 .video-player,
 .video-facade {
