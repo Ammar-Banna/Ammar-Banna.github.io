@@ -632,6 +632,7 @@ button { font: inherit; color: inherit; }
 .credentials { display: grid; gap: 0.1rem; font-size: 0.85rem; color: var(--muted); }
 .credentials strong { color: var(--text); font-weight: 600; }
 .credentials dd, .credentials dt { margin: 0; }
+p.credentials { margin: 0; max-width: 42ch; }
 
 .video-player,
 .video-facade {
@@ -1054,3 +1055,6 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .chip[data-tech="xml"]        { --tc: light-dark(#e8850c, #f89820); }
 .chip[data-tech="pyqt"]       { --tc: light-dark(#2db34a, #41cd52); }
 .chip[data-tech="excel"]      { --tc: light-dark(#217346, #33c481); }
+.chip[data-tech="docker"]     { --tc: light-dark(#1d63ed, #2496ed); }
+.chip[data-tech="playwright"] { --tc: light-dark(#2ead33, #45ba4b); }
+.chip[data-tech="dapper"]     { --tc: var(--text); }
