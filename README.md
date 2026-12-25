@@ -20,7 +20,7 @@ I craft efficient and intuitive software experiences by blending Computer Scienc
 * **[ASP.NET Survey System](https://surveyasp8.runasp.net/)** ([code](https://github.com/Ammar-Banna/ASP.NET-Survey-System)): A bilingual survey platform: build surveys with branching and 17 question types, share by link or QR, and watch results live. *(C#, ASP.NET Core 10, Razor Pages, SQL Server, Dapper, Docker)*
 
 ### ⚙️ Automation Tools
-* **[Device Setup Tool](https://github.com/Ammar-Banna/UHB-Maintenance-Tool)**: A portable Windows tool that installs software, applies settings, verifies the result and saves a report per device. The first version, in PowerShell, cut setup time by 50%. *(C#, .NET 10, WPF)*
+* **[UHB Maintenance Tool](https://github.com/Ammar-Banna/UHB-Maintenance-Tool)**: A portable Windows tool that installs software, applies settings, verifies the result and saves a report per device. The first version, in PowerShell, cut setup time by 50%. *(C#, .NET 10, WPF)*
 * **[Auto Reply Typer](https://github.com/Ammar-Banna/Auto-Reply-Typer)**: A Windows side panel that inserts ready-made Arabic and English replies into any program with one click. *(C#, .NET 10, WPF)*
 
 ### 🗂️ Desktop Applications
