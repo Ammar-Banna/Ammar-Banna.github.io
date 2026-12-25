@@ -16,15 +16,15 @@ I craft efficient and intuitive software experiences by blending Computer Scienc
 ## 🚀 Featured Projects
 
 ### 💻 Web Applications
-* **[University Classroom Booking System](https://AmmarMBanna.pythonanywhere.com)**: A web application enabling faculty to book classrooms and laboratories electronically to prevent scheduling conflicts. *(Python, Flask, SQLite, HTML, CSS, JS)*
-* **[ASP.NET Survey System](https://surveyasp8.runasp.net/)**: A bilingual (Arabic/English) survey platform: sign up, build surveys with branching and 15+ question types, share by link or QR, and watch results live. *(C#, ASP.NET Core 10, Razor Pages, SQL Server, Dapper, Docker)*
+* **[University Classroom Booking System](https://AmmarMBanna.pythonanywhere.com)** ([code](https://github.com/Ammar-Banna/University-Classroom-Booking-System)): A bilingual web app for booking classrooms from interactive floor maps and weekly schedules, with no double bookings. *(Python, Flask, SQLite, HTML, CSS, JS, Docker)*
+* **[ASP.NET Survey System](https://surveyasp8.runasp.net/)** ([code](https://github.com/Ammar-Banna/ASP.NET-Survey-System)): A bilingual survey platform: build surveys with branching and 17 question types, share by link or QR, and watch results live. *(C#, ASP.NET Core 10, Razor Pages, SQL Server, Dapper, Docker)*
 
 ### ⚙️ Automation Tools
-* **Automated Device Setup Tool**: A PowerShell-based GUI utility to automate software installation and PC configuration, reducing manual setup time by 50%.
-* **Auto-Typing Tool**: A lightweight PowerShell utility that automatically types pre-defined text snippets to eliminate repetitive copy-pasting.
+* **Device Setup Tool**: A portable Windows tool that installs software, applies settings, verifies the result and saves a report per device. The first version, in PowerShell, cut setup time by 50%. *(C#, .NET 10, WPF)*
+* **[Auto Reply Typer](https://github.com/Ammar-Banna/Auto-Reply-Typer)**: A Windows side panel that inserts ready-made Arabic and English replies into any program with one click. *(C#, .NET 10, WPF)*
 
 ### 🗂️ Desktop Applications
-* **Contact & Business Card Manager**: A PyQt desktop GUI application for managing contacts and digital business cards, supporting Excel data import and multiple export/print formats.
+* **[Phone Directory & Business Cards](https://github.com/Ammar-Banna/Contact-Business-Card-Manager)**: A desktop phone directory with forgiving search that turns every contact into a printable business card. *(Python, PyQt6, Excel/CSV/vCard/JSON)*
 
 ## 💼 Experience & Education
 
