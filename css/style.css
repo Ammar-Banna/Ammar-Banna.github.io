@@ -239,13 +239,6 @@ button { font: inherit; color: inherit; }
     padding-inline: 1.25rem;
 }
 
-.sr-only {
-    position: absolute;
-    width: 1px; height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
 
 .skip-link {
     position: absolute;
@@ -287,7 +280,6 @@ button { font: inherit; color: inherit; }
     border-color: color-mix(in srgb, currentColor 30%, transparent);
 }
 .btn-ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-.btn-sm { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
 
 /* Cards */
 .card {
@@ -639,76 +631,9 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .action-links { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .btn-icon { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.2rem; }
 /* Link or note about a video that shows an older version of the project */
-.old-video, .old-video-note { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.old-video { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
 .old-video { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 24px; }
 .old-video:hover { color: var(--accent-strong); }
-
-.video-player,
-.video-facade {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-}
-
-/* Local placeholder shown until the visitor chooses to play (no YouTube request before that) */
-/* inline-block like the iframe it stands in for, so it sits on the same line box */
-.video-facade {
-    display: inline-block;
-    vertical-align: baseline;
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(ellipse at 50% 42%, var(--accent-soft), transparent 70%), var(--surface-2);
-}
-.video-play {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    width: 100%;
-    padding: 1rem;
-    border: 0;
-    background: none;
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-}
-.video-play:focus-visible { outline-offset: -4px; }
-.video-play-badge {
-    display: grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    margin-bottom: 0.4rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 1.5rem;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s ease-out;
-}
-@media (hover: hover) {
-    .video-play:hover .video-play-badge { transform: scale(1.06); }
-}
-.video-play:active .video-play-badge { transform: scale(0.97); }
-.video-play-text { font-weight: 600; }
-.video-play-note { font-size: 0.8rem; color: var(--muted); }
-.video-yt-link {
-    position: absolute;
-    inset-block-end: 0.35rem;
-    inset-inline-end: 0.5rem;
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-    padding: 0 0.4rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-}
-.video-yt-link:hover { color: var(--accent-strong); }
 
 /* Carousel */
 .carousel-frame { position: relative; direction: ltr; }
@@ -788,8 +713,6 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
     .card-actions .btn-icon { width: 2.75rem; }
     .action-links { width: 100%; }
     /* keep the play text clear of the YouTube link in the corner */
-    .video-play { padding: 0.5rem 0.75rem 1.9rem; gap: 0.15rem; }
-    .video-play-badge { width: 2.75rem; height: 2.75rem; margin-bottom: 0.2rem; font-size: 1.2rem; }
     .action-links .btn-primary { flex: 1; }
 }
 
@@ -822,7 +745,6 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .skill-card { display: flex; flex-direction: column; gap: 0.75rem; }
 .skill-card .icon-tile { margin-bottom: 0.25rem; }
 .skill-card .title { font-size: 1.35rem; line-height: 1.3; }
-.highlight { color: var(--accent-bright); }
 .description { color: var(--muted); }
 
 .clean-skill-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-block: 0.5rem; }
@@ -1066,9 +988,7 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .chip[data-tech="csharp"]     { --tc: light-dark(#9b4f96, #c27bbd); }
 .chip[data-tech="aspnet"]     { --tc: light-dark(#512bd4, #8c6ff0); }
 .chip[data-tech="sqlserver"]  { --tc: light-dark(#cc2927, #e5504e); }
-.chip[data-tech="powershell"] { --tc: #5391fe; }
 .chip[data-tech="winforms"]   { --tc: light-dark(#0078d4, #3aa0f0); }
-.chip[data-tech="xml"]        { --tc: light-dark(#e8850c, #f89820); }
 .chip[data-tech="pyqt"]       { --tc: light-dark(#2db34a, #41cd52); }
 .chip[data-tech="excel"]      { --tc: light-dark(#217346, #33c481); }
 .chip[data-tech="docker"]     { --tc: light-dark(#1d63ed, #2496ed); }

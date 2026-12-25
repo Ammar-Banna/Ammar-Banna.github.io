@@ -24,7 +24,7 @@ TIMEOUT = 25                # per request
 DEMO_TIMEOUT = 45           # free hosting can take a while to wake up
 RETRY_WAITS = [5, 20]       # seconds between attempts (3 attempts in total)
 # Hosts that refuse automated requests or need a login; checking them would only give false alarms
-SKIP_HOSTS = {'linkedin.com', 'www.linkedin.com', 'wa.me', 'www.youtube-nocookie.com'}
+SKIP_HOSTS = {'linkedin.com', 'www.linkedin.com', 'wa.me'}
 UA = 'site-monitor/1.0 (+https://github.com/Ammar-Banna/Ammar-Banna.github.io)'
 
 

@@ -7,10 +7,10 @@ Brand and technology logos are the official marks, unmodified apart from scaling
 They are trademarks of their owners and are used only to name the technology.
 
 From Simple Icons (https://simpleicons.org), CC0 1.0 Universal:
-  GitHub, WhatsApp, HTML5, JavaScript, Python, Flask, .NET, SQLite, XML, Qt, Docker
+  GitHub, WhatsApp, HTML5, JavaScript, Python, Flask, .NET, SQLite, Qt, Docker
 
 From Devicon (https://devicon.dev), MIT License:
-  LinkedIn, CSS3, C#, Microsoft SQL Server, PowerShell, Windows
+  LinkedIn, CSS3, C#, Microsoft SQL Server, Windows
 
 The MIT License (MIT)
 

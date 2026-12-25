@@ -18,23 +18,19 @@ const translations = {
         cvBtn: "CV",
         skillsBtn: "Skills",
         profileBtn: "Home",
-        location: "Saudi Arabia, Al-Sharqiya",
         footerText: "© 2026 Ammar Al-Banna. All Rights Reserved.",
         name: "Ammar Mohammed Al-Banna",
         jobTitle: "Computer Science and Engineering",
         
         // Index
         bio: "Computer engineer working where software meets design, building automation tools and web and desktop apps that are clear and easy to use.",
-        linkName: "Ammar Al-Banna",
 
         // Projects
         projectsTitle: "Projects",
-        webAppsTitle: "Web Applications",
         bookingTitle: "University Classroom Booking System",
         bookingDesc: "A bilingual (Arabic/English) web app for booking university classrooms: find a room on interactive floor maps, see its weekly schedule, and book up to four hours in a few taps.",
         techUsed: "Technologies Used",
         howLook: "How does it look?",
-        howWork: "How it works?",
         surveyTitle: "ASP.NET Survey System",
         surveyDesc: "A bilingual (Arabic/English) survey platform: sign up, build up to 4 surveys with branching and 17 question types, share them by link or QR, and watch results live.",
         whyBuilt: "Why was the project built?",
@@ -42,17 +38,14 @@ const translations = {
         surveyWhy: "Started as a course assignment in ASP.NET WebForms, then rebuilt from scratch on ASP.NET Core 10 to production standards: two-step verification, a visual builder with autosave and undo, live results, abuse reporting, and accessibility checked against WCAG 2.2 AA in both languages.",
         surveyTryNote: "Take the <a href=\"https://surveyasp8.runasp.net/demo\" target=\"_blank\" rel=\"noopener\">demo survey</a> without an account, or sign up and build your own.",
         emailLabel: "Email:",
-        userLabel: "Username:",
         passLabel: "Password:", 
         tryBtn: "Try",
-        autoToolsTitle: "Automation Tools",
         deviceSetupTitle: "Device Setup Tool",
         deviceSetupDesc: "A portable Windows tool that prepares university computers from a USB drive: it recognises each installer and fills in its silent options, installs by device group, verifies the result and saves a report for each device.",
         deviceSetupWhy: "To end the slow, repetitive manual setup of new computers. The first version, a PowerShell tool from my co-op training, cut setup time by 50%; this one is a full rebuild in C# with an Arabic and English interface.",
         autoTypingTitle: "Auto Reply Typer",
         autoTypingDesc: "A Windows side panel that inserts your ready-made Arabic and English replies into any program with one click, with search, favourites and fill-in fields.",
         autoTypingWhy: "To save the time spent retyping or copying the same replies every day. It began as a PowerShell script and is now a C# app: replies arrive whole, the clipboard is restored, and your data stays on your device.",
-        desktopAppsTitle: "Desktop Applications",
         contactCardTitle: "Phone Directory & Business Cards",
         contactCardDesc: "A desktop phone directory that sits at the side of the screen, finds any colleague in seconds, and turns every contact into a printable digital business card. Arabic and English.",
         contactCardWhy: "To turn contact spreadsheets into interactive cards that are easy to find, share and print, all on your own computer.",
@@ -64,7 +57,6 @@ const translations = {
         repoBtn: "Visit repository",
 
         // Skills
-        pageTitle: "Skills",
         pageHeader: "Professional Skills",
         pageSub: "The tools I work with, and where I've used them.",
         usedIn: "Used in:",
@@ -94,7 +86,6 @@ const translations = {
         addProof: "RTL vs LTR explainer diagram for <a href=\"https://github.com/Novalist-Project/novalist-official/releases/tag/v3.8.0\" target=\"_blank\" rel=\"noopener\" translate=\"no\">Novalist</a>",
 
         // CV
-        cvTitlePage: "Curriculum Vitae",
         summary: "Computer engineer working where software meets design. I focus on <strong>automation</strong>, <strong>data organization</strong> and <strong>interface design</strong>, building web and desktop apps that are clear and easy to use.",
         expTitle: "Work Experience",
         jobTitleExp: "Systems Support Engineer (CO-OP)",
@@ -139,7 +130,6 @@ const translations = {
         exploreCv: "Experience, education, certificates and a downloadable PDF.",
         contactTitle: "Get in touch",
         projectsSub: "Selected work across web, automation and desktop development.",
-        cvSub: "Experience, education, skills and certificates.",
         badgeWeb: "Web App",
         badgePlatform: "Web Platform",
         oldVideoLink: "Video of an earlier version",
@@ -150,7 +140,6 @@ const translations = {
         altBk4: "Booking form with duration and purpose",
         altBk5: "The weekly schedule on a phone",
         altBk6: "Home page of the booking system",
-        oldVideoNote: "The video shows the first version, built with PowerShell.",
         altDv1: "Task list for a device group, checked before the run starts",
         altDv2: "Setup in progress, with the result of each task",
         altDv3: "Final summary: what succeeded, what failed and why",
@@ -169,18 +158,13 @@ const translations = {
         altSv7: "My surveys dashboard: 3 of 4 surveys used",
         badgeAuto: "Automation",
         badgeDesktop: "Desktop App",
-        credTitle: "Demo login",
         prevImg: "Previous image",
         nextImg: "Next image",
         close: "Close",
-        demoVideo: "Project demo video",
         dateWorkFrom: "Jan 2025",
         dateWorkTo: "Aug 2025",
         dateEduFrom: "Aug 2020",
         dateEduTo: "Jan 2026",
-        playVideo: "Play demo video",
-        videoNote: "Loads from YouTube when you press play",
-        watchOnYt: "Watch on YouTube",
         imageViewer: "Image viewer",
         openPdf: "Open PDF",
         langAria: "AR – Switch to Arabic",
@@ -200,23 +184,19 @@ const translations = {
         cvBtn: "السيرة الذاتية",
         skillsBtn: "المهارات",
         profileBtn: "الرئيسية",
-        location: "المملكة العربية السعودية، الشرقية",
         footerText: "© 2026 عمار البنا. جميع الحقوق محفوظة.",
         name: "عمار محمد البنا",
         jobTitle: "علوم وهندسة الحاسب",
         
         // Index
         bio: "مهندس حاسوب يجمع بين البرمجة والتصميم، أبني أدوات أتمتة وتطبيقات ويب ومكتبية واضحة وسهلة الاستخدام.",
-        linkName: "عمار البنا",
 
         // Projects
         projectsTitle: "المشاريع",
-        webAppsTitle: "تطبيقات الويب",
         bookingTitle: "نظام حجز القاعات الجامعية",
         bookingDesc: "تطبيق ويب ثنائي اللغة (عربي/إنجليزي) لحجز القاعات الجامعية: اختر القاعة من خرائط تفاعلية للطوابق، وشاهد جدولها الأسبوعي، واحجز حتى أربع ساعات بضغطات قليلة.",
         techUsed: "التقنيات المستخدمة",
         howLook: "كيف يبدو النظام؟",
-        howWork: "كيف يعمل النظام؟",
         surveyTitle: "نظام الاستبيانات ASP.NET",
         surveyDesc: "منصة استبيانات ثنائية اللغة (عربي/إنجليزي): سجّل، وابنِ حتى 4 استبيانات بأسئلة متفرّعة و17 نوعاً من الأسئلة، وشاركها برابط أو رمز QR، وتابع النتائج مباشرة.",
         whyBuilt: "لماذا تم بناء المشروع؟",
@@ -224,17 +204,14 @@ const translations = {
         surveyWhy: "بدأ تكليفاً في مقرر برمجة باستخدام ASP.NET WebForms، ثم أُعيد بناؤه من الصفر على ASP.NET Core 10 بمعايير الإنتاج: تحقق بخطوتين، ومنشئ مرئي بحفظ تلقائي وتراجع، ونتائج مباشرة، وبلاغات عن الإساءة، وإمكانية وصول مُختبَرة وفق WCAG 2.2 AA باللغتين.",
         surveyTryNote: "جرّب <a href=\"https://surveyasp8.runasp.net/demo\" target=\"_blank\" rel=\"noopener\">الاستبيان التجريبي</a> من دون حساب، أو سجّل وأنشئ استبيانك.",
         emailLabel: "البريد:",
-        userLabel: "اسم المستخدم:",
         passLabel: "كلمة المرور:",
         tryBtn: "تجربة",
-        autoToolsTitle: "أدوات الأتمتة",
         deviceSetupTitle: "أداة تجهيز الأجهزة",
         deviceSetupDesc: "أداة ويندوز محمولة تجهّز أجهزة الجامعة من الفلاش مباشرة: تتعرف على نوع كل مثبّت وتعبّئ خيارات تثبيته الصامت، وتثبّت البرامج حسب مجموعة الجهاز، وتتحقق من النتيجة، وتحفظ تقريراً لكل جهاز.",
         deviceSetupWhy: "للتخلص من الإعداد اليدوي البطيء والمتكرر للأجهزة الجديدة. النسخة الأولى كانت أداة PowerShell من تدريبي التعاوني وقلّلت وقت الإعداد 50%، وهذه إعادة بناء كاملة بلغة C# وبواجهة عربية وإنجليزية.",
         autoTypingTitle: "الردود التلقائية",
         autoTypingDesc: "لوحة جانبية لويندوز تُدرج ردودك الجاهزة بالعربية والإنجليزية في أي برنامج بضغطة واحدة، مع بحث ومفضلة وحقول متغيرة.",
         autoTypingWhy: "لتوفير الوقت الضائع في كتابة الردود نفسها أو نسخها كل يوم. بدأت سكربت PowerShell وأصبحت تطبيقاً بلغة C#: يُدرج الرد كاملاً، ويعود محتوى الحافظة كما كان، وتبقى بياناتك على جهازك.",
-        desktopAppsTitle: "تطبيقات سطح المكتب",
         contactCardTitle: "دليل الهاتف وبطاقات العمل",
         contactCardDesc: "دليل هاتف مكتبي يستقر على جانب الشاشة، ويجد أي زميل خلال ثوانٍ، ويحوّل كل جهة اتصال إلى بطاقة عمل رقمية قابلة للطباعة. بالعربية والإنجليزية.",
         contactCardWhy: "لتحويل جداول جهات الاتصال إلى بطاقات تفاعلية يسهل إيجادها ومشاركتها وطباعتها، وكل ذلك على جهازك.",
@@ -246,7 +223,6 @@ const translations = {
         repoBtn: "زيارة المستودع",
 
         // Skills
-        pageTitle: "المهارات",
         pageHeader: "المهارات المهنية",
         pageSub: "الأدوات التي أعمل بها، وأين استخدمتها.",
         usedIn: "استُخدمت في:",
@@ -276,7 +252,6 @@ const translations = {
         addProof: "مخطط RTL مقابل LTR لبرنامج <a href=\"https://github.com/Novalist-Project/novalist-official/releases/tag/v3.8.0\" target=\"_blank\" rel=\"noopener\" translate=\"no\">Novalist</a>",
 
         // CV
-        cvTitlePage: "السيرة الذاتية",
         summary: "مهندس حاسوب يجمع بين البرمجة والتصميم. أعمل على <strong>الأتمتة</strong> و<strong>تنظيم البيانات</strong> و<strong>تصميم الواجهات</strong>، وأبني تطبيقات ويب ومكتبية واضحة وسهلة الاستخدام.",
         expTitle: "الخبرة العملية",
         jobTitleExp: "مهندس دعم أنظمة (تدريب تعاوني)",
@@ -321,7 +296,6 @@ const translations = {
         exploreCv: "الخبرات والتعليم والشهادات مع ملف PDF للتنزيل.",
         contactTitle: "تواصل معي",
         projectsSub: "أعمال مختارة في تطوير الويب والأتمتة وتطبيقات سطح المكتب.",
-        cvSub: "الخبرات والتعليم والمهارات والشهادات.",
         badgeWeb: "تطبيق ويب",
         badgePlatform: "منصة ويب",
         oldVideoLink: "فيديو لنسخة سابقة",
@@ -332,7 +306,6 @@ const translations = {
         altBk4: "نموذج الحجز بالمدة والغرض",
         altBk5: "الجدول الأسبوعي على الجوال",
         altBk6: "الصفحة الرئيسية لنظام الحجز",
-        oldVideoNote: "الفيديو للنسخة الأولى المبنية بـ PowerShell.",
         altDv1: "قائمة مهام مجموعة الأجهزة للمراجعة قبل البدء",
         altDv2: "التجهيز أثناء التنفيذ مع نتيجة كل مهمة",
         altDv3: "الملخص النهائي: ما نجح وما فشل وسبب الفشل",
@@ -351,18 +324,13 @@ const translations = {
         altSv7: "لوحة «استبياناتي»: 3 من 4 استبيانات مستخدمة",
         badgeAuto: "أتمتة",
         badgeDesktop: "تطبيق سطح مكتب",
-        credTitle: "حساب تجريبي",
         prevImg: "الصورة السابقة",
         nextImg: "الصورة التالية",
         close: "إغلاق",
-        demoVideo: "فيديو توضيحي للمشروع",
         dateWorkFrom: "يناير 2025",
         dateWorkTo: "أغسطس 2025",
         dateEduFrom: "أغسطس 2020",
         dateEduTo: "يناير 2026",
-        playVideo: "تشغيل الفيديو التوضيحي",
-        videoNote: "يُحمَّل من YouTube عند الضغط على التشغيل",
-        watchOnYt: "المشاهدة على YouTube",
         imageViewer: "عارض الصور",
         openPdf: "فتح ملف PDF",
         langAria: "EN – التبديل إلى الإنجليزية",
@@ -703,53 +671,7 @@ function makeKeyboardActivatable(el, action) {
 
 
 // =========================================
-// 4. Video Playback Control
-// =========================================
-// Videos start as a local placeholder ("facade"). Nothing is requested from
-// YouTube until the visitor presses play; the player then loads from
-// youtube-nocookie.com. Players are controlled with postMessage commands, so
-// the YouTube API script is never loaded.
-const YT_ORIGIN = 'https://www.youtube-nocookie.com';
-
-function ytCommand(iframe, func) {
-    if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), YT_ORIGIN);
-    }
-}
-
-// Pause a playing video once it scrolls out of view
-const videoObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) ytCommand(entry.target, 'pauseVideo');
-    });
-}, { threshold: 0.1 });
-
-function startVideo(facade) {
-    const id = facade.dataset.yt;
-    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-    // Only one video plays at a time
-    document.querySelectorAll('iframe.video-player').forEach(f => ytCommand(f, 'pauseVideo'));
-
-    const iframe = document.createElement('iframe');
-    iframe.className = 'video-player';
-    iframe.id = facade.id;
-    iframe.src = YT_ORIGIN + '/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1';
-    iframe.title = translations[currentLang].demoVideo;
-    iframe.setAttribute('data-i18n-title', 'demoVideo');
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    facade.replaceWith(iframe);
-    iframe.focus();
-    videoObserver.observe(iframe);
-}
-
-document.querySelectorAll('.video-facade .video-play').forEach(btn => {
-    btn.addEventListener('click', () => startVideo(btn.closest('.video-facade')));
-});
-
-// =========================================
-// 5. Lightbox Global Functions
+// 4. Lightbox Global Functions
 // =========================================
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
