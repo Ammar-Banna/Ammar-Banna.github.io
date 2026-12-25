@@ -631,7 +631,8 @@ button { font: inherit; color: inherit; }
 .credentials { display: grid; gap: 0.1rem; font-size: 0.85rem; color: var(--muted); }
 .credentials strong { color: var(--text); font-weight: 600; }
 .credentials dd, .credentials dt { margin: 0; }
-p.credentials { margin: 0; max-width: 42ch; }
+p.credentials { display: block; margin: 0; max-width: 42ch; }
+p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 /* Text and Try button stay on one row: text at the start, button at the end */
 .card-actions .credentials { min-width: 0; }
 .card-actions .btn { flex-shrink: 0; }
