@@ -1,28 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" id="html-tag" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-txTYXfZSYdimZn6erxQDLPqumjbhVM03jLtBZL4GanA='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}})();</script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0G9dB4bgJunCwCZmXAh2UywDDScFkMngfiORevjWeIY='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <script>
+        // Before the first paint: apply the saved theme and pick the language
+        // (saved choice, otherwise the browser's). After editing this block run
+        // tools/update-csp.py.
+        (function () {
+            var root = document.documentElement;
+            function saved(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            var theme = saved('site_theme');
+            if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+
+            var lang = saved('site_lang');
+            if (lang !== 'en' && lang !== 'ar') lang = /^ar\b/i.test(navigator.language) ? 'ar' : 'en';
+            root.classList.add('js');
+            if (lang === 'ar') {
+                root.lang = 'ar';
+                root.dir = 'rtl';
+                // Hide the English text until js/main.js has replaced it (1.5 s at most)
+                root.classList.add('i18n-pending');
+                setTimeout(function () { root.classList.remove('i18n-pending'); }, 1500);
+            }
+        })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Ammar Al-Banna</title>
-    
-    <meta name="description" content="View the software development projects by Ammar Al-Banna, including web apps, automation tools, and desktop applications.">
-    <meta name="keywords" content="Ammar Al-Banna, Projects, Python, Web Apps, PyQt, Automation, HTML, CSS, JavaScript">
+    <meta name="description" content="Projects by Ammar Al-Banna: a classroom booking system, a survey platform, and Windows and desktop tools, with screenshots and source code.">
+    <meta name="keywords" content="Ammar Al-Banna, عمار البنا, Projects, Web Apps, Desktop Apps, Automation, Python, Flask, C#, ASP.NET Core">
     <meta name="author" content="Ammar Mohammed Al-Banna">
-    
-    <meta property="og:title" content="Projects | Ammar Al-Banna">
-    <meta property="og:description" content="Discover detailed engineering and software projects built by Ammar Al-Banna.">
-    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
-    <meta property="og:url" content="https://ammar-banna.github.io/projects.html">
-    <meta property="og:site_name" content="Ammar Al-Banna">
-    <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://ammar-banna.github.io/projects.html">
-    <meta name="theme-color" content="#090040">
-    <meta property="og:type" content="website">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ammar Al-Banna">
+    <meta property="og:title" content="Projects | Ammar Al-Banna">
+    <meta property="og:description" content="Projects by Ammar Al-Banna: a classroom booking system, a survey platform, and Windows and desktop tools, with screenshots and source code.">
+    <meta property="og:url" content="https://ammar-banna.github.io/projects.html">
+    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="theme-color" content="#090040">
     <link rel="icon" href="assets/images/icon.png" type="image/png">
-    
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="projects">
@@ -40,16 +64,23 @@
         <section class="section">
             <div class="container">
                 <div class="projects-grid">
-
                     <article class="card project-card" id="booking-card">
                         <div class="card-header">
-                        <span class="icon-tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-booking"></use></svg></span>
-                        <div><h2 data-i18n="bookingTitle">University Classroom Booking System</h2><span class="badge" data-i18n="badgeWeb">Web App</span></div>
-                    </div>
+                            <span class="icon-tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-booking"></use></svg></span>
+                            <div><h2 data-i18n="bookingTitle">University Classroom Booking System</h2><span class="badge" data-i18n="badgeWeb">Web App</span></div>
+                        </div>
                         <p class="card-desc" data-i18n="bookingDesc">A bilingual (Arabic/English) web app for booking university classrooms: find a room on interactive floor maps, see its weekly schedule, and book up to four hours in a few taps.</p>
                         <div>
                             <div class="block-label" data-i18n="techUsed">Technologies Used</div>
-                            <div class="chips"><span class="chip" data-tech="html"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-html"></use></svg>HTML</span><span class="chip" data-tech="css"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-css"></use></svg>CSS</span><span class="chip" data-tech="js"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-js"></use></svg>JavaScript</span><span class="chip" data-tech="python"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-python"></use></svg>Python</span><span class="chip" data-tech="flask"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-flask"></use></svg>Flask</span><span class="chip" data-tech="sqlite"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sqlite"></use></svg>SQLite</span><span class="chip" data-tech="docker"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docker"></use></svg>Docker</span></div>
+                            <div class="chips">
+                                <span class="chip" data-tech="html"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-html"></use></svg>HTML</span>
+                                <span class="chip" data-tech="css"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-css"></use></svg>CSS</span>
+                                <span class="chip" data-tech="js"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-js"></use></svg>JavaScript</span>
+                                <span class="chip" data-tech="python"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-python"></use></svg>Python</span>
+                                <span class="chip" data-tech="flask"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-flask"></use></svg>Flask</span>
+                                <span class="chip" data-tech="sqlite"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sqlite"></use></svg>SQLite</span>
+                                <span class="chip" data-tech="docker"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docker"></use></svg>Docker</span>
+                            </div>
                         </div>
                         <div class="carousel-wrapper">
                             <div class="block-label" data-i18n="howLook">How does it look?</div>
@@ -76,19 +107,32 @@
                                 <span><strong data-i18n="emailLabel">Email:</strong> <bdi>visitor@mail.test</bdi></span>
                                 <span><strong data-i18n="passLabel">Password:</strong> <bdi>12345</bdi></span>
                             </div>
-                            <div class="action-links"><a href="https://github.com/Ammar-Banna/University-Classroom-Booking-System" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="Source code on GitHub" data-i18n-aria="srcAria"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github"></use></svg></a><a href="https://AmmarMBanna.pythonanywhere.com" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="tryBtn">Try</span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-open-demo"></use></svg></a></div>
+                            <div class="action-links">
+                                <a href="https://github.com/Ammar-Banna/University-Classroom-Booking-System" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="Source code on GitHub" data-i18n-aria="srcAria"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github"></use></svg></a>
+                                <a href="https://AmmarMBanna.pythonanywhere.com" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="tryBtn">Try</span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-open-demo"></use></svg></a>
+                            </div>
                         </div>
                     </article>
 
                     <article class="card project-card" id="survey-card">
                         <div class="card-header">
-                        <span class="icon-tile"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-survey"></use></svg></span>
-                        <div><h2 data-i18n="surveyTitle">ASP.NET Survey System</h2><span class="badge" data-i18n="badgePlatform">Web Platform</span></div>
-                    </div>
+                            <span class="icon-tile"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-survey"></use></svg></span>
+                            <div><h2 data-i18n="surveyTitle">ASP.NET Survey System</h2><span class="badge" data-i18n="badgePlatform">Web Platform</span></div>
+                        </div>
                         <p class="card-desc" data-i18n="surveyDesc">A bilingual (Arabic/English) survey platform: sign up, build up to 4 surveys with branching and 17 question types, share them by link or QR, and watch results live.</p>
                         <div>
                             <div class="block-label" data-i18n="techUsed">Technologies Used</div>
-                            <div class="chips"><span class="chip" data-tech="html"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-html"></use></svg>HTML</span><span class="chip" data-tech="css"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-css"></use></svg>CSS</span><span class="chip" data-tech="js"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-js"></use></svg>JavaScript</span><span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span><span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>ASP.NET Core 10</bdi></span><span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg>Razor Pages</span><span class="chip" data-tech="sqlserver"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sqlserver"></use></svg>SQL Server</span><span class="chip" data-tech="dapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-database"></use></svg>Dapper</span><span class="chip" data-tech="docker"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docker"></use></svg>Docker</span></div>
+                            <div class="chips">
+                                <span class="chip" data-tech="html"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-html"></use></svg>HTML</span>
+                                <span class="chip" data-tech="css"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-css"></use></svg>CSS</span>
+                                <span class="chip" data-tech="js"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-js"></use></svg>JavaScript</span>
+                                <span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span>
+                                <span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>ASP.NET Core 10</bdi></span>
+                                <span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg>Razor Pages</span>
+                                <span class="chip" data-tech="sqlserver"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sqlserver"></use></svg>SQL Server</span>
+                                <span class="chip" data-tech="dapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-database"></use></svg>Dapper</span>
+                                <span class="chip" data-tech="docker"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docker"></use></svg>Docker</span>
+                            </div>
                         </div>
                         <div class="carousel-wrapper">
                             <div class="block-label" data-i18n="howLook">How does it look?</div>
@@ -113,19 +157,26 @@
                         </div>
                         <div class="card-actions">
                             <p class="credentials" data-i18n-html="surveyTryNote">Take the <a href="https://surveyasp8.runasp.net/demo" target="_blank" rel="noopener">demo survey</a> without an account, or sign up and build your own.</p>
-                            <div class="action-links"><a href="https://github.com/Ammar-Banna/ASP.NET-Survey-System" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="Source code on GitHub" data-i18n-aria="srcAria"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github"></use></svg></a><a href="https://surveyasp8.runasp.net/" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="tryBtn">Try</span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-open-demo"></use></svg></a></div>
+                            <div class="action-links">
+                                <a href="https://github.com/Ammar-Banna/ASP.NET-Survey-System" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="Source code on GitHub" data-i18n-aria="srcAria"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github"></use></svg></a>
+                                <a href="https://surveyasp8.runasp.net/" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="tryBtn">Try</span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-open-demo"></use></svg></a>
+                            </div>
                         </div>
                     </article>
 
                     <article class="card project-card" id="device-card">
                         <div class="card-header">
-                        <span class="icon-tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-device-setup"></use></svg></span>
-                        <div><h2 data-i18n="deviceSetupTitle">UHB Maintenance Tool</h2><span class="badge" data-i18n="badgeAuto">Automation</span></div>
-                    </div>
-                        <p class="card-desc" data-i18n="deviceSetupDesc">A portable Windows tool that prepares university computers from a USB drive: it recognises each installer and fills in its silent options, installs by device group, verifies the result and saves a report for each device.</p>
+                            <span class="icon-tile"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-device-setup"></use></svg></span>
+                            <div><h2 data-i18n="deviceSetupTitle">UHB Maintenance Tool</h2><span class="badge" data-i18n="badgeAuto">Automation</span></div>
+                        </div>
+                        <p class="card-desc" data-i18n="deviceSetupDesc">A portable Windows tool that prepares university computers from a USB drive: it recognizes each installer and fills in its silent options, installs by device group, verifies the result and saves a report for each device.</p>
                         <div>
                             <div class="block-label" data-i18n="techUsed">Technologies Used</div>
-                            <div class="chips"><span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span><span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>.NET 10</bdi></span><span class="chip" data-tech="winforms"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-windows"></use></svg>WPF</span></div>
+                            <div class="chips">
+                                <span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span>
+                                <span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>.NET 10</bdi></span>
+                                <span class="chip" data-tech="winforms"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-windows"></use></svg>WPF</span>
+                            </div>
                         </div>
                         <div class="carousel-wrapper">
                             <div class="block-label" data-i18n="howLook">How does it look?</div>
@@ -154,22 +205,26 @@
 
                     <article class="card project-card" id="typing-card">
                         <div class="card-header">
-                        <span class="icon-tile"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-typing"></use></svg></span>
-                        <div><h2 data-i18n="autoTypingTitle">Auto Reply Typer</h2><span class="badge" data-i18n="badgeAuto">Automation</span></div>
-                    </div>
-                        <p class="card-desc" data-i18n="autoTypingDesc">A Windows side panel that inserts your ready-made Arabic and English replies into any program with one click, with search, favourites and fill-in fields.</p>
+                            <span class="icon-tile"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-typing"></use></svg></span>
+                            <div><h2 data-i18n="autoTypingTitle">Auto Reply Typer</h2><span class="badge" data-i18n="badgeAuto">Automation</span></div>
+                        </div>
+                        <p class="card-desc" data-i18n="autoTypingDesc">A Windows side panel that inserts your ready-made Arabic and English replies into any program with one click, with search, favorites and fill-in fields.</p>
                         <div>
                             <div class="block-label" data-i18n="techUsed">Technologies Used</div>
-                            <div class="chips"><span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span><span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>.NET 10</bdi></span><span class="chip" data-tech="winforms"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-windows"></use></svg>WPF</span></div>
+                            <div class="chips">
+                                <span class="chip" data-tech="csharp"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-csharp"></use></svg><bdi>C#</bdi></span>
+                                <span class="chip" data-tech="aspnet"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-dotnet"></use></svg><bdi>.NET 10</bdi></span>
+                                <span class="chip" data-tech="winforms"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-windows"></use></svg>WPF</span>
+                            </div>
                         </div>
                         <div class="carousel-wrapper">
                             <div class="block-label" data-i18n="howLook">How does it look?</div>
                             <div class="carousel-frame">
-                                
+
                                 <div class="carousel">
                                     <img width="1600" height="900" src="assets/images/typer/panels.webp" data-full="assets/images/typer/full/panels.webp" class="carousel-img" loading="lazy" data-i18n-alt="altTp1" alt="The reply panel in light and dark themes">
                                 </div>
-                                
+
                             </div>
                             <div class="dots" hidden></div>
                             <a class="old-video" href="https://www.youtube.com/watch?v=0ttuX1ihnQ4" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play"></use></svg><span data-i18n="oldVideoLink">Video of an earlier version</span></a>
@@ -186,31 +241,35 @@
 
                     <article class="card project-card wide" id="contact-card">
                         <div class="card-header">
-                        <span class="icon-tile"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-contact-card"></use></svg></span>
-                        <div><h2 data-i18n="contactCardTitle">Phone Directory &amp; Business Cards</h2><span class="badge" data-i18n="badgeDesktop">Desktop App</span></div>
-                    </div>
+                            <span class="icon-tile"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-contact-card"></use></svg></span>
+                            <div><h2 data-i18n="contactCardTitle">Phone Directory &amp; Business Cards</h2><span class="badge" data-i18n="badgeDesktop">Desktop App</span></div>
+                        </div>
                         <p class="card-desc" data-i18n="contactCardDesc">A desktop phone directory that sits at the side of the screen, finds any colleague in seconds, and turns every contact into a printable digital business card. Arabic and English.</p>
                         <div class="project-body">
                             <div class="project-col">
                                 <div>
-                            <div class="block-label" data-i18n="techUsed">Technologies Used</div>
-                            <div class="chips"><span class="chip" data-tech="python"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-python"></use></svg>Python</span><span class="chip" data-tech="pyqt"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-qt"></use></svg>PyQt</span><span class="chip" data-tech="excel"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-spreadsheet"></use></svg>Excel</span></div>
-                        </div>
-                                <div class="carousel-wrapper">
-                            <div class="block-label" data-i18n="howLook">How does it look?</div>
-                            <div class="carousel-frame">
-                                <button class="carousel-btn prev" type="button" aria-label="Previous image" data-i18n-aria="prevImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-prev"></use></svg></button>
-                                <div class="carousel">
-                                    <img width="1600" height="900" src="assets/images/directory/card.webp" data-full="assets/images/directory/full/card.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd1" alt="Digital business card with print, send, share and copy buttons">
-                                    <img width="1600" height="900" src="assets/images/directory/list.webp" data-full="assets/images/directory/full/list.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd2" alt="The directory window in English and Arabic">
-                                    <img width="1600" height="900" src="assets/images/directory/actions.webp" data-full="assets/images/directory/full/actions.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd3" alt="Print, export and copy menus open on the card">
-                                    <img width="1600" height="900" src="assets/images/directory/import.webp" data-full="assets/images/directory/full/import.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd4" alt="Import preview listing new contacts and rows to check">
+                                    <div class="block-label" data-i18n="techUsed">Technologies Used</div>
+                                    <div class="chips">
+                                        <span class="chip" data-tech="python"><svg class="ic ic-w448" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-python"></use></svg>Python</span>
+                                        <span class="chip" data-tech="pyqt"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-qt"></use></svg>PyQt</span>
+                                        <span class="chip" data-tech="excel"><svg class="ic ic-w384" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-spreadsheet"></use></svg>Excel</span>
+                                    </div>
                                 </div>
-                                <button class="carousel-btn next" type="button" aria-label="Next image" data-i18n-aria="nextImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"></use></svg></button>
-                            </div>
-                            <div class="dots"></div>
-                            <a class="old-video" href="https://www.youtube.com/watch?v=OHBTQTNwCZU" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play"></use></svg><span data-i18n="oldVideoLink">Video of an earlier version</span></a>
-                        </div>
+                                <div class="carousel-wrapper">
+                                    <div class="block-label" data-i18n="howLook">How does it look?</div>
+                                    <div class="carousel-frame">
+                                        <button class="carousel-btn prev" type="button" aria-label="Previous image" data-i18n-aria="prevImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-prev"></use></svg></button>
+                                        <div class="carousel">
+                                            <img width="1600" height="900" src="assets/images/directory/card.webp" data-full="assets/images/directory/full/card.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd1" alt="Digital business card with print, send, share and copy buttons">
+                                            <img width="1600" height="900" src="assets/images/directory/list.webp" data-full="assets/images/directory/full/list.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd2" alt="The directory window in English and Arabic">
+                                            <img width="1600" height="900" src="assets/images/directory/actions.webp" data-full="assets/images/directory/full/actions.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd3" alt="Print, export and copy menus open on the card">
+                                            <img width="1600" height="900" src="assets/images/directory/import.webp" data-full="assets/images/directory/full/import.webp" class="carousel-img" loading="lazy" data-i18n-alt="altPd4" alt="Import preview listing new contacts and rows to check">
+                                        </div>
+                                        <button class="carousel-btn next" type="button" aria-label="Next image" data-i18n-aria="nextImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"></use></svg></button>
+                                    </div>
+                                    <div class="dots"></div>
+                                    <a class="old-video" href="https://www.youtube.com/watch?v=OHBTQTNwCZU" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play"></use></svg><span data-i18n="oldVideoLink">Video of an earlier version</span></a>
+                                </div>
                             </div>
                             <div class="project-col">
                                 <div class="why-box">
@@ -241,12 +300,14 @@
     <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="imageViewer">
         <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria="close">&times;</button>
         <button class="lightbox-btn prev" type="button" aria-label="Previous image" data-i18n-aria="prevImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-prev"></use></svg></button>
-        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <img class="lightbox-img" id="lightbox-img" alt="">
+        <p class="lightbox-error" role="alert" data-i18n="imageError" hidden></p>
         <button class="lightbox-btn next" type="button" aria-label="Next image" data-i18n-aria="nextImg"><svg class="ic ic-w320" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"></use></svg></button>
     </div>
 
     <footer class="site-footer" id="site-footer"></footer>
 
-    <script src="js/script.js" defer></script>
+    <script src="js/translations.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,13 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" id="html-tag" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-HLRlY3QFM9bA9uita3VdUWhacCjQs5VeYKG3/4rvjZY='; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+TFg+wtcl42Al45uo71FSyKway0ejsaPCM0bWF4NaYI='; style-src 'self' 'sha256-HLRlY3QFM9bA9uita3VdUWhacCjQs5VeYKG3/4rvjZY='; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <script>
+        // Before the first paint: apply the saved theme. After editing this
+        // block run tools/update-csp.py.
+        (function () {
+            var root = document.documentElement;
+            function saved(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            var theme = saved('site_theme');
+            if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#090040">
     <title>Page not found | Ammar Al-Banna</title>
     <link rel="icon" href="/assets/images/icon.png" type="image/png">
+    <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/style.css">
     <style>
         body { align-items: center; justify-content: center; }

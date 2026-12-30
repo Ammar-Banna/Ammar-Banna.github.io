@@ -1,28 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" id="html-tag" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zb0LpSEiCXV8AAIyuAQ0wQVcWfVfsz5a0aVyKKbCk+0='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <script>(function(){var r=document.documentElement,ar=false;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){ar=true;r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}(ar?['arabic-400']:['latin-400']).forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='assets/fonts/ibm-plex-sans-arabic-'+f+'-normal.woff2';document.head.appendChild(l);});})();</script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0G9dB4bgJunCwCZmXAh2UywDDScFkMngfiORevjWeIY='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <script>
+        // Before the first paint: apply the saved theme and pick the language
+        // (saved choice, otherwise the browser's). After editing this block run
+        // tools/update-csp.py.
+        (function () {
+            var root = document.documentElement;
+            function saved(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            var theme = saved('site_theme');
+            if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+
+            var lang = saved('site_lang');
+            if (lang !== 'en' && lang !== 'ar') lang = /^ar\b/i.test(navigator.language) ? 'ar' : 'en';
+            root.classList.add('js');
+            if (lang === 'ar') {
+                root.lang = 'ar';
+                root.dir = 'rtl';
+                // Hide the English text until js/main.js has replaced it (1.5 s at most)
+                root.classList.add('i18n-pending');
+                setTimeout(function () { root.classList.remove('i18n-pending'); }, 1500);
+            }
+        })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV | Ammar Al-Banna</title>
-
-    <meta name="description" content="Ammar Al-Banna's Curriculum Vitae. Explore work experience, education, skills, and download the full professional resume.">
-    <meta name="keywords" content="Ammar Al-Banna, CV, Resume, Computer Science Engineer, Saudi Arabia, Portfolio">
+    <meta name="description" content="CV of Ammar Al-Banna, computer engineer: work experience, education, certificates, skills and a PDF to download.">
+    <meta name="keywords" content="Ammar Al-Banna, عمار البنا, CV, Resume, Computer Engineer, Saudi Arabia">
     <meta name="author" content="Ammar Mohammed Al-Banna">
-    
-    <meta property="og:title" content="CV | Ammar Al-Banna">
-    <meta property="og:description" content="Ammar Al-Banna's professional resume. View work history, education, and technical expertise.">
-    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
-    <meta property="og:url" content="https://ammar-banna.github.io/cv.html">
-    <meta property="og:site_name" content="Ammar Al-Banna">
-    <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://ammar-banna.github.io/cv.html">
-    <meta name="theme-color" content="#090040">
-    <meta property="og:type" content="website">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ammar Al-Banna">
+    <meta property="og:title" content="CV | Ammar Al-Banna">
+    <meta property="og:description" content="CV of Ammar Al-Banna, computer engineer: work experience, education, certificates, skills and a PDF to download.">
+    <meta property="og:url" content="https://ammar-banna.github.io/cv.html">
+    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="theme-color" content="#090040">
     <link rel="icon" href="assets/images/icon.png" type="image/png">
-    
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="cv">
@@ -46,99 +70,131 @@
         <section class="section">
             <div class="container cv-layout">
                 <div class="cv-main">
-            <div class="intro-text" data-i18n-html="summary">
-                Computer engineer working where software meets design. I focus on <strong>automation</strong>, <strong>data organization</strong> and <strong>interface design</strong>, building web and desktop apps that are clear and easy to use.
-            </div>
+                    <div class="intro-text" data-i18n-html="summary">
+                        Computer engineer working where software meets design. I focus on <strong>automation</strong>, <strong>data organization</strong> and <strong>interface design</strong>, building web and desktop apps that are clear and easy to use.
+                    </div>
 
-            <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-work"></use></svg> <span data-i18n="expTitle">Work Experience</span></h2>
-            <div class="card timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date"><time datetime="2025-01" data-i18n="dateWorkFrom">Jan 2025</time> – <time datetime="2025-08" data-i18n="dateWorkTo">Aug 2025</time></div>
-                    <div class="timeline-title" data-i18n="jobTitleExp">Systems Support Engineer (CO-OP)</div>
-                    <div class="timeline-subtitle" data-i18n="jobLocation">Deanship of E-Learning and digital transformation, University of Hafr Al-Batin</div>
-                    <div class="timeline-desc">
-                        <ul data-i18n-html="jobDesc">
-                            <li>Automated computer setup and maintenance tasks via PowerShell GUIs, reducing execution time by 50%.</li>
-                            <li>Developed a PyQt desktop application for interactive contact and business card management.</li>
-                            <li>Managed hardware inventory, component replacement, and server rack organization.</li>
-                        </ul>
+                    <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-work"></use></svg> <span data-i18n="expTitle">Work Experience</span></h2>
+                    <div class="card timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date"><time datetime="2025-01" data-i18n="dateWorkFrom">Jan 2025</time> – <time datetime="2025-08" data-i18n="dateWorkTo">Aug 2025</time></div>
+                            <div class="timeline-title" data-i18n="jobTitleExp">Systems Support Engineer (CO-OP)</div>
+                            <div class="timeline-subtitle" data-i18n="jobLocation">Deanship of E-Learning and Digital Transformation, University of Hafr Al-Batin</div>
+                            <div class="timeline-desc">
+                                <ul data-i18n-html="jobDesc">
+                                    <li>Automated computer setup and maintenance tasks via PowerShell GUIs, reducing execution time by 50%.</li>
+                                    <li>Developed a PyQt desktop application for interactive contact and business card management.</li>
+                                    <li>Managed hardware inventory, component replacement, and server rack organization.</li>
+                                </ul>
+                            </div>
+                            <img width="425" height="300" src="assets/images/thumbs/coopCer.webp" data-full="assets/images/coopCer.webp" class="cert-thumb" loading="lazy" alt="Experience certificate" data-i18n-alt="coopAlt">
+                        </div>
                     </div>
-                    <img width="425" height="300" src="assets/images/thumbs/coopCer.webp" data-full="assets/images/coopCer.webp" class="cert-thumb" loading="lazy" alt="Experience Certificate" data-i18n-alt="coopAlt">
-                </div>
-            </div>
 
-            <h2 class="section-title"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-education"></use></svg> <span data-i18n="eduTitle">Education</span></h2>
-            <div class="card timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date"><time datetime="2020-08" data-i18n="dateEduFrom">Aug 2020</time> – <time datetime="2026-01" data-i18n="dateEduTo">Jan 2026</time></div>
-                    <div class="timeline-title" data-i18n="degreeTitle">Bachelor of Computer Science and Engineering</div>
-                    <div class="timeline-subtitle" data-i18n="uniName">University of Hafr Al-Batin</div>
-                    <div class="timeline-desc">
-                        <ul data-i18n-html="eduDesc">
-                            <li>Graduation project: Designed a conflict-free scheduling system and a visually optimized interface for university hall bookings.</li>
-                        </ul>
+                    <h2 class="section-title"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-education"></use></svg> <span data-i18n="eduTitle">Education</span></h2>
+                    <div class="card timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date"><time datetime="2020-08" data-i18n="dateEduFrom">Aug 2020</time> – <time datetime="2026-01" data-i18n="dateEduTo">Jan 2026</time></div>
+                            <div class="timeline-title" data-i18n="degreeTitle">Bachelor of Computer Science and Engineering</div>
+                            <div class="timeline-subtitle" data-i18n="uniName">University of Hafr Al-Batin</div>
+                            <div class="timeline-desc">
+                                <ul data-i18n-html="eduDesc">
+                                    <li>Graduation project: Designed a conflict-free scheduling system and a visually optimized interface for university hall bookings.</li>
+                                </ul>
+                            </div>
+                            <div class="certs-container">
+                                <img width="422" height="300" src="assets/images/thumbs/uniCer.webp" data-full="assets/images/uniCer.webp" class="cert-thumb" loading="lazy" alt="Degree certificate" data-i18n-alt="uniAlt">
+                                <img width="424" height="300" src="assets/images/thumbs/behaviorCer.webp" data-full="assets/images/behaviorCer.webp" class="cert-thumb" loading="lazy" alt="Behavior certificate" data-i18n-alt="behAlt">
+                            </div>
+                        </div>
                     </div>
-                    <div class="certs-container">
-                        <img width="422" height="300" src="assets/images/thumbs/uniCer.webp" data-full="assets/images/uniCer.webp" class="cert-thumb" loading="lazy" alt="Degree Certificate" data-i18n-alt="uniAlt">
-                        <img width="424" height="300" src="assets/images/thumbs/behaviorCer.webp" data-full="assets/images/behaviorCer.webp" class="cert-thumb" loading="lazy" alt="Behavior Certificate" data-i18n-alt="behAlt">
-                    </div>
-                </div>
-            </div>
 
-            <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-skills"></use></svg> <span data-i18n="skillsTitleCV">Skills</span></h2>
-            
-            <div class="card skills-list">
-                <a href="skills.html#technical-skills" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-software"></use></svg></span><span data-i18n="techTitle">Software Development</span></div>
-                    <div class="tags-container" data-i18n-html="techTags"><span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">PowerShell</span></div>
-                </a>
-                <a href="skills.html#ai-interaction" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-ai"></use></svg></span><span data-i18n="aiTitle">Working with AI</span></div>
-                    <div class="tags-container" data-i18n-html="aiTags"><span class="tag">Prompt Structuring</span><span class="tag">Task Breakdown</span><span class="tag">AI-assisted Debugging</span><span class="tag">Output Review</span></div>
-                </a>
-                <a href="skills.html#data-analysis" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-data"></use></svg></span><span data-i18n="dataTitle">Data</span></div>
-                    <div class="tags-container" data-i18n-html="dataTags"><span class="tag">Data Cleaning</span><span class="tag">Data Structuring</span><span class="tag">Database Design</span><span class="tag">Advanced Excel</span></div>
-                </a>
-                <a href="skills.html#design-creativity" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-design"></use></svg></span><span data-i18n="designTitle">Design</span></div>
-                    <div class="tags-container" data-i18n-html="designTags"><span class="tag">Interface Design</span><span class="tag">Logo Design</span><span class="tag">Adobe Photoshop</span><span class="tag">Artistic Drawing</span></div>
-                </a>
-                <a href="skills.html#systems-hardware" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-hardware"></use></svg></span><span data-i18n="sysTitle">Systems &amp; Hardware</span></div>
-                    <div class="tags-container" data-i18n-html="sysTags"><span class="tag">PC Assembly</span><span class="tag">Troubleshooting</span><span class="tag">Performance Tuning</span><span class="tag">Networking Basics</span></div>
-                </a>
-                <a href="skills.html#additional-skills" class="skill-row">
-                    <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docs"></use></svg></span><span data-i18n="addTitle">Documentation &amp; Communication</span></div>
-                    <div class="tags-container" data-i18n-html="addTags"><span class="tag">Technical Docs</span><span class="tag">Presentations</span><span class="tag">Technical Diagrams</span><span class="tag">Translation</span></div>
-                </a>
-            </div>
+                    <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-skills"></use></svg> <span data-i18n="skillsTitleCV">Skills</span></h2>
 
-            <h2 class="section-title"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-languages"></use></svg> <span data-i18n="langSectionTitle">Languages</span></h2>
-            <div class="lang-grid">
-                <div class="card lang-card">
-                    <div class="lang-header">
-                        <span class="lang-name" data-i18n="arabicTitle">Arabic</span>
-                        <span class="lang-level" data-i18n="arabicLevel">Native</span>
+                    <div class="card skills-list">
+                        <a href="skills.html#technical-skills" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-software"></use></svg></span><span data-i18n="techTitle">Software Development</span></div>
+                            <div class="tags-container" data-i18n-tags="techTags">
+                                <span class="tag">Python</span>
+                                <span class="tag">PyQt</span>
+                                <span class="tag">HTML/CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">SQL</span>
+                                <span class="tag">PowerShell</span>
+                            </div>
+                        </a>
+                        <a href="skills.html#ai-interaction" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-ai"></use></svg></span><span data-i18n="aiTitle">Working with AI</span></div>
+                            <div class="tags-container" data-i18n-tags="aiTags">
+                                <span class="tag">Prompt Structuring</span>
+                                <span class="tag">Task Breakdown</span>
+                                <span class="tag">AI-assisted Debugging</span>
+                                <span class="tag">Output Review</span>
+                            </div>
+                        </a>
+                        <a href="skills.html#data-analysis" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-data"></use></svg></span><span data-i18n="dataTitle">Data</span></div>
+                            <div class="tags-container" data-i18n-tags="dataTags">
+                                <span class="tag">Data Cleaning</span>
+                                <span class="tag">Data Structuring</span>
+                                <span class="tag">Database Design</span>
+                                <span class="tag">Advanced Excel</span>
+                            </div>
+                        </a>
+                        <a href="skills.html#design-creativity" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-design"></use></svg></span><span data-i18n="designTitle">Design</span></div>
+                            <div class="tags-container" data-i18n-tags="designTags">
+                                <span class="tag">Interface Design</span>
+                                <span class="tag">Logo Design</span>
+                                <span class="tag">Adobe Photoshop</span>
+                                <span class="tag">Artistic Drawing</span>
+                            </div>
+                        </a>
+                        <a href="skills.html#systems-hardware" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-hardware"></use></svg></span><span data-i18n="sysTitle">Systems &amp; Hardware</span></div>
+                            <div class="tags-container" data-i18n-tags="sysTags">
+                                <span class="tag">PC Assembly</span>
+                                <span class="tag">Troubleshooting</span>
+                                <span class="tag">Performance Tuning</span>
+                                <span class="tag">Networking Basics</span>
+                            </div>
+                        </a>
+                        <a href="skills.html#additional-skills" class="skill-row">
+                            <div class="skill-row-title"><span class="skill-icon-wrapper"><svg class="ic ic-w576" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-docs"></use></svg></span><span data-i18n="addTitle">Documentation &amp; Communication</span></div>
+                            <div class="tags-container" data-i18n-tags="addTags">
+                                <span class="tag">Technical Docs</span>
+                                <span class="tag">Presentations</span>
+                                <span class="tag">Technical Diagrams</span>
+                                <span class="tag">Translation</span>
+                            </div>
+                        </a>
                     </div>
-                    <p class="lang-desc" data-i18n="arabicDesc">Mother tongue, fluent in reading, writing, and professional communication.</p>
-                </div>
-                <div class="card lang-card">
-                    <div class="lang-header">
-                        <span class="lang-name" data-i18n="englishTitle">English</span>
-                        <span class="lang-level" data-i18n="englishLevel">Proficient</span>
+
+                    <h2 class="section-title"><svg class="ic ic-w640" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-languages"></use></svg> <span data-i18n="langSectionTitle">Languages</span></h2>
+                    <div class="lang-grid">
+                        <div class="card lang-card">
+                            <div class="lang-header">
+                                <span class="lang-name" data-i18n="arabicTitle">Arabic</span>
+                                <span class="lang-level" data-i18n="arabicLevel">Native</span>
+                            </div>
+                            <p class="lang-desc" data-i18n="arabicDesc">Mother tongue, fluent in reading, writing, and professional communication.</p>
+                        </div>
+                        <div class="card lang-card">
+                            <div class="lang-header">
+                                <span class="lang-name" data-i18n="englishTitle">English</span>
+                                <span class="lang-level" data-i18n="englishLevel">Proficient</span>
+                            </div>
+                            <p class="lang-desc" data-i18n="englishDesc">Strong ability in technical reading, writing documentation, and seamless professional communication.</p>
+                        </div>
                     </div>
-                    <p class="lang-desc" data-i18n="englishDesc">Strong ability in technical reading, writing documentation, and seamless professional communication.</p>
-                </div>
-            </div>
                 </div>
 
                 <aside class="cv-sidebar">
                     <div class="card cv-download">
                         <a href="assets/docs/Ammar_Al-Banna_CV.pdf" target="_blank" rel="noopener" title="Open PDF" data-i18n-title="openPdf">
-                            <img width="720" height="1023" src="assets/images/thumbs/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV Preview" data-i18n-alt="cvPrevAlt" loading="lazy">
+                            <img width="720" height="1023" src="assets/images/thumbs/Ammar_Al-Banna_CV.webp" class="cv-preview-img" alt="CV preview" data-i18n-alt="cvPrevAlt" loading="lazy">
                         </a>
                         <div class="cv-download-info">
                             <strong data-i18n="cvFileTitle">Ammar Al-Banna — CV</strong>
@@ -153,11 +209,13 @@
 
     <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="imageViewer">
         <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria="close">&times;</button>
-        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <img class="lightbox-img" id="lightbox-img" alt="">
+        <p class="lightbox-error" role="alert" data-i18n="imageError" hidden></p>
     </div>
 
     <footer class="site-footer" id="site-footer"></footer>
 
-    <script src="js/script.js" defer></script>
+    <script src="js/translations.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,107 +1,11 @@
-/* ---------- 0. Font: IBM Plex Sans Arabic, self-hosted (SIL OFL 1.1, see assets/fonts/OFL.txt) ----------
-   Same subsets and weights the site used from Google Fonts; each file downloads only when
-   the page uses characters in its unicode-range. */
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');
-    unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-ext-400-normal.woff2') format('woff2');
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 500;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2');
-    unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 500;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-ext-500-normal.woff2') format('woff2');
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 500;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 600;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2');
-    unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 600;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-ext-600-normal.woff2') format('woff2');
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 600;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 700;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');
-    unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 700;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-ext-700-normal.woff2') format('woff2');
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-    font-family: 'IBM Plex Sans Arabic';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 700;
-    src: url('../assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
 /* =========================================================
    Ammar Al-Banna — Portfolio
    One design system for every page.
    Change the look of the whole site from the tokens below.
+
+   1 Tokens · 2 Base · 3 Shared components · 4 Header · 5 Footer
+   6 Hero · 7 Home · 8 Projects · 9 Skills · 10 CV · 11 Image viewer
+   12 Icons and brand colours · 13 Motion · 14 Keyboard focus · 15 Print
    ========================================================= */
 
 /* ---------- 1. Design tokens ---------- */
@@ -140,10 +44,15 @@
     --maxw: 1120px;
     --header-h: 68px;
     color-scheme: light dark;
+    --focus: var(--accent);     /* keyboard focus ring; dark areas switch it to yellow */
     --font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Dark theme. The same values appear twice: once for visitors who chose dark,
+   once for those whose system is dark. Change both together. */
+:root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0d0d12;
     --surface: #16161d;
     --surface-2: #1f1f28;
@@ -238,7 +147,6 @@ button { font: inherit; color: inherit; }
     margin-inline: auto;
     padding-inline: 1.25rem;
 }
-
 
 .skip-link {
     position: absolute;
@@ -498,6 +406,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 6. Hero blocks ---------- */
 .hero, .page-hero {
+    --focus: var(--accent-2);
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
@@ -535,7 +444,6 @@ button { font: inherit; color: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
 .page-hero .hero-actions { justify-content: flex-start; }
 .hero .btn-ghost, .page-hero .btn-ghost { color: var(--hero-text); }
-
 
 .hero-contacts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
 .hero-contacts a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--hero-text); font-size: 0.9rem; opacity: 0.9; }
@@ -622,8 +530,7 @@ button { font: inherit; color: inherit; }
 }
 .credentials { display: grid; gap: 0.1rem; font-size: 0.85rem; color: var(--muted); }
 .credentials strong { color: var(--text); font-weight: 600; }
-.credentials dd, .credentials dt { margin: 0; }
-p.credentials { display: block; margin: 0; max-width: 42ch; }
+p.credentials { display: block; max-width: 42ch; }
 p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 /* Text and Try button stay on one row: text at the start, button at the end */
 .card-actions .credentials { min-width: 0; }
@@ -631,8 +538,15 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .action-links { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .btn-icon { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.2rem; }
 /* Link or note about a video that shows an older version of the project */
-.old-video { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
-.old-video { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 24px; }
+.old-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 24px;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
 .old-video:hover { color: var(--accent-strong); }
 
 /* Carousel */
@@ -676,8 +590,7 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .carousel-btn:hover { background: var(--accent); }
 .carousel-btn.prev { left: 0.6rem; }
 .carousel-btn.next { right: 0.6rem; }
-.dots { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.6rem; direction: ltr; }
-.dots { gap: 0; }
+.dots { display: flex; justify-content: center; margin-top: 0.6rem; direction: ltr; }
 .dots[hidden] { display: none; }
 /* 24x24 hit area, small visible dot drawn with ::before */
 .dot {
@@ -699,7 +612,6 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
     transition: background 0.2s, width 0.2s;
 }
 .dot.active::before { background: var(--accent); width: 22px; }
-.dot:focus-visible { outline-offset: 0; }
 
 @media (max-width: 900px) {
     .projects-grid { grid-template-columns: 1fr; }
@@ -712,33 +624,8 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
     .card-actions .btn { width: 100%; }
     .card-actions .btn-icon { width: 2.75rem; }
     .action-links { width: 100%; }
-    /* keep the play text clear of the YouTube link in the corner */
     .action-links .btn-primary { flex: 1; }
 }
-
-/* ---------- Icons (assets/icons.svg) ----------
-   Original icons: solid shapes on one 24-unit grid, filled with currentColor.
-   Brand and technology logos: the official marks (sources listed in the sprite).
-   1em square with the same baseline offset as the icon font it replaced,
-   so text and buttons keep their size and alignment. */
-.ic {
-    display: inline-block;
-    flex: none;
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
-    overflow: visible;
-    fill: currentColor;
-}
-/* Keep the horizontal space of the icon-font glyph each icon replaced
-   (those glyphs were 0.625em-1.25em wide), so nothing around it moves.
-   The drawing stays a uniform 1em; only the box it takes up changes. */
-.ic-w320 { margin-inline: -0.1875em; }
-.ic-w384 { margin-inline: -0.125em; }
-.ic-w448 { margin-inline: -0.0625em; }
-.ic-w496 { margin-inline: -0.015625em; }
-.ic-w576 { margin-inline: 0.0625em; }
-.ic-w640 { margin-inline: 0.125em; }
 
 /* ---------- 9. Skills ---------- */
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -747,6 +634,7 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .skill-card .title { font-size: 1.35rem; line-height: 1.3; }
 .description { color: var(--muted); }
 
+.card-inner { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
 .clean-skill-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-block: 0.5rem; }
 .skill-item {
     display: flex;
@@ -797,7 +685,10 @@ p.credentials a { text-decoration: underline; text-underline-offset: 3px; }
 .intro-text { font-size: 1.1rem; color: var(--muted); max-width: 46rem; margin-bottom: 0.5rem; }
 .intro-text strong { color: var(--accent-strong); }
 
+.cv-main > .card + .card { margin-top: 1rem; }
+
 .timeline { display: grid; gap: 1.5rem; }
+.timeline.card { padding: 1.5rem 1.5rem 1.5rem 1.75rem; }
 .timeline-item {
     position: relative;
     padding-inline-start: 1.5rem;
@@ -867,8 +758,6 @@ html.js .img-fade.is-loaded { opacity: 1; }
 @media (max-width: 960px) {
     .cv-layout { grid-template-columns: 1fr; }
     .cv-sidebar { position: static; order: -1; }
-}
-@media (max-width: 960px) {
     .cv-download { flex-direction: row; align-items: center; gap: 1rem; }
     .cv-download > a { flex: none; width: 84px; }
     .cv-download .btn { width: auto; }
@@ -877,8 +766,9 @@ html.js .img-fade.is-loaded { opacity: 1; }
     .lang-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- 11. Lightbox ---------- */
+/* ---------- 11. Image viewer ---------- */
 .lightbox-overlay {
+    --focus: var(--accent-2);
     position: fixed;
     inset: 0;
     z-index: 500;
@@ -891,82 +781,69 @@ html.js .img-fade.is-loaded { opacity: 1; }
     transition: opacity 0.25s, visibility 0.25s;
 }
 .lightbox-overlay.active { opacity: 1; visibility: visible; transition: opacity 0.25s, visibility 0s; }
-.lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: var(--radius-sm); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+/* The page behind the viewer stays where it is */
+body.viewer-open { overflow: hidden; }
+
+.lightbox-img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.2s;
+}
+.lightbox-img.is-loading { opacity: 0.25; }
+.has-error .lightbox-img { display: none; }
+.lightbox-error { max-width: 26rem; padding: 1rem 4.5rem; color: #fff; text-align: center; }
+
 .lightbox-close, .lightbox-btn {
     position: absolute;
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 46px;
-    height: 46px;
-    font-size: 1.4rem;
-    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(10, 12, 30, 0.75); /* readable over light screenshots too */
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
     transition: background 0.2s;
 }
-.lightbox-close:hover, .lightbox-btn:hover { background: var(--accent); }
+.lightbox-close:hover, .lightbox-btn:hover { background: #471396; }
 .lightbox-close { top: 1rem; inset-inline-end: 1rem; }
+/* Previous is always on the left and next on the right, as in the carousels */
 .lightbox-btn { top: 50%; transform: translateY(-50%); }
-.lightbox-btn.prev { inset-inline-start: 1rem; }
-.lightbox-btn.next { inset-inline-end: 1rem; }
-[dir="rtl"] .lightbox-btn .ic { transform: scaleX(-1); }
+.lightbox-btn.prev { left: 1rem; }
+.lightbox-btn.next { right: 1rem; }
+.lightbox-btn[hidden] { display: none; }
 
-/* ---------- 12. Motion & accessibility ---------- */
-/* Arabic visitors: hide the English fallback text until Arabic is applied,
-   so the page never flashes English and then jumps */
-html.i18n-pending body { visibility: hidden; }
-html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-html.js .reveal.visible { opacity: 1; transform: none; }
-
-a:focus-visible,
-button:focus-visible,
-[role="button"]:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 6px;
+/* ---------- 12. Icons and brand colours ----------
+   assets/icons.svg
+   Original icons: solid shapes on one 24-unit grid, filled with currentColor.
+   Brand and technology logos: the official marks (sources listed in the sprite).
+   1em square with the same baseline offset as the icon font it replaced,
+   so text and buttons keep their size and alignment. */
+.ic {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    overflow: visible;
+    fill: currentColor;
 }
+/* Keep the horizontal space of the icon-font glyph each icon replaced
+   (those glyphs were 0.625em-1.25em wide), so nothing around it moves.
+   The drawing stays a uniform 1em; only the box it takes up changes. */
+.ic-w320 { margin-inline: -0.1875em; }
+.ic-w384 { margin-inline: -0.125em; }
+.ic-w448 { margin-inline: -0.0625em; }
+.ic-w496 { margin-inline: -0.015625em; }
+.ic-w576 { margin-inline: 0.0625em; }
+.ic-w640 { margin-inline: 0.125em; }
 
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-    html.js .reveal { opacity: 1; transform: none; }
-}
-
-/* ---------- 13. Misc helpers ---------- */
-.card-inner { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
-.timeline.card { padding: 1.5rem 1.5rem 1.5rem 1.75rem; }
-.cv-main > .card + .card { margin-top: 1rem; }
-
-
-/* ---------- 14. Theme switch animation ---------- */
-::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-/* expanding: new theme on top; shrinking: old theme on top */
-html.vt-expand::view-transition-old(root) { z-index: 1; }
-html.vt-expand::view-transition-new(root) { z-index: 2; }
-html.vt-shrink::view-transition-old(root) { z-index: 2; }
-html.vt-shrink::view-transition-new(root) { z-index: 1; }
-
-/* Fallback when View Transitions are not supported */
-html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
-    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
-}
-
-
-/* =========================================================
-   15. Brand colours for logos (social + technology icons)
-   light-dark() picks the right shade for each theme.
-   ========================================================= */
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-
+/* Brand colours for the logos: light-dark(light theme, dark theme) */
 /* Social */
 .ic-whatsapp { color: #25d366; }
 .ic-linkedin { color: light-dark(#0a66c2, #70b5f9); }
@@ -993,3 +870,83 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .chip[data-tech="excel"]      { --tc: light-dark(#217346, #33c481); }
 .chip[data-tech="docker"]     { --tc: light-dark(#1d63ed, #2496ed); }
 .chip[data-tech="dapper"]     { --tc: var(--text); }
+
+/* ---------- 13. Motion ---------- */
+/* Arabic visitors: hide the English fallback text until Arabic is applied,
+   so the page never flashes English and then jumps */
+html.i18n-pending body { visibility: hidden; }
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+html.js .reveal.visible { opacity: 1; transform: none; }
+
+/* Theme switch: a circle that grows from, or shrinks into, the button */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* expanding: new theme on top; shrinking: old theme on top */
+html.vt-expand::view-transition-old(root) { z-index: 1; }
+html.vt-expand::view-transition-new(root) { z-index: 2; }
+html.vt-shrink::view-transition-old(root) { z-index: 2; }
+html.vt-shrink::view-transition-new(root) { z-index: 1; }
+
+/* Fallback when View Transitions are not supported */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    html.js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- 14. Keyboard focus ---------- */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+/* Rounded ring on plain links; anything with its own shape keeps it */
+:where(a:focus-visible) { border-radius: 6px; }
+.dot:focus-visible { outline-offset: 0; }
+/* The carousel clips its slides, so the ring goes around the whole frame */
+.carousel-img:focus-visible { outline-offset: -3px; }
+.carousel:has(.carousel-img:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- 15. Print ----------
+   Ink on white in both themes, everything visible, no controls. */
+@media print {
+    :root:root:root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --text: #14093a;
+        --muted: #444050;
+        --border: #cccccc;
+        --accent: #471396;
+        --accent-strong: #36106f;
+        --accent-bright: #9a24e0;
+        --accent-soft: #efe6fb;
+        --accent-2-strong: #6b5200;
+        --accent-2-soft: #fff5cc;
+        --hero-text: #14093a;
+        --hero-muted: #444050;
+    }
+    .site-header, .site-footer, .skip-link, .lightbox-overlay,
+    .carousel-btn, .dots, .old-video, .cv-download, .hero-actions { display: none; }
+
+    .hero, .page-hero { padding-block: 0 1rem; background: none; }
+    .hero::before, .page-hero::before { display: none; }
+    .hero-contacts .ic-linkedin { color: #0a66c2; }
+    .hero-contacts .ic-github { color: #181717; }
+    .section { padding-block: 1rem; }
+
+    /* Cards and images that were not scrolled to yet */
+    html.js .reveal, html.js .img-fade { opacity: 1; transform: none; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .section-title { break-after: avoid; }
+}

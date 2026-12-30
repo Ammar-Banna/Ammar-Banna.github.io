@@ -2,16 +2,18 @@
 
 **Computer Science and Engineering Graduate**
 
-I craft efficient and intuitive software experiences by blending Computer Science with a strong sense of design. I specialize in automation, data organization, and UI design, turning complex ideas into simple, elegant solutions.
+Computer engineer working where software meets design. I focus on automation, data organization and interface design, building web and desktop apps that are clear and easy to use.
 
-## 🛠️ Core Skills & Expertise
+**🌐 [ammar-banna.github.io](https://ammar-banna.github.io)** (English and Arabic)
 
-* **Software Engineering:** Python, PyQt, Web (HTML/CSS/JS), C#, ASP.NET, SQL Server, SQLite.
-* **System Automation:** PowerShell Scripting, Windows Forms, XML configurations.
-* **AI Interaction:** Prompt Engineering, Task Formulation, AI Debugging, Logic Breakdown.
-* **Data & Analysis:** Data Structuring, Complex Analysis, Advanced Excel, Data Cleaning.
-* **Design & UI/UX:** User Interface Design, Adobe Photoshop, Digital Art.
-* **Systems & Hardware:** PC Assembly, Troubleshooting, Optimization, Network Basics.
+## 🛠️ Skills
+
+* **Software Development:** Web Development, Desktop Apps, Automation, Arabic Support *(Python, PyQt, HTML/CSS, JavaScript, SQL, PowerShell)*
+* **Working with AI:** Prompt Structuring, Task Breakdown, AI-assisted Debugging, Output Review
+* **Data:** Data Cleaning, Data Structuring, Import & Export, Database Design, Advanced Excel
+* **Design:** Interface Design, Logo Design, App Icons, Artistic Drawing, Adobe Photoshop
+* **Systems & Hardware:** PC Assembly, Troubleshooting, Performance Tuning, Networking Basics
+* **Documentation & Communication:** Technical Docs, Presentations, Technical Diagrams, Translation
 
 ## 🚀 Featured Projects
 
@@ -32,10 +34,32 @@ I craft efficient and intuitive software experiences by blending Computer Scienc
     * Automated setup tasks via PowerShell GUIs.
     * Developed PyQt applications for data management.
     * Managed hardware inventory and server rack organization.
-* **B.S. in Computer Science and Engineering** | *University of Hafr Al-Batin* (Aug 2020 - Jan 2026)
+* **Bachelor of Computer Science and Engineering** | *University of Hafr Al-Batin* (Aug 2020 - Jan 2026)
 
 ## 📫 Let's Connect
 
 * **Email:** [ammar.m.banna@gmail.com](mailto:ammar.m.banna@gmail.com)
 * **LinkedIn:** [www.linkedin.com/in/ammar-al-banna](https://www.linkedin.com/in/ammar-al-banna)
 * **Portfolio:** [Ammar-Banna.github.io](https://Ammar-Banna.github.io)
+
+---
+
+## 🧩 About this website
+
+Plain HTML, CSS and JavaScript, with no framework and no build step. Everything is self-hosted and nothing tracks visitors.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `projects.html`, `skills.html`, `cv.html`, `404.html` | The pages, with their English text |
+| `js/translations.js` | Every text, in English and Arabic |
+| `js/main.js` | Header and footer, language, theme, menu, carousels, image viewer |
+| `css/style.css` | All styles; colours and sizes are set at the top |
+| `css/fonts.css` | The self-hosted font |
+| `assets/` | Images, icons (`icons.svg`), fonts and the CV |
+| `tools/` | Checks that also run on GitHub, and the site monitor |
+
+**Changing a text:** edit it in `js/translations.js` (both languages), and the English one in its page too. Then run `python3 tools/check-site.py`.
+
+**Changing the inline script in a page's `<head>`:** run `python3 tools/update-csp.py` afterwards, or browsers will block it.
+
+**Previewing:** `python3 -m http.server`, then open http://localhost:8000

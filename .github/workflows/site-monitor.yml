@@ -1,4 +1,6 @@
-# Hourly check of the live site, the demo apps and every link (tools/monitor.py).
+# Checks the live site, the demo apps and every link (tools/monitor.py).
+# Scheduled hourly, but GitHub delays scheduled runs: expect one every 3 to 9 hours.
+# GitHub also pauses the schedule after 60 days without activity in the repository.
 # Problems open an issue labelled "site-monitor" (GitHub notifies you about new
 # issues and comments in your own repository). A changed set of problems adds a
 # comment; when everything passes again the issue is closed automatically.

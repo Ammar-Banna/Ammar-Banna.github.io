@@ -1,28 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" id="html-tag" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-txTYXfZSYdimZn6erxQDLPqumjbhVM03jLtBZL4GanA='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('site_theme');if(t)r.dataset.theme=t;if(localStorage.getItem('site_lang')==='ar'){r.lang='ar';r.dir='rtl';r.classList.add('i18n-pending');setTimeout(function(){r.classList.remove('i18n-pending')},1500);}}catch(e){}})();</script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0G9dB4bgJunCwCZmXAh2UywDDScFkMngfiORevjWeIY='; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <script>
+        // Before the first paint: apply the saved theme and pick the language
+        // (saved choice, otherwise the browser's). After editing this block run
+        // tools/update-csp.py.
+        (function () {
+            var root = document.documentElement;
+            function saved(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            var theme = saved('site_theme');
+            if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+
+            var lang = saved('site_lang');
+            if (lang !== 'en' && lang !== 'ar') lang = /^ar\b/i.test(navigator.language) ? 'ar' : 'en';
+            root.classList.add('js');
+            if (lang === 'ar') {
+                root.lang = 'ar';
+                root.dir = 'rtl';
+                // Hide the English text until js/main.js has replaced it (1.5 s at most)
+                root.classList.add('i18n-pending');
+                setTimeout(function () { root.classList.remove('i18n-pending'); }, 1500);
+            }
+        })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ammar Al-Banna | Computer Science & Engineering Portfolio</title>
-    
-    <meta name="description" content="Portfolio of Ammar Al-Banna, a Computer Science and Engineering graduate specializing in scalable systems, automation, and UI/UX design.">
-    <meta name="keywords" content="Ammar Al-Banna, Portfolio, Computer Science, Software Engineer, Python, Web Development, Automation, UI/UX, Saudi Arabia">
+    <meta name="description" content="Ammar Al-Banna, computer engineer. Automation tools and web and desktop apps that are clear and easy to use.">
+    <meta name="keywords" content="Ammar Al-Banna, عمار البنا, Portfolio, Computer Engineer, Web Development, Automation, Interface Design, Saudi Arabia">
     <meta name="author" content="Ammar Mohammed Al-Banna">
-    
-    <meta property="og:title" content="Ammar Al-Banna | Portfolio">
-    <meta property="og:description" content="Explore the projects, skills, and CV of Ammar Al-Banna, a passionate CS Engineer.">
-    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
-    <meta property="og:url" content="https://ammar-banna.github.io/">
-    <meta property="og:site_name" content="Ammar Al-Banna">
-    <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://ammar-banna.github.io/">
-    <meta name="theme-color" content="#090040">
+
     <meta property="og:type" content="website">
-    
+    <meta property="og:site_name" content="Ammar Al-Banna">
+    <meta property="og:title" content="Ammar Al-Banna | Portfolio">
+    <meta property="og:description" content="Ammar Al-Banna, computer engineer. Automation tools and web and desktop apps that are clear and easy to use.">
+    <meta property="og:url" content="https://ammar-banna.github.io/">
+    <meta property="og:image" content="https://ammar-banna.github.io/assets/images/avatar.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="theme-color" content="#090040">
     <link rel="icon" href="assets/images/icon.png" type="image/png">
-    
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
@@ -77,6 +101,7 @@
 
     <footer class="site-footer" id="site-footer"></footer>
 
-    <script src="js/script.js" defer></script>
+    <script src="js/translations.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,18 +1,21 @@
 /**
- * Professional Portfolio Scripts
- * Author: Ammar Al-Banna
- * Description: Handles dual-language support, interactive UI elements 
- * (lightboxes, carousels), and scroll animations across the portfolio.
+ * Every text on the site, in English and Arabic.
+ *
+ * Each key exists in both languages. The pages refer to it with:
+ *   data-i18n="key"        plain text
+ *   data-i18n-html="key"   text with markup (links, lists)
+ *   data-i18n-tags="key"   list of tags
+ *   data-i18n-alt="key"    image description
+ *   data-i18n-aria="key"   label for screen readers
+ *   data-i18n-title="key"  tooltip, also used as the label
+ * The English text is repeated in the HTML so the page reads well before
+ * (or without) JavaScript: change both together. tools/check-site.py verifies it.
  */
-
-// =========================================
-// 1. Unified Translations Repository
-// =========================================
 const translations = {
     en: {
         langBtn: "AR",
         dir: "ltr",
-        
+
         // Common
         projectsBtn: "Projects",
         cvBtn: "CV",
@@ -21,7 +24,7 @@ const translations = {
         footerText: "© 2026 Ammar Al-Banna. All Rights Reserved.",
         name: "Ammar Mohammed Al-Banna",
         jobTitle: "Computer Science and Engineering",
-        
+
         // Index
         bio: "Computer engineer working where software meets design, building automation tools and web and desktop apps that are clear and easy to use.",
 
@@ -38,13 +41,13 @@ const translations = {
         surveyWhy: "Started as a course assignment in ASP.NET WebForms, and is now a full platform on ASP.NET Core 10, built to production standards: two-step verification, a visual builder with autosave and undo, live results, abuse reporting, and accessibility checked against WCAG 2.2 AA in both languages.",
         surveyTryNote: "Take the <a href=\"https://surveyasp8.runasp.net/demo\" target=\"_blank\" rel=\"noopener\">demo survey</a> without an account, or sign up and build your own.",
         emailLabel: "Email:",
-        passLabel: "Password:", 
+        passLabel: "Password:",
         tryBtn: "Try",
         deviceSetupTitle: "UHB Maintenance Tool",
-        deviceSetupDesc: "A portable Windows tool that prepares university computers from a USB drive: it recognises each installer and fills in its silent options, installs by device group, verifies the result and saves a report for each device.",
+        deviceSetupDesc: "A portable Windows tool that prepares university computers from a USB drive: it recognizes each installer and fills in its silent options, installs by device group, verifies the result and saves a report for each device.",
         deviceSetupWhy: "To end the slow, repetitive manual setup of new computers. The first version, a PowerShell tool from my co-op training, cut setup time by 50%; it is now a C# app with an Arabic and English interface.",
         autoTypingTitle: "Auto Reply Typer",
-        autoTypingDesc: "A Windows side panel that inserts your ready-made Arabic and English replies into any program with one click, with search, favourites and fill-in fields.",
+        autoTypingDesc: "A Windows side panel that inserts your ready-made Arabic and English replies into any program with one click, with search, favorites and fill-in fields.",
         autoTypingWhy: "To save the time spent retyping or copying the same replies every day. It began as a PowerShell script and is now a C# app: replies arrive whole, the clipboard is restored, and your data stays on your device.",
         contactCardTitle: "Phone Directory & Business Cards",
         contactCardDesc: "A desktop phone directory that sits at the side of the screen, finds any colleague in seconds, and turns every contact into a printable digital business card. Arabic and English.",
@@ -89,19 +92,19 @@ const translations = {
         summary: "Computer engineer working where software meets design. I focus on <strong>automation</strong>, <strong>data organization</strong> and <strong>interface design</strong>, building web and desktop apps that are clear and easy to use.",
         expTitle: "Work Experience",
         jobTitleExp: "Systems Support Engineer (CO-OP)",
-        jobLocation: "Deanship of E-Learning and digital transformation, University of Hafr Al-Batin",
+        jobLocation: "Deanship of E-Learning and Digital Transformation, University of Hafr Al-Batin",
         jobDesc: "<li>Automated computer setup and maintenance tasks via PowerShell GUIs, reducing execution time by 50%.</li><li>Developed a PyQt desktop application for interactive contact and business card management.</li><li>Managed hardware inventory, component replacement, and server rack organization.</li>",
         eduTitle: "Education",
         degreeTitle: "Bachelor of Computer Science and Engineering",
         uniName: "University of Hafr Al-Batin",
         eduDesc: "<li>Graduation project: Designed a conflict-free scheduling system and a visually optimized interface for university hall bookings.</li>",
-        skillsTitleCV: "Skills", 
-        techTags: '<span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">PowerShell</span>',
-        aiTags: '<span class="tag">Prompt Structuring</span><span class="tag">Task Breakdown</span><span class="tag">AI-assisted Debugging</span><span class="tag">Output Review</span>',
-        dataTags: '<span class="tag">Data Cleaning</span><span class="tag">Data Structuring</span><span class="tag">Database Design</span><span class="tag">Advanced Excel</span>',
-        designTags: '<span class="tag">Interface Design</span><span class="tag">Logo Design</span><span class="tag">Adobe Photoshop</span><span class="tag">Artistic Drawing</span>',
-        sysTags: '<span class="tag">PC Assembly</span><span class="tag">Troubleshooting</span><span class="tag">Performance Tuning</span><span class="tag">Networking Basics</span>',
-        addTags: '<span class="tag">Technical Docs</span><span class="tag">Presentations</span><span class="tag">Technical Diagrams</span><span class="tag">Translation</span>',
+        skillsTitleCV: "Skills",
+        techTags: ['Python', 'PyQt', 'HTML/CSS', 'JavaScript', 'SQL', 'PowerShell'],
+        aiTags: ['Prompt Structuring', 'Task Breakdown', 'AI-assisted Debugging', 'Output Review'],
+        dataTags: ['Data Cleaning', 'Data Structuring', 'Database Design', 'Advanced Excel'],
+        designTags: ['Interface Design', 'Logo Design', 'Adobe Photoshop', 'Artistic Drawing'],
+        sysTags: ['PC Assembly', 'Troubleshooting', 'Performance Tuning', 'Networking Basics'],
+        addTags: ['Technical Docs', 'Presentations', 'Technical Diagrams', 'Translation'],
         langSectionTitle: "Languages",
         arabicTitle: "Arabic",
         arabicLevel: "Native",
@@ -111,7 +114,7 @@ const translations = {
         englishDesc: "Strong ability in technical reading, writing documentation, and seamless professional communication.",
         downloadCvBtn: "Download CV",
 
-        // Page titles, a11y & filter
+        // Page titles, home page and accessibility labels
         skipLink: "Skip to content",
         title_index: "Ammar Al-Banna | Computer Science & Engineering Portfolio",
         title_projects: "Projects | Ammar Al-Banna",
@@ -123,6 +126,7 @@ const translations = {
         cvFileMeta: "PDF document · tap the preview to open",
         themeAria: "Toggle dark mode",
         menuAria: "Open menu",
+        menuCloseAria: "Close menu",
         mainNav: "Main navigation",
         exploreTitle: "Explore",
         exploreProjects: "Web apps, automation tools and desktop applications I have built.",
@@ -166,6 +170,7 @@ const translations = {
         dateEduFrom: "Aug 2020",
         dateEduTo: "Jan 2026",
         imageViewer: "Image viewer",
+        imageError: "The image could not be loaded. Check your connection and try again.",
         openPdf: "Open PDF",
         langAria: "AR – Switch to Arabic",
         footerNav: "Footer navigation",
@@ -178,7 +183,7 @@ const translations = {
     ar: {
         langBtn: "EN",
         dir: "rtl",
-        
+
         // Common
         projectsBtn: "المشاريع",
         cvBtn: "السيرة الذاتية",
@@ -186,8 +191,8 @@ const translations = {
         profileBtn: "الرئيسية",
         footerText: "© 2026 عمار البنا. جميع الحقوق محفوظة.",
         name: "عمار محمد البنا",
-        jobTitle: "علوم وهندسة الحاسب",
-        
+        jobTitle: "علوم وهندسة الحاسب الآلي",
+
         // Index
         bio: "مهندس حاسوب يجمع بين البرمجة والتصميم، أبني أدوات أتمتة وتطبيقات ويب ومكتبية واضحة وسهلة الاستخدام.",
 
@@ -256,18 +261,18 @@ const translations = {
         expTitle: "الخبرة العملية",
         jobTitleExp: "مهندس دعم أنظمة (تدريب تعاوني)",
         jobLocation: "عمادة التعلم الإلكتروني والتحول الرقمي، جامعة حفر الباطن",
-        jobDesc: "<li>أتمتة إعداد وصيانة أجهزة الكمبيوتر عبر واجهات PowerShell، مما قلل وقت التنفيذ بنسبة 50%.</li><li>تطوير تطبيق مكتبي تفاعلي (PyQt) لإدارة جهات الاتصال وبطاقات العمل.</li><li>إدارة جرد الأجهزة، استبدال القطع، وتنظيم خوادم الشبكة بدقة.</li>",
+        jobDesc: "<li>أتمتة إعداد وصيانة أجهزة الكمبيوتر عبر واجهات PowerShell، مما قلل وقت التنفيذ بنسبة 50%.</li><li>تطوير تطبيق مكتبي تفاعلي (PyQt) لإدارة جهات الاتصال وبطاقات العمل.</li><li>إدارة جرد الأجهزة، استبدال القطع، وتنظيم خزائن الخوادم.</li>",
         eduTitle: "التعليم",
         degreeTitle: "بكالوريوس علوم وهندسة الحاسب الآلي",
         uniName: "جامعة حفر الباطن",
         eduDesc: "<li>مشروع التخرج: تصميم نظام جدولة خالٍ من التعارضات بواجهة محسنة بصرياً لحجوزات قاعات الجامعة.</li>",
-        skillsTitleCV: "المهارات", 
-        techTags: '<span class="tag">Python</span><span class="tag">PyQt</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">PowerShell</span>',
-        aiTags: '<span class="tag">صياغة الأوامر</span><span class="tag">تقسيم المهام</span><span class="tag">تصحيح الأخطاء</span><span class="tag">مراجعة الناتج</span>',
-        dataTags: '<span class="tag">تنظيف البيانات</span><span class="tag">هيكلة البيانات</span><span class="tag">تصميم قواعد البيانات</span><span class="tag">Excel متقدم</span>',
-        designTags: '<span class="tag">تصميم الواجهات</span><span class="tag">تصميم الشعارات</span><span class="tag">Adobe Photoshop</span><span class="tag">الرسم الفني</span>',
-        sysTags: '<span class="tag">تجميع الأجهزة</span><span class="tag">تشخيص الأعطال</span><span class="tag">تحسين الأداء</span><span class="tag">أساسيات الشبكات</span>',
-        addTags: '<span class="tag">التوثيق التقني</span><span class="tag">العروض التقديمية</span><span class="tag">المخططات التقنية</span><span class="tag">الترجمة</span>',
+        skillsTitleCV: "المهارات",
+        techTags: ['Python', 'PyQt', 'HTML/CSS', 'JavaScript', 'SQL', 'PowerShell'],
+        aiTags: ['صياغة الأوامر', 'تقسيم المهام', 'تصحيح الأخطاء', 'مراجعة الناتج'],
+        dataTags: ['تنظيف البيانات', 'هيكلة البيانات', 'تصميم قواعد البيانات', 'Excel متقدم'],
+        designTags: ['تصميم الواجهات', 'تصميم الشعارات', 'Adobe Photoshop', 'الرسم الفني'],
+        sysTags: ['تجميع الأجهزة', 'تشخيص الأعطال', 'تحسين الأداء', 'أساسيات الشبكات'],
+        addTags: ['التوثيق التقني', 'العروض التقديمية', 'المخططات التقنية', 'الترجمة'],
         langSectionTitle: "اللغات",
         arabicTitle: "العربية",
         arabicLevel: "اللغة الأم",
@@ -277,9 +282,9 @@ const translations = {
         englishDesc: "قدرة قوية على القراءة التقنية، كتابة التوثيقات، والتواصل المهني السلس.",
         downloadCvBtn: "تنزيل السيرة الذاتية",
 
-        // Page titles, a11y & filter
+        // Page titles, home page and accessibility labels
         skipLink: "تخطَّ إلى المحتوى",
-        title_index: "عمار البنا | بورتفوليو علوم وهندسة الحاسب",
+        title_index: "عمار البنا | بورتفوليو علوم وهندسة الحاسب الآلي",
         title_projects: "المشاريع | عمار البنا",
         title_cv: "السيرة الذاتية | عمار البنا",
         title_skills: "المهارات | عمار البنا",
@@ -289,6 +294,7 @@ const translations = {
         cvFileMeta: "ملف PDF · اضغط على المعاينة لفتحه",
         themeAria: "تبديل الوضع الداكن",
         menuAria: "فتح القائمة",
+        menuCloseAria: "إغلاق القائمة",
         mainNav: "التنقل الرئيسي",
         exploreTitle: "استكشف",
         exploreProjects: "تطبيقات ويب وأدوات أتمتة وتطبيقات سطح مكتب قمت ببنائها.",
@@ -332,6 +338,7 @@ const translations = {
         dateEduFrom: "أغسطس 2020",
         dateEduTo: "يناير 2026",
         imageViewer: "عارض الصور",
+        imageError: "تعذّر تحميل الصورة. تحقق من اتصالك وحاول مرة أخرى.",
         openPdf: "فتح ملف PDF",
         langAria: "EN – التبديل إلى الإنجليزية",
         footerNav: "روابط التذييل",
@@ -342,408 +349,3 @@ const translations = {
         cvPrevAlt: "معاينة السيرة الذاتية"
     }
 };
-
-// =========================================
-// 2a. Shared layout (header + footer on every page)
-// To add a page: add an entry to SITE.pages (and a translation key).
-// =========================================
-const SITE = {
-    pages: [
-        { id: 'index',    href: 'index.html',    key: 'profileBtn',  icon: 'projects', header: false }, // the brand already links home
-        { id: 'projects', href: 'projects.html', key: 'projectsBtn', icon: 'projects', w: 576 },
-        { id: 'skills',   href: 'skills.html',   key: 'skillsBtn',   icon: 'skills', w: 576 },
-        { id: 'cv',       href: 'cv.html',       key: 'cvBtn',       icon: 'cv', w: 384 }
-    ],
-    socials: [
-        { label: 'Email',    href: 'mailto:ammar.m.banna@gmail.com',     icon: 'mail' },
-        { label: 'WhatsApp', href: 'https://wa.me/966551794244',         icon: 'whatsapp', brand: true, w: 448 },
-        { label: 'LinkedIn', href: 'https://linkedin.com/in/ammar-al-banna', icon: 'linkedin', brand: true, w: 448 },
-        { label: 'GitHub',   href: 'https://github.com/Ammar-Banna',     icon: 'github', brand: true, w: 496 }
-    ]
-};
-
-// Inline SVG icon from the site sprite (assets/icons.svg). Decorative: the
-// surrounding link or button carries the accessible name.
-function icon(name, extraClass = '') {
-    return `<svg class="ic${extraClass ? ' ' + extraClass : ''}" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-${name}"></use></svg>`;
-}
-
-function buildLayout() {
-    const page = document.body.dataset.page;
-
-    const navLinks = SITE.pages.filter(p => p.header !== false).map(p =>
-        `<a href="${p.href}"${p.id === page ? ' aria-current="page"' : ''}>${icon(p.icon, p.w ? 'ic-w' + p.w : '')}<span data-i18n="${p.key}"></span></a>`
-    ).join('');
-
-    const header = document.getElementById('site-header');
-    if (header) {
-        header.innerHTML = `
-        <div class="container header-inner">
-            <a class="brand" href="index.html">
-                <img src="assets/images/avatar.jpg" width="36" height="36" alt="">
-                <span class="brand-name"><span class="brand-first" data-i18n="brandFirst">Ammar</span><span class="brand-last" data-i18n="brandLast">Al-Banna</span></span>
-            </a>
-            <nav class="site-nav" id="site-nav" data-i18n-aria="mainNav" aria-label="Main navigation">${navLinks}</nav>
-            <div class="header-actions">
-                <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Toggle dark mode">${icon('moon')}</button>
-                <button type="button" class="lang-btn" id="lang-toggle" aria-label="AR – Switch to Arabic">AR</button>
-                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" data-i18n-aria="menuAria" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${icon('menu')}</button>
-            </div>
-        </div>`;
-    }
-
-    const footer = document.getElementById('site-footer');
-    if (footer) {
-        const footerLinks = SITE.pages.map(p => `<a href="${p.href}" data-i18n="${p.key}"></a>`).join('');
-        const social = SITE.socials.map(s =>
-            `<a href="${s.href}" aria-label="${s.label}"${s.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${icon(s.icon, [s.brand ? 'ic-' + s.icon : '', s.w ? 'ic-w' + s.w : ''].join(' ').trim())}</a>`
-        ).join('');
-        footer.innerHTML = `
-        <div class="container footer-inner">
-            <div class="footer-brand"><strong data-i18n="name">Ammar Mohammed Al-Banna</strong><span data-i18n="jobTitle">Computer Science and Engineering</span></div>
-            <nav class="footer-nav" data-i18n-aria="footerNav" aria-label="Footer navigation">${footerLinks}</nav>
-            <div class="footer-social">${social}</div>
-        </div>
-        <div class="container footer-bottom"><p data-i18n="footerText"></p></div>`;
-    }
-
-    syncThemeIcon();
-
-    // Header behaviour
-    document.getElementById('lang-toggle')?.addEventListener('click', toggleLanguage);
-    document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
-    const menuBtn = document.getElementById('menu-toggle');
-    const nav = document.getElementById('site-nav');
-    menuBtn?.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', open);
-        if (open) {
-            // Let the menu grow from the button that opened it (works in RTL too)
-            // offsetLeft ignores the running scale animation, so the origin is exact
-            const b = menuBtn.getBoundingClientRect();
-            const navLeft = (nav.offsetParent ? nav.offsetParent.getBoundingClientRect().left : 0) + nav.offsetLeft;
-            nav.style.setProperty('--menu-ox', (b.left + b.width / 2 - navLeft) + 'px');
-        }
-    });
-    nav?.addEventListener('click', (e) => {
-        if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-    });
-}
-
-function isDarkTheme() {
-    const t = document.documentElement.dataset.theme;
-    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
-function syncThemeIcon() {
-    const use = document.querySelector('#theme-toggle use');
-    if (use) use.setAttribute('href', 'assets/icons.svg#i-' + (isDarkTheme() ? 'sun' : 'moon'));
-    // Browser UI colour follows the page background
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#090040');
-}
-
-function toggleTheme() {
-    const root = document.documentElement;
-    const next = isDarkTheme() ? 'light' : 'dark';
-    const apply = () => {
-        root.dataset.theme = next;
-        localStorage.setItem('site_theme', next);
-        syncThemeIcon();
-    };
-
-    // Smooth colour cross-fade (used as a fallback, and for people who asked
-    // their system to reduce motion: no movement, only a fade)
-    const crossFade = () => {
-        root.classList.add('theme-anim');
-        apply();
-        setTimeout(() => root.classList.remove('theme-anim'), 600);
-    };
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !document.startViewTransition) { crossFade(); return; }
-
-    // Circular reveal from the button (View Transitions API):
-    //  - to dark  -> a circle EXPANDS over the page
-    //  - to light -> the dark page SHRINKS into the button
-    const rect = document.getElementById('theme-toggle').getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const full = `circle(${radius}px at ${x}px ${y}px)`;
-    const none = `circle(0px at ${x}px ${y}px)`;
-    const expand = next === 'dark';
-
-    root.classList.add(expand ? 'vt-expand' : 'vt-shrink');
-    const transition = document.startViewTransition(apply);
-    transition.ready.then(() => {
-        root.animate(
-            { clipPath: expand ? [none, full] : [full, none] },
-            {
-                duration: 650,
-                easing: 'ease-in-out',
-                pseudoElement: expand ? '::view-transition-new(root)' : '::view-transition-old(root)'
-            }
-        );
-    }).catch(() => {});
-    transition.finished.finally(() => root.classList.remove('vt-expand', 'vt-shrink'));
-}
-
-// =========================================
-// 2. Language Management (Persistent via localStorage)
-// =========================================
-let currentLang = localStorage.getItem('site_lang') || 'en';
-
-function applyLanguage() {
-    const t = translations[currentLang];
-    
-    // Update HTML dir attribute
-    const htmlTag = document.getElementById('html-tag');
-    if (htmlTag) htmlTag.setAttribute('dir', t.dir);
-    
-    // Update Toggle Button text
-    const langBtn = document.getElementById('lang-toggle');
-    if (langBtn) langBtn.innerText = t.langBtn;
-    
-    // Update normal text [data-i18n]
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) el.innerText = t[key];
-    });
-
-    // Update HTML text [data-i18n-html]
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        const key = el.getAttribute('data-i18n-html');
-        if (t[key]) el.innerHTML = t[key];
-    });
-    
-    // Update titles [data-i18n-title] (also used as the accessible name)
-    document.querySelectorAll('[data-i18n-title]').forEach(el => {
-        const key = el.getAttribute('data-i18n-title');
-        if (t[key]) {
-            el.title = t[key];
-            el.setAttribute('aria-label', t[key]);
-        }
-    });
-
-    // Update aria-labels [data-i18n-aria] and image alts [data-i18n-alt]
-    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-        const key = el.getAttribute('data-i18n-aria');
-        if (t[key]) el.setAttribute('aria-label', t[key]);
-    });
-    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-        const key = el.getAttribute('data-i18n-alt');
-        if (t[key]) el.alt = t[key];
-    });
-    if (langBtn) langBtn.setAttribute('aria-label', t.langAria);
-
-    // Document language + title
-    document.documentElement.lang = currentLang;
-    // Page was held hidden until the stored language was applied (see inline head script)
-    document.documentElement.classList.remove('i18n-pending');
-    const page = document.body.dataset.page;
-    if (page && t['title_' + page]) document.title = t['title_' + page];
-
-    // Screenshots that exist in both languages follow the page language
-    document.querySelectorAll('img[data-src-ar]').forEach(img => {
-        if (!img.dataset.srcEn) img.dataset.srcEn = img.getAttribute('src');
-        const src = currentLang === 'ar' ? img.dataset.srcAr : img.dataset.srcEn;
-        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    });
-
-    // Carousel image alts follow the project title
-    document.querySelectorAll('.project-card').forEach(card => {
-        const heading = card.querySelector('.card-header h2, .card-header h3');
-        card.querySelectorAll('.carousel-img:not([data-i18n-alt])').forEach((img, i) => {
-            if (heading) img.alt = heading.textContent.trim() + ' – ' + (i + 1);
-        });
-    });
-
-    // Adjust specific element directions (e.g. index cards)
-    document.querySelectorAll('.card').forEach(card => {
-        card.setAttribute('dir', t.dir);
-    });
-}
-
-function toggleLanguage() {
-    currentLang = currentLang === 'en' ? 'ar' : 'en';
-    localStorage.setItem('site_lang', currentLang);
-    applyLanguage();
-}
-
-// =========================================
-// 3. UI Interactions & Animations
-// =========================================
-document.addEventListener('DOMContentLoaded', () => {
-    // 3.1 Shared header/footer, then persistent language
-    buildLayout();
-    applyLanguage();
-
-    // 3.3 Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-
-    document.querySelectorAll('.card').forEach(card => {
-        card.classList.add('reveal');
-        observer.observe(card);
-    });
-
-    // 3.4 Carousel Logic (Projects)
-    document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
-        const carousel = wrapper.querySelector('.carousel');
-        const dotsContainer = wrapper.querySelector('.dots');
-        const images = carousel.querySelectorAll('.carousel-img');
-        const prevBtn = wrapper.querySelector('.carousel-btn.prev');
-        const nextBtn = wrapper.querySelector('.carousel-btn.next');
-        
-        // Viewer shows the full-size file when there is one, in the current language
-        const fullUrl = img => (currentLang === 'ar' && img.dataset.fullAr) || img.dataset.full || img.src;
-        const open = index => openLightbox(Array.from(images).map(fullUrl), index);
-
-        images.forEach((img, index) => {
-            img.onclick = () => open(index);
-            makeKeyboardActivatable(img, () => open(index));
-
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'dot';
-            if (index === 0) dot.classList.add('active');
-            
-            const goToSlide = () => {
-                carousel.scrollTo({ left: carousel.clientWidth * index, behavior: 'smooth' });
-            };
-            dot.onclick = goToSlide;
-            dot.setAttribute('aria-label', (index + 1) + ' / ' + images.length);
-            if (index === 0) dot.setAttribute('aria-current', 'true');
-            dotsContainer.appendChild(dot);
-        });
-
-        const dots = dotsContainer.querySelectorAll('.dot');
-        
-        carousel.addEventListener('scroll', () => {
-            let index = Math.round(Math.abs(carousel.scrollLeft) / carousel.clientWidth);
-            dots.forEach((d, i) => {
-                d.classList.toggle('active', i === index);
-                if (i === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-            });
-        });
-
-        if(prevBtn && nextBtn) {
-            prevBtn.onclick = () => carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
-            nextBtn.onclick = () => carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
-        }
-    });
-
-    // Fade images in once loaded, over their reserved placeholder box
-    document.querySelectorAll('.carousel-img, .cert-thumb, .cv-preview-img').forEach(img => {
-        const done = () => img.classList.add('is-loaded');
-        img.classList.add('img-fade');
-        if (img.complete) done();
-        else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
-    });
-
-    // 3.5 Certificates / CV preview lightbox (keyboard accessible)
-    document.querySelectorAll('.cert-thumb').forEach(img => {
-        // thumbnails show a small file; the viewer opens the full-size image
-        const open = () => openLightbox(img.dataset.full || img.src);
-        img.addEventListener('click', open);
-        makeKeyboardActivatable(img, open);
-    });
-});
-
-// Make a non-button element usable with Enter / Space
-function makeKeyboardActivatable(el, action) {
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('role', 'button');
-    el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            action();
-        }
-    });
-}
-
-
-// =========================================
-// 4. Lightbox Global Functions
-// =========================================
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-let currentLightboxImages = []; 
-let currentLightboxIndex = 0;
-let lightboxOpener = null;
-
-// Used in Projects page (Array of images)
-function openLightbox(imagesArrayOrSrc, startIndex = 0) {
-    if(!lightbox || !lightboxImg) return;
-    
-    if(Array.isArray(imagesArrayOrSrc)) {
-        currentLightboxImages = imagesArrayOrSrc;
-        currentLightboxIndex = startIndex;
-        lightboxImg.src = currentLightboxImages[currentLightboxIndex];
-    } else {
-        // Single image fallback (used in CV page)
-        currentLightboxImages = [imagesArrayOrSrc];
-        currentLightboxIndex = 0;
-        lightboxImg.src = imagesArrayOrSrc;
-    }
-    
-    lightboxOpener = document.activeElement;
-    lightbox.classList.add('active');
-    // Move keyboard focus into the dialog
-    lightbox.querySelector('.lightbox-close')?.focus();
-}
-
-function closeLightbox(event) {
-    if(!lightbox) return;
-    // Close if clicking outside the image or on the close button
-    if (!event || event.target === lightbox || event.target.classList.contains('lightbox-close')) {
-        lightbox.classList.remove('active');
-        // Return focus to the image that opened the viewer
-        if (lightboxOpener && typeof lightboxOpener.focus === 'function') lightboxOpener.focus();
-        lightboxOpener = null;
-    }
-}
-
-function navigateLightbox(direction) {
-    if(currentLightboxImages.length <= 1 || !lightboxImg) return;
-    
-    currentLightboxIndex += direction;
-    if (currentLightboxIndex < 0) currentLightboxIndex = currentLightboxImages.length - 1;
-    if (currentLightboxIndex >= currentLightboxImages.length) currentLightboxIndex = 0;
-    
-    lightboxImg.src = currentLightboxImages[currentLightboxIndex];
-}
-
-// Attach lightbox close event generically
-if(lightbox) {
-    lightbox.addEventListener('click', closeLightbox);
-    // Previous / next buttons (projects page). Wired here, not with inline
-    // onclick attributes, so the Content Security Policy can forbid inline code.
-    lightbox.querySelector('.lightbox-btn.prev')?.addEventListener('click', () => navigateLightbox(-1));
-    lightbox.querySelector('.lightbox-btn.next')?.addEventListener('click', () => navigateLightbox(1));
-}
-
-// Keyboard support for the lightbox: Esc closes, arrows navigate
-document.addEventListener('keydown', (e) => {
-    if (!lightbox || !lightbox.classList.contains('active')) return;
-    const rtl = document.documentElement.dir === 'rtl';
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft') navigateLightbox(rtl ? 1 : -1);
-    else if (e.key === 'ArrowRight') navigateLightbox(rtl ? -1 : 1);
-    else if (e.key === 'Tab') {
-        // Keep focus inside the dialog
-        const items = Array.from(lightbox.querySelectorAll('button')).filter(b => b.offsetParent !== null);
-        if (!items.length) return;
-        const first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        else if (!lightbox.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-    }
-});
